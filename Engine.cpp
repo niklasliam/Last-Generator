@@ -1,8 +1,7 @@
 ﻿#include "Engine.h"
 #include "Game.h"
 #include <iostream>
-#define NOMINMAX
-#include <Windows.h>
+#include <windows.h>
 
 /// <summary>
 /// Initialize will instantly start up and show the main menu,
@@ -11,7 +10,9 @@
 /// </summary>
 void CEngine::Initialize(void)
 {
-	ShowWindow(GetConsoleWindow(), SW_MAXIMIZE);
+	//Activate Unicodes
+	SetConsoleOutputCP(CP_UTF8);
+
 #ifdef _WIN32 
 	system(M_S_CLS_CMD.c_str());
 #endif

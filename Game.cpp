@@ -188,14 +188,19 @@ void CGame::GameLoop(void)
 			{
 				//Player at position
 				if (x == m_iPlayerX && y == m_iPlayerY)
-					std::cout << 'P';
+					std::cout << "\033[33m" << u8"𓁆" << "\033[0m";
 				//The room itself
 				else
 				{
-					if (m_Room[y][x] == 'K')
-					{
-						std::cout << m_test;
-					}
+					if (m_Room[y][x] == 'K') std::cout << "\033[91m" << u8"𔘐" << "\033[0m";
+					else if (m_Room[y][x] == 'X' || m_Room[y][x] == '#') std::cout << "\033[90m" << u8"▒" << "\033[0m";
+					else if (m_Room[y][x] == 'D') std::cout << "\033[31m" << u8"░" << "\033[0m";
+					else if (m_Room[y][x] == 'E') std::cout << "\033[32m" << u8"░" << "\033[0m";
+					else if (m_Room[y][x] == 'G') std::cout << "\033[91m" << u8"𔔝" << "\033[0m";
+					else if (m_Room[y][x] == 'C') std::cout << "\033[92m" << u8"𔔝" << "\033[0m";
+					else if (m_Room[y][x] == '*') std::cout << "\033[91m" << u8"𓐟" << "\033[0m";
+					else if (m_Room[y][x] == 'H') std::cout << "\033[90m" << u8"𖥅" << "\033[0m";
+					else if (m_Room[y][x] == 'I') std::cout << "\033[36m" << u8"𖣟" << "\033[0m";
 					else std::cout << m_Room[y][x];
 				}
 			}
