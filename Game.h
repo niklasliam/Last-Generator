@@ -61,6 +61,20 @@ private:
 	};
 	std::vector<Door> m_Doors;
 
+	//The pallets wich can be dropped
+	struct Pallet 
+	{
+	public:
+		int m_iPalletPosUpX;
+		int m_iPalletPosUpY;
+		int m_iPalletPosMidX;
+		int m_iPalletPosMidY;
+		int m_iPalletPosDownX;
+		int m_iPalletPosDownY;
+		bool m_bWasDrooped = false;
+	};
+	std::vector<Pallet> m_Pallets;
+
 	//The Keypad the player needs to interact with to open the door
 	struct Keypad 
 	{

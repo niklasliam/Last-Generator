@@ -46,10 +46,20 @@ void CGame::InitializeRoom(void)
 			m_Room[8][5] = 'I';
 			m_Room[9][5] = 'H';
 
+			//Pallets
+			m_Pallets.clear();
+			m_Pallets.push_back({ 12, 12, 12, 13, 12, 14 });
+			for (auto& pallet : m_Pallets)
+			{
+				m_Room[pallet.m_iPalletPosUpY][pallet.m_iPalletPosUpX] = 'R';
+				m_Room[pallet.m_iPalletPosMidY][pallet.m_iPalletPosMidX] = 'T';
+				m_Room[pallet.m_iPalletPosDownY][pallet.m_iPalletPosDownX] = 'R';
+			}
+
 			//Gens
 			m_Generators.clear();
-			m_Generators.push_back({ 15, 9 });   // Generator bei (15, 9)
-			m_Generators.push_back({ 10, 5 });   // Zweiter Generator bei (10, 5)
+			m_Generators.push_back({ 15, 9 });   
+			m_Generators.push_back({ 10, 5 });   
 
 			//Draw the gens
 			for (auto& gen : m_Generators)
@@ -146,7 +156,7 @@ CGame::Node CGame::HuntPlayer()
 				//Symbol for neigbour spot
 				char tile = m_Room[ny][nx];
 				//Only enter valid spaces (empty or player)
-				if (tile == ' ' || tile == 'P') 
+				if (tile == ' ' || tile == 'P' || tile == 'T')
 				{
 					auto result = parent.find({ nx, ny });
 					//Check if position was already visited
@@ -205,7 +215,7 @@ void CGame::GameLoop(void)
 					else std::cout << m_Room[y][x];
 				}
 			}
-			//After every line, break
+			//Break after every line
 			std::cout << '\n';
 		}
 
@@ -228,16 +238,16 @@ void CGame::GameLoop(void)
 
 		case E_GAME_COMMAND::Left:
 			m_bPlayerMoved = true;
-			if (m_Room[m_iPlayerY][m_iPlayerX - 1] == ' ') m_iPlayerX--;
+			if (m_Room[m_iPlayerY][m_iPlayerX - 1] == ' ' || m_Room[m_iPlayerY][m_iPlayerX - 1] == 'T') m_iPlayerX--;
 			//To vault the obsticale
-			else if (m_Room[m_iPlayerY][m_iPlayerX - 1] == 'I') m_iPlayerX--, m_iPlayerX--;
+			else if (m_Room[m_iPlayerY][m_iPlayerX - 1] == 'I' || m_Room[m_iPlayerY][m_iPlayerX - 1] == 'L') m_iPlayerX--, m_iPlayerX--;
 			break;
 
 		case E_GAME_COMMAND::Right:
 			m_bPlayerMoved = true;
-			if (m_Room[m_iPlayerY][m_iPlayerX + 1] == ' ') m_iPlayerX++;
+			if (m_Room[m_iPlayerY][m_iPlayerX + 1] == ' ' || m_Room[m_iPlayerY][m_iPlayerX + 1] == 'T') m_iPlayerX++;
 			//To vault the obsticale
-			else if (m_Room[m_iPlayerY][m_iPlayerX + 1] == 'I') m_iPlayerX++, m_iPlayerX++;
+			else if (m_Room[m_iPlayerY][m_iPlayerX + 1] == 'I' || m_Room[m_iPlayerY][m_iPlayerX + 1] == 'L') m_iPlayerX++, m_iPlayerX++;
 			//To exit through the opened door
 			else if (m_Room[m_iPlayerY][m_iPlayerX + 1] == 'E') m_bIsLooping = false;
 			break;
@@ -320,6 +330,21 @@ void CGame::GameLoop(void)
 					}
 				}
 			}
+
+			for (auto& pallets : m_Pallets)
+			{
+				bool isNextToPallet = 
+					(m_iPlayerX == pallets.m_iPalletPosMidX && m_iPlayerY == pallets.m_iPalletPosMidY - 1) ||
+					(m_iPlayerX == pallets.m_iPalletPosMidX && m_iPlayerY == pallets.m_iPalletPosMidY + 1) ||
+					(m_iPlayerX == pallets.m_iPalletPosMidX - 1 && m_iPlayerY == pallets.m_iPalletPosMidY) ||
+					(m_iPlayerX == pallets.m_iPalletPosMidX + 1 && m_iPlayerY == pallets.m_iPalletPosMidY);
+
+				if (isNextToPallet && !pallets.m_bWasDrooped)
+				{
+					pallets.m_bWasDrooped = true;
+					m_Room[pallets.m_iPalletPosMidY][pallets.m_iPalletPosMidX] = 'L';
+				}
+			}
 			break;
 		}
 		
@@ -328,8 +353,15 @@ void CGame::GameLoop(void)
 			//Move killer
 			Node nextStep = HuntPlayer();
 
-			//Clear previous space
-			m_Room[m_Killer.m_iKillerPosY][m_Killer.m_iKillerPosX] = ' ';
+			for (auto& pallets : m_Pallets)
+			{
+				//Clear previous space and put pallet back if it was pallet
+				if (m_Room[m_Killer.m_iKillerPosY][m_Killer.m_iKillerPosX] == m_Room[pallets.m_iPalletPosMidY][pallets.m_iPalletPosMidX])
+				{
+					m_Room[m_Killer.m_iKillerPosY][m_Killer.m_iKillerPosX] = 'T';
+				}
+				else m_Room[m_Killer.m_iKillerPosY][m_Killer.m_iKillerPosX] = ' ';
+			}
 
 			//Update killer position
 			m_Killer.m_iKillerPosX = nextStep.x;
