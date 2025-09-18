@@ -20,6 +20,7 @@ private:
 	char m_cInstInput = ' ';
 	CEngine* m_pEngine = nullptr;
 
+
 	const string M_S_INI_CMD = string("The Labubu Escape");
 	const string M_S_START_CMD = string("1. Start Game");
 	const string M_S_INST_CMD = string("2. Game Instructions");

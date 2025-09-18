@@ -1,5 +1,11 @@
-﻿  Game.cpp
+﻿  Engine.cpp
+C:\Development\repos\ConsoleProjectCpp\Game.h(19,22): warning C4566: character represented by universal-character-name '\u0128' cannot be represented in the current code page (1252)
+  (compiling source file 'Engine.cpp')
+  
+  Game.cpp
 C:\Development\repos\ConsoleProjectCpp\Game.h(19,22): warning C4566: character represented by universal-character-name '\u0128' cannot be represented in the current code page (1252)
   (compiling source file 'Game.cpp')
   
+  Main.cpp
+  Generating Code...
   ConsoleProjectCpp.vcxproj -> C:\Development\repos\ConsoleProjectCpp\x64\Debug\ConsoleProjectCpp.exe

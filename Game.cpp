@@ -199,6 +199,7 @@ void CGame::GameLoop(void)
 					else if (m_Room[y][x] == 'G') std::cout << "\033[91m" << u8"𔔝" << "\033[0m";
 					else if (m_Room[y][x] == 'C') std::cout << "\033[92m" << u8"𔔝" << "\033[0m";
 					else if (m_Room[y][x] == '*') std::cout << "\033[91m" << u8"𓐟" << "\033[0m";
+					else if (m_Room[y][x] == 'Q') std::cout << "\033[32m" << u8"𓐟" << "\033[0m";
 					else if (m_Room[y][x] == 'H') std::cout << "\033[90m" << u8"𖥅" << "\033[0m";
 					else if (m_Room[y][x] == 'I') std::cout << "\033[36m" << u8"𖣟" << "\033[0m";
 					else std::cout << m_Room[y][x];
@@ -214,22 +215,26 @@ void CGame::GameLoop(void)
 		switch (static_cast<E_GAME_COMMAND>(m_cPlayerInput))
 		{
 		case E_GAME_COMMAND::Up:
+			m_bPlayerMoved = true;
 			if (m_Room[m_iPlayerY - 1][m_iPlayerX] == ' ') m_iPlayerY--;
 			break;
 
 		case E_GAME_COMMAND::Down:
+			m_bPlayerMoved = true;
 			if (m_Room[m_iPlayerY + 1][m_iPlayerX] == ' ') m_iPlayerY++;
 			//To exit through the opened door
 			else if (m_Room[m_iPlayerY + 1][m_iPlayerX] == 'E') m_bIsLooping = false;
 			break;
 
 		case E_GAME_COMMAND::Left:
+			m_bPlayerMoved = true;
 			if (m_Room[m_iPlayerY][m_iPlayerX - 1] == ' ') m_iPlayerX--;
 			//To vault the obsticale
 			else if (m_Room[m_iPlayerY][m_iPlayerX - 1] == 'I') m_iPlayerX--, m_iPlayerX--;
 			break;
 
 		case E_GAME_COMMAND::Right:
+			m_bPlayerMoved = true;
 			if (m_Room[m_iPlayerY][m_iPlayerX + 1] == ' ') m_iPlayerX++;
 			//To vault the obsticale
 			else if (m_Room[m_iPlayerY][m_iPlayerX + 1] == 'I') m_iPlayerX++, m_iPlayerX++;
@@ -239,11 +244,17 @@ void CGame::GameLoop(void)
 
 		case E_GAME_COMMAND::Quit:
 			m_bIsLooping = false;
+			m_bPlayerMoved = false;
+			break;
+
+		default:
+			m_bPlayerMoved = false;
 			break;
 
 		//Default interaction (for gens, and keypads)
 		case E_GAME_COMMAND::Interact:
 
+			m_bPlayerMoved = true;
 			//For the gens
 			for (auto& gen : m_Generators)
 			{
@@ -302,6 +313,7 @@ void CGame::GameLoop(void)
 							Door& door = m_Doors[doorIndex];
 							door.m_bIsOpen = true;
 
+							m_Room[keypads.m_iKeyPosY][keypads.m_iKeyPosX] = 'Q';
 							//Create exit for player
 							m_Room[door.m_iDoorPosY][door.m_iDoorPosX] = 'E';
 						}
@@ -310,24 +322,27 @@ void CGame::GameLoop(void)
 			}
 			break;
 		}
-	
-		//Move killer
-		Node nextStep = HuntPlayer();
-
-		//Clear previous space
-		m_Room[m_Killer.m_iKillerPosY][m_Killer.m_iKillerPosX] = ' ';
-
-		//Update killer position
-		m_Killer.m_iKillerPosX = nextStep.x;
-		m_Killer.m_iKillerPosY = nextStep.y;
-
-		//Draw killer
-		m_Room[m_Killer.m_iKillerPosY][m_Killer.m_iKillerPosX] = 'K';
-
-		//Check if game over
-		if (m_Killer.m_iKillerPosX == m_iPlayerX && m_Killer.m_iKillerPosY == m_iPlayerY)
+		
+		if (m_bPlayerMoved)
 		{
-			m_bIsLooping = false;
+			//Move killer
+			Node nextStep = HuntPlayer();
+
+			//Clear previous space
+			m_Room[m_Killer.m_iKillerPosY][m_Killer.m_iKillerPosX] = ' ';
+
+			//Update killer position
+			m_Killer.m_iKillerPosX = nextStep.x;
+			m_Killer.m_iKillerPosY = nextStep.y;
+
+			//Draw killer
+			m_Room[m_Killer.m_iKillerPosY][m_Killer.m_iKillerPosX] = 'K';
+
+			//Check if game over
+			if (m_Killer.m_iKillerPosX == m_iPlayerX && m_Killer.m_iKillerPosY == m_iPlayerY)
+			{
+				m_bIsLooping = false;
+			}
 		}
 	}
 }

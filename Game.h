@@ -26,6 +26,7 @@ private:
 	char m_cPlayerInput = ' ';
 	int m_iFinishedGens = 0;
 	bool m_bUnlockedKeypads = false;
+	bool m_bPlayerMoved = false;
 
 	//Enum for the controls of the player 
 	enum class E_GAME_COMMAND : char
