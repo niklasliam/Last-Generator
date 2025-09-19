@@ -42,13 +42,22 @@ void CGame::InitializeRoom(void)
 			}
 
 			//Vaults
+			//(Horizontal)
 			m_Room[7][5] = 'H';
 			m_Room[8][5] = 'I';
 			m_Room[9][5] = 'H';
+			//(Vertical)
+			m_Room[16][7] = 'H';
+			m_Room[16][8] = 'I';
+			m_Room[16][9] = 'H';
 
 			//Pallets
 			m_Pallets.clear();
+			//(Horizontal)
 			m_Pallets.push_back({ 12, 12, 12, 13, 12, 14 });
+			//(Vertical)
+			m_Pallets.push_back({ 3, 15, 4, 15, 5, 15 });
+
 			for (auto& pallet : m_Pallets)
 			{
 				m_Room[pallet.m_iPalletPosUpY][pallet.m_iPalletPosUpX] = 'R';
@@ -212,6 +221,9 @@ void CGame::GameLoop(void)
 					else if (m_Room[y][x] == 'Q') std::cout << "\033[32m" << u8"𓐟" << "\033[0m";
 					else if (m_Room[y][x] == 'H') std::cout << "\033[90m" << u8"𖥅" << "\033[0m";
 					else if (m_Room[y][x] == 'I') std::cout << "\033[36m" << u8"𖣟" << "\033[0m";
+					else if (m_Room[y][x] == 'R') std::cout << "\033[90m" << u8"𖥅" << "\033[0m";
+					else if (m_Room[y][x] == 'T') std::cout << "\033[96m" << u8"𖥝" << "\033[0m";
+
 					else std::cout << m_Room[y][x];
 				}
 			}
@@ -226,12 +238,14 @@ void CGame::GameLoop(void)
 		{
 		case E_GAME_COMMAND::Up:
 			m_bPlayerMoved = true;
-			if (m_Room[m_iPlayerY - 1][m_iPlayerX] == ' ') m_iPlayerY--;
+			if (m_Room[m_iPlayerY - 1][m_iPlayerX] == ' ' || m_Room[m_iPlayerY - 1][m_iPlayerX] == 'T') m_iPlayerY--;
+			else if (m_Room[m_iPlayerY - 1][m_iPlayerX] == 'I') m_iPlayerY--, m_iPlayerY--;
 			break;
 
 		case E_GAME_COMMAND::Down:
 			m_bPlayerMoved = true;
-			if (m_Room[m_iPlayerY + 1][m_iPlayerX] == ' ') m_iPlayerY++;
+			if (m_Room[m_iPlayerY + 1][m_iPlayerX] == ' ' || m_Room[m_iPlayerY + 1][m_iPlayerX] == 'T') m_iPlayerY++;
+			else if (m_Room[m_iPlayerY + 1][m_iPlayerX] == 'I') m_iPlayerY++, m_iPlayerY++;
 			//To exit through the opened door
 			else if (m_Room[m_iPlayerY + 1][m_iPlayerX] == 'E') m_bIsLooping = false;
 			break;
@@ -240,14 +254,14 @@ void CGame::GameLoop(void)
 			m_bPlayerMoved = true;
 			if (m_Room[m_iPlayerY][m_iPlayerX - 1] == ' ' || m_Room[m_iPlayerY][m_iPlayerX - 1] == 'T') m_iPlayerX--;
 			//To vault the obsticale
-			else if (m_Room[m_iPlayerY][m_iPlayerX - 1] == 'I' || m_Room[m_iPlayerY][m_iPlayerX - 1] == 'L') m_iPlayerX--, m_iPlayerX--;
+			else if (m_Room[m_iPlayerY][m_iPlayerX - 1] == 'I') m_iPlayerX--, m_iPlayerX--;
 			break;
 
 		case E_GAME_COMMAND::Right:
 			m_bPlayerMoved = true;
 			if (m_Room[m_iPlayerY][m_iPlayerX + 1] == ' ' || m_Room[m_iPlayerY][m_iPlayerX + 1] == 'T') m_iPlayerX++;
 			//To vault the obsticale
-			else if (m_Room[m_iPlayerY][m_iPlayerX + 1] == 'I' || m_Room[m_iPlayerY][m_iPlayerX + 1] == 'L') m_iPlayerX++, m_iPlayerX++;
+			else if (m_Room[m_iPlayerY][m_iPlayerX + 1] == 'I') m_iPlayerX++, m_iPlayerX++;
 			//To exit through the opened door
 			else if (m_Room[m_iPlayerY][m_iPlayerX + 1] == 'E') m_bIsLooping = false;
 			break;
@@ -342,7 +356,7 @@ void CGame::GameLoop(void)
 				if (isNextToPallet && !pallets.m_bWasDrooped)
 				{
 					pallets.m_bWasDrooped = true;
-					m_Room[pallets.m_iPalletPosMidY][pallets.m_iPalletPosMidX] = 'L';
+					m_Room[pallets.m_iPalletPosMidY][pallets.m_iPalletPosMidX] = 'I';
 				}
 			}
 			break;
