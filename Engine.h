@@ -32,8 +32,6 @@ private:
 	const string M_S_ERR_CMD = string("ERROR: ");
 	const string M_S_NOCO_CMD = string(" was no correct command.");
 	const string M_S_CRHE_CMD = string("Credits");
-	//fmt::print("🐰");
-	//fmt::print("{}", M_C_BUNNY_CMD);
 
 	/// <summary>
 	/// Enum for the input options of the main menu.

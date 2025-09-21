@@ -16,12 +16,11 @@ public:
 	Node HuntPlayer(void);
 
 private:
-	const char m_test = '\u0128';
 	static const int m_iRoomX = 20;
 	static const int m_iRoomY = 20;
 	char m_Room[m_iRoomY][m_iRoomX];
-	int m_iPlayerX;
-	int m_iPlayerY;
+	int m_iPlayerX = 0;
+	int m_iPlayerY = 0;
 	bool m_bIsLooping = false;
 	char m_cPlayerInput = ' ';
 	int m_iFinishedGens = 0;
@@ -43,8 +42,8 @@ private:
 	struct Generator 
 	{
 	public:
-		int m_iGenPosX;
-		int m_iGenPosY;
+		int m_iGenPosX = 0;
+		int m_iGenPosY = 0;
 		int m_iGenProg = 0;
 		int m_iGenFin = 5;
 		bool m_bIsGenDone = false;
@@ -55,22 +54,35 @@ private:
 	struct Door 
 	{
 	public: 
-		int m_iDoorPosX;
-		int m_iDoorPosY;
+		int m_iDoorPosX = 0;
+		int m_iDoorPosY = 0;
 		bool m_bIsOpen = false;
 	};
 	std::vector<Door> m_Doors;
 
-	//The pallets wich can be dropped
+	//Vaults that can be vaulted
+	struct Vault
+	{
+	public:
+		int m_iVaultPosUpX = 0;
+		int m_iVaultPosUpY = 0;
+		int m_iVaultPosMidX = 0;
+		int m_iVaultPosMidY = 0;
+		int m_iVaultPosDownX = 0;
+		int m_iVaultPosDownY = 0;
+	};
+	std::vector<Vault> m_Vaults;
+
+	//The pallets wich can be dropped and then transform into vaults
 	struct Pallet 
 	{
 	public:
-		int m_iPalletPosUpX;
-		int m_iPalletPosUpY;
-		int m_iPalletPosMidX;
-		int m_iPalletPosMidY;
-		int m_iPalletPosDownX;
-		int m_iPalletPosDownY;
+		int m_iPalletPosUpX = 0;
+		int m_iPalletPosUpY = 0;
+		int m_iPalletPosMidX = 0;
+		int m_iPalletPosMidY = 0;
+		int m_iPalletPosDownX = 0;
+		int m_iPalletPosDownY = 0;
 		bool m_bWasDrooped = false;
 	};
 	std::vector<Pallet> m_Pallets;
@@ -79,9 +91,9 @@ private:
 	struct Keypad 
 	{
 	public:
-		int m_iKeyPosX;
-		int m_iKeyPosY;
-		int m_iKeyIndex;
+		int m_iKeyPosX = 0;
+		int m_iKeyPosY = 0;
+		int m_iKeyIndex = 0;
 		int m_iKeyProg = 0;
 		int m_iKeyFin = 3;
 		bool m_bIsKeyDone = false;
@@ -91,8 +103,8 @@ private:
 	//The Killer that will hunt the player
 	struct Killer 
 	{
-		int m_iKillerPosX;
-		int m_iKillerPosY;
+		int m_iKillerPosX = 0;
+		int m_iKillerPosY = 0;
 	};
 	Killer m_Killer;
 };

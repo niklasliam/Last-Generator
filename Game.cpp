@@ -18,12 +18,6 @@ void CGame::InitializeRoom(void)
 	{
 		for (int x = 0; x < m_iRoomX; ++x)
 		{
-			////The edges of the map
-			//if ((y == 0 || y == m_iRoomY - 1) && (x == 0 || x == m_iRoomX - 1))
-			//{
-			//    m_Room[y][x] = '+'; 
-			//}
-			//Upper and lower wall
 			if (y == 0 || y == m_iRoomY - 1)
 			{
 				m_Room[y][x] = '#'; 
@@ -42,14 +36,18 @@ void CGame::InitializeRoom(void)
 			}
 
 			//Vaults
+			m_Vaults.clear();
 			//(Horizontal)
-			m_Room[7][5] = 'H';
-			m_Room[8][5] = 'I';
-			m_Room[9][5] = 'H';
-			//(Vertical)
-			m_Room[16][7] = 'H';
-			m_Room[16][8] = 'I';
-			m_Room[16][9] = 'H';
+			m_Vaults.push_back({ 5, 7, 5, 8, 5, 9 });
+			////(Vertical)
+			m_Vaults.push_back({ 7, 16, 8, 16, 9, 16 });
+
+			for (auto& vault : m_Vaults)
+			{
+				m_Room[vault.m_iVaultPosUpY][vault.m_iVaultPosUpX] = 'H';
+				m_Room[vault.m_iVaultPosMidY][vault.m_iVaultPosMidX] = 'I';
+				m_Room[vault.m_iVaultPosDownY][vault.m_iVaultPosDownX] = 'H';
+			}
 
 			//Pallets
 			m_Pallets.clear();
@@ -207,7 +205,7 @@ void CGame::GameLoop(void)
 			{
 				//Player at position
 				if (x == m_iPlayerX && y == m_iPlayerY)
-					std::cout << "\033[33m" << u8"𓁆" << "\033[0m";
+					std::cout << "\033[33m" << u8"⚉" << "\033[0m";
 				//The room itself
 				else
 				{
