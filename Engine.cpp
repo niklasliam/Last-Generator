@@ -1,5 +1,6 @@
 ﻿#include "Engine.h"
 #include "Game.h"
+#include "LevelSelection.h"
 #include <iostream>
 #include <windows.h>
 
@@ -48,6 +49,8 @@ void CEngine::Run(void)
 #ifdef _WIN32
 		system(M_S_CLS_CMD.c_str());
 #endif
+		CLevelSelection selection = CLevelSelection();
+		selection.SelectLevel();
 		CGame game = CGame();
 		game.InitializeRoom();
 		game.GameLoop();
