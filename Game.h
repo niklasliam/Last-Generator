@@ -11,12 +11,10 @@ using namespace std;
 class CGame
 {
 public:
-	struct Node {int x, y;};
 	void InitializeRoom(void);
 	void GameLoop(void);
 	void GameWon(void);
 	void GameOver(void);
-	Node HuntPlayer(void);
 
 private:
 	static const int m_iRoomX = 20;
