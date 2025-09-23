@@ -49,11 +49,14 @@ void CEngine::Run(void)
 #ifdef _WIN32
 		system(M_S_CLS_CMD.c_str());
 #endif
-		CLevelSelection selection = CLevelSelection();
-		selection.SelectLevel();
-		CGame game = CGame();
-		game.InitializeRoom();
-		game.GameLoop();
+		CLevelSelection selection;
+		CStructLibrary::LevelLayout level;
+		if (selection.SelectLevel(level))
+		{
+			CGame game;
+			game.InitializeRoom(level);
+			game.GameLoop();
+		}
 		Initialize();
 		break;
 	}

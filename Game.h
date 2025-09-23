@@ -11,15 +11,15 @@ using namespace std;
 class CGame
 {
 public:
-	void InitializeRoom(void);
+	void InitializeRoom(const CStructLibrary::LevelLayout& level);
 	void GameLoop(void);
 	void GameWon(void);
 	void GameOver(void);
 
 private:
-	static const int m_iRoomX = 20;
-	static const int m_iRoomY = 20;
-	char m_Room[m_iRoomY][m_iRoomX];
+	int m_iRoomX = 20;
+	int m_iRoomY = 20;
+	std::vector<std::vector<char>> m_Room;
 	int m_iPlayerX = 0;
 	int m_iPlayerY = 0;
 	bool m_bIsLooping = false;

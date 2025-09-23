@@ -9,11 +9,26 @@
 /// Will create the room according to the measurements, with 
 /// the vaults, gens, doors, keypads and killer. 
 /// </summary>
-void CGame::InitializeRoom(void)
+void CGame::InitializeRoom(const CStructLibrary::LevelLayout& level)
 {
-	//The players spawn location
+	m_iRoomX = level.m_iWidth;
+	m_iRoomY = level.m_iHeight;
+
+	m_Room = std::vector<std::vector<char>>(m_iRoomY, std::vector<char>(m_iRoomX, ' '));
+
+	// Spieler Start
 	m_iPlayerX = m_iRoomX / 2;
 	m_iPlayerY = m_iRoomY / 2;
+
+
+	// Leveldaten übernehmen
+	m_Structs.m_Vaults = level.m_Vaults;
+	m_Structs.m_Pallets = level.m_Pallets;
+	m_Structs.m_Generators = level.m_Generators;
+	m_Structs.m_Doors = level.m_Doors;
+	m_Structs.m_Keypads = level.m_Keypads;
+	m_Structs.m_Killer = level.m_Killer;
+
 
 	//For room creation
 	for (int y = 0; y < m_iRoomY; ++y)
@@ -37,26 +52,12 @@ void CGame::InitializeRoom(void)
 				m_Room[y][x] = ' '; 
 			}
 
-			//Vaults
-			m_Structs.m_Vaults.clear();
-			//(Horizontal)
-			m_Structs.m_Vaults.push_back({ 5, 7, 5, 8, 5, 9 });
-			////(Vertical)
-			m_Structs.m_Vaults.push_back({ 7, 16, 8, 16, 9, 16 });
-
 			for (auto& vault : m_Structs.m_Vaults)
 			{
 				m_Room[vault.m_iVaultPosUpY][vault.m_iVaultPosUpX] = 'H';
 				m_Room[vault.m_iVaultPosMidY][vault.m_iVaultPosMidX] = 'I';
 				m_Room[vault.m_iVaultPosDownY][vault.m_iVaultPosDownX] = 'H';
 			}
-
-			//Pallets
-			m_Structs.m_Pallets.clear();
-			//(Horizontal)
-			m_Structs.m_Pallets.push_back({ 12, 12, 12, 13, 12, 14 });
-			//(Vertical)
-			m_Structs.m_Pallets.push_back({ 3, 15, 4, 15, 5, 15 });
 
 			for (auto& pallet : m_Structs.m_Pallets)
 			{
@@ -65,32 +66,17 @@ void CGame::InitializeRoom(void)
 				m_Room[pallet.m_iPalletPosDownY][pallet.m_iPalletPosDownX] = 'R';
 			}
 
-			//Gens
-			m_Structs.m_Generators.clear();
-			m_Structs.m_Generators.push_back({ 15, 9 });
-			m_Structs.m_Generators.push_back({ 10, 5 });
-
 			//Draw the gens
 			for (auto& gen : m_Structs.m_Generators)
 			{
 				m_Room[gen.m_iGenPosY][gen.m_iGenPosX] = 'G';
 			}
 
-			//Door
-			m_Structs.m_Doors.clear();
-			m_Structs.m_Doors.push_back({ 19, 9 });
-			m_Structs.m_Doors.push_back({ 3, 19 });
-
 			//Draw the doors
 			for (auto& doors : m_Structs.m_Doors)
 			{
 				m_Room[doors.m_iDoorPosY][doors.m_iDoorPosX] = 'D';
 			}
-
-			//Keypad
-			m_Structs.m_Keypads.clear();
-			m_Structs.m_Keypads.push_back({ 18, 8, 0 });
-			m_Structs.m_Keypads.push_back({ 4, 18, 1 });
 
 			//Draw the keypads
 			for (auto& keypads : m_Structs.m_Keypads)
@@ -99,7 +85,6 @@ void CGame::InitializeRoom(void)
 			}
 
 			//Killer
-			m_Structs.m_Killer = { 2, 2 };
 			m_Room[m_Structs.m_Killer.m_iKillerPosY][m_Structs.m_Killer.m_iKillerPosX] = 'K';
 		}
 	}

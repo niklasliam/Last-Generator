@@ -2,14 +2,18 @@
 #define LEVELSELECTION_H
 
 #include <string>
+#include "StructLibrary.h"
 using namespace std;
 
 #pragma once
 class CLevelSelection
 {
 public:
-	void SelectLevel(void);
-	void InitializeLevel(void);
+	bool SelectLevel(CStructLibrary::LevelLayout& outLevel);
+	CStructLibrary::LevelLayout InitializeFirstLevel();
+	CStructLibrary::LevelLayout InitializeSecondLevel();
+	CStructLibrary::LevelLayout InitializeThirdLevel();
+	CStructLibrary::LevelLayout InitializeFourthLevel();
 
 private:
 	char m_cSelectionInput = ' ';

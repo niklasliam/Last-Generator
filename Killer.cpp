@@ -8,7 +8,7 @@
 /// I used this website https://www.geeksforgeeks.org/dsa/breadth-first-search-or-bfs-for-a-graph/ to understand the BFS
 /// and got additional help from Perplexity AI to help me with this part of the code.
 /// </summary>
-CKiller::Node CKiller::HuntPlayer(const char m_cRoom[20][20],
+CKiller::Node CKiller::HuntPlayer(std::vector<std::vector<char>>& m_cRoom,
 	int m_iRoomX,
 	int m_iRoomY,
 	int m_iPlayerX,

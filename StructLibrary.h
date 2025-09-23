@@ -71,6 +71,20 @@ public:
 		int m_iKillerPosY = 0;
 	};
 	Killer m_Killer;
+
+
+	struct LevelLayout 
+	{
+		int m_iHeight = 0;
+		int m_iWidth = 0;
+		
+		std::vector<Generator> m_Generators;
+		std::vector<Door> m_Doors;
+		std::vector<Vault> m_Vaults;
+		std::vector<Pallet> m_Pallets;
+		std::vector<Keypad> m_Keypads;
+		Killer m_Killer;
+	};
 };
 
 #endif // !STRUCTLIBRARY_H
