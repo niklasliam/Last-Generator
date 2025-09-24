@@ -28,6 +28,7 @@ private:
 	int m_iFinishedGens = 0;
 	bool m_bUnlockedKeypads = false;
 	bool m_bPlayerMoved = false;
+	bool m_bIsPlayerGone = false;
 	CStructLibrary m_Structs;
 
 	const string M_S_WON_CMD = "You Won";

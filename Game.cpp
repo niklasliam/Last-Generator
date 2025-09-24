@@ -16,12 +16,12 @@ void CGame::InitializeRoom(const CStructLibrary::LevelLayout& level)
 
 	m_Room = std::vector<std::vector<char>>(m_iRoomY, std::vector<char>(m_iRoomX, ' '));
 
-	// Spieler Start
+	//Player spawn always in middle
 	m_iPlayerX = m_iRoomX / 2;
 	m_iPlayerY = m_iRoomY / 2;
 
 
-	// Leveldaten übernehmen
+	//Level components
 	m_Structs.m_Vaults = level.m_Vaults;
 	m_Structs.m_Pallets = level.m_Pallets;
 	m_Structs.m_Generators = level.m_Generators;
@@ -146,6 +146,12 @@ void CGame::GameLoop(void)
 			m_bPlayerMoved = true;
 			if (m_Room[m_iPlayerY - 1][m_iPlayerX] == ' ' || m_Room[m_iPlayerY - 1][m_iPlayerX] == 'T') m_iPlayerY--;
 			else if (m_Room[m_iPlayerY - 1][m_iPlayerX] == 'I') m_iPlayerY--, m_iPlayerY--;
+			else if (m_Room[m_iPlayerY - 1][m_iPlayerX] == 'E') 
+			{
+				m_bIsLooping = false;
+				m_bIsPlayerGone = true;
+				GameWon();
+			}
 			break;
 
 		case E_GAME_COMMAND::Down:
@@ -156,6 +162,7 @@ void CGame::GameLoop(void)
 			else if (m_Room[m_iPlayerY + 1][m_iPlayerX] == 'E') 
 			{ 
 				m_bIsLooping = false; 
+				m_bIsPlayerGone = true;
 				GameWon();
 			}
 			break;
@@ -165,6 +172,12 @@ void CGame::GameLoop(void)
 			if (m_Room[m_iPlayerY][m_iPlayerX - 1] == ' ' || m_Room[m_iPlayerY][m_iPlayerX - 1] == 'T') m_iPlayerX--;
 			//To vault the obsticale
 			else if (m_Room[m_iPlayerY][m_iPlayerX - 1] == 'I') m_iPlayerX--, m_iPlayerX--;
+			else if (m_Room[m_iPlayerY][m_iPlayerX - 1] == 'E')
+			{
+				m_bIsLooping = false;
+				m_bIsPlayerGone = true;
+				GameWon();
+			}
 			break;
 
 		case E_GAME_COMMAND::Right:
@@ -176,6 +189,7 @@ void CGame::GameLoop(void)
 			else if (m_Room[m_iPlayerY][m_iPlayerX + 1] == 'E')
 			{
 				m_bIsLooping = false;
+				m_bIsPlayerGone = true;
 				GameWon();
 			}
 			break;
@@ -278,7 +292,7 @@ void CGame::GameLoop(void)
 		
 		//Pointer?
 		CKiller killer;
-		if (m_bPlayerMoved)
+		if (m_bPlayerMoved && !m_bIsPlayerGone)
 		{
 			//Move killer
 			CKiller::Node nextStep = killer.HuntPlayer(m_Room,
