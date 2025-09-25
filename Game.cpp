@@ -136,6 +136,8 @@ void CGame::GameLoop(void)
 			//Break after every line
 			std::cout << '\n';
 		}
+		//Game Details
+		/*std::cout <<  << std::endl;*/
 
 		//To catch the game input that the user enters
 		m_cPlayerInput = _getch();

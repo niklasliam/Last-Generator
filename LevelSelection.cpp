@@ -135,28 +135,31 @@ CStructLibrary::LevelLayout CLevelSelection::InitializeSecondLevel()
 CStructLibrary::LevelLayout CLevelSelection::InitializeThirdLevel()
 {
 	CStructLibrary::LevelLayout level;
-	level.m_iWidth = 20;
-	level.m_iHeight = 20;
+	level.m_iWidth = 45;
+	level.m_iHeight = 27;
 
 	//Vaults
 	level.m_Vaults.push_back({ 5, 7, 5, 8, 5, 9 });
-	level.m_Vaults.push_back({ 7, 16, 8, 16, 9, 16 });
+	level.m_Vaults.push_back({ 11, 23, 12, 23, 13, 23 });
 
 	//Pallets
-	level.m_Pallets.push_back({ 12, 12, 12, 13, 12, 14 });
-	level.m_Pallets.push_back({ 3, 15, 4, 15, 5, 15 });
+	level.m_Pallets.push_back({ 36, 10, 36, 11, 36, 12 });
+	level.m_Pallets.push_back({ 31, 19, 32, 19, 33, 19 });
 
 	//Generators
-	level.m_Generators.push_back({ 15, 9 });
 	level.m_Generators.push_back({ 10, 5 });
+	level.m_Generators.push_back({ 8, 23 });
+	level.m_Generators.push_back({ 20, 10 });
+	level.m_Generators.push_back({ 40, 7 });
+	level.m_Generators.push_back({ 37, 20 });
 
 	//Doors
-	level.m_Doors.push_back({ 19, 9 });
-	level.m_Doors.push_back({ 3, 19 });
+	level.m_Doors.push_back({ 25, 0 });
+	level.m_Doors.push_back({ 20, 26 });
 
 	//Keypads
-	level.m_Keypads.push_back({ 18, 8, 0 });
-	level.m_Keypads.push_back({ 4, 18, 1 });
+	level.m_Keypads.push_back({ 24, 1, 0 });
+	level.m_Keypads.push_back({ 21, 25, 1 });
 
 	//Killer
 	level.m_Killer = { 2, 2 };
@@ -167,28 +170,28 @@ CStructLibrary::LevelLayout CLevelSelection::InitializeThirdLevel()
 CStructLibrary::LevelLayout CLevelSelection::InitializeFourthLevel()
 {
 	CStructLibrary::LevelLayout level;
-	level.m_iWidth = 20;
+	level.m_iWidth = 25;
 	level.m_iHeight = 20;
 
 	//Vaults
-	level.m_Vaults.push_back({ 5, 7, 5, 8, 5, 9 });
-	level.m_Vaults.push_back({ 7, 16, 8, 16, 9, 16 });
+	level.m_Vaults.push_back({ 9, 16, 10, 16, 11, 16 });
 
 	//Pallets
-	level.m_Pallets.push_back({ 12, 12, 12, 13, 12, 14 });
-	level.m_Pallets.push_back({ 3, 15, 4, 15, 5, 15 });
+	level.m_Pallets.push_back({ 11, 6, 11, 7, 11, 8 });
 
 	//Generators
-	level.m_Generators.push_back({ 15, 9 });
-	level.m_Generators.push_back({ 10, 5 });
+	level.m_Generators.push_back({ 3, 7 });
+	level.m_Generators.push_back({ 11, 3 });
+	level.m_Generators.push_back({ 17, 7 });
+	level.m_Generators.push_back({ 16, 16 });
+	level.m_Generators.push_back({ 10, 13 });
+	level.m_Generators.push_back({ 4, 17 });
 
 	//Doors
-	level.m_Doors.push_back({ 19, 9 });
-	level.m_Doors.push_back({ 3, 19 });
+	level.m_Doors.push_back({ 12, 19 });
 
 	//Keypads
-	level.m_Keypads.push_back({ 18, 8, 0 });
-	level.m_Keypads.push_back({ 4, 18, 1 });
+	level.m_Keypads.push_back({ 13, 18, 0 });
 
 	//Killer
 	level.m_Killer = { 2, 2 };
