@@ -173,7 +173,7 @@ void CGame::GameLoop(void)
 
 		switch (static_cast<E_GAME_COMMAND>(m_cPlayerInput))
 		{
-		case E_GAME_COMMAND::Up:
+		case E_GAME_COMMAND::GC_Up:
 			m_bPlayerMoved = true;
 			if (m_Room[m_iPlayerY - 1][m_iPlayerX] == ' ' || m_Room[m_iPlayerY - 1][m_iPlayerX] == 'T') m_iPlayerY--;
 			else if (m_Room[m_iPlayerY - 1][m_iPlayerX] == 'I') m_iPlayerY--, m_iPlayerY--;
@@ -185,7 +185,7 @@ void CGame::GameLoop(void)
 			}
 			break;
 
-		case E_GAME_COMMAND::Down:
+		case E_GAME_COMMAND::GC_Down:
 			m_bPlayerMoved = true;
 			if (m_Room[m_iPlayerY + 1][m_iPlayerX] == ' ' || m_Room[m_iPlayerY + 1][m_iPlayerX] == 'T') m_iPlayerY++;
 			else if (m_Room[m_iPlayerY + 1][m_iPlayerX] == 'I') m_iPlayerY++, m_iPlayerY++;
@@ -198,7 +198,7 @@ void CGame::GameLoop(void)
 			}
 			break;
 
-		case E_GAME_COMMAND::Left:
+		case E_GAME_COMMAND::GC_Left:
 			m_bPlayerMoved = true;
 			if (m_Room[m_iPlayerY][m_iPlayerX - 1] == ' ' || m_Room[m_iPlayerY][m_iPlayerX - 1] == 'T') m_iPlayerX--;
 			//To vault the obsticale
@@ -211,7 +211,7 @@ void CGame::GameLoop(void)
 			}
 			break;
 
-		case E_GAME_COMMAND::Right:
+		case E_GAME_COMMAND::GC_Right:
 			m_bPlayerMoved = true;
 			if (m_Room[m_iPlayerY][m_iPlayerX + 1] == ' ' || m_Room[m_iPlayerY][m_iPlayerX + 1] == 'T') m_iPlayerX++;
 			//To vault the obsticale
@@ -225,7 +225,7 @@ void CGame::GameLoop(void)
 			}
 			break;
 
-		case E_GAME_COMMAND::Quit:
+		case E_GAME_COMMAND::GC_Quit:
 			m_bIsLooping = false;
 			m_bPlayerMoved = false;
 			break;
@@ -235,7 +235,7 @@ void CGame::GameLoop(void)
 			break;
 
 		//Default interaction (for gens, and keypads)
-		case E_GAME_COMMAND::Interact:
+		case E_GAME_COMMAND::GC_Interact:
 
 			m_bPlayerMoved = true;
 			//For the gens

@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 #include <conio.h>
+#include <cstdint>
 #include "StructLibrary.h"
 using namespace std;
 
@@ -17,19 +18,20 @@ public:
 	void GameOver(void);
 
 private:
-	int m_iRoomX = 20;
-	int m_iRoomY = 20;
+	int32_t m_iRoomX = 0;
+	int32_t m_iRoomY = 0;
 	std::vector<std::vector<char>> m_Room;
-	int m_iPlayerX = 0;
-	int m_iPlayerY = 0;
+	int32_t m_iPlayerX = 0;
+	int32_t m_iPlayerY = 0;
 	bool m_bIsLooping = false;
 	char m_cPlayerInput = ' ';
 	char m_cScreenInput = ' ';
-	int m_iFinishedGens = 0;
+	int32_t m_iFinishedGens = 0;
 	bool m_bUnlockedKeypads = false;
 	bool m_bPlayerMoved = false;
 	bool m_bIsPlayerGone = false;
 	CStructLibrary m_Structs;
+	CGame* m_pGame = nullptr;
 
 	const string M_S_WON_CMD = "You Won";
 	const string M_S_OVER_CMD = u8R"(
@@ -66,12 +68,14 @@ private:
 	//Enum for the controls of the player 
 	enum class E_GAME_COMMAND : char
 	{
-		Up = 'w',
-		Down = 's',
-		Left = 'a',
-		Right = 'd',
-		Quit = 'q',
-		Interact = ' '
+		GC_None = 0,
+		GC_Up = 'w',
+		GC_Down = 's',
+		GC_Left = 'a',
+		GC_Right = 'd',
+		GC_Quit = 'q',
+		GC_Interact = ' ',
+		GC_Count
 	};
 };
 

@@ -44,7 +44,7 @@ void CEngine::Run(void)
 	{
 
 	//This will start the game loop
-	case E_MENU_COMMAND::Start: 
+	case E_MENU_COMMAND::MC_Start: 
 	{
 #ifdef _WIN32
 		system(M_S_CLS_CMD.c_str());
@@ -53,16 +53,24 @@ void CEngine::Run(void)
 		CStructLibrary::LevelLayout level;
 		if (selection.SelectLevel(level))
 		{
-			CGame game;
-			game.InitializeRoom(level);
-			game.GameLoop();
+			CGame* pGame = nullptr;
+			if (pGame == nullptr) pGame = new CGame();
+			if (pGame != nullptr) 
+			{
+				pGame->InitializeRoom(level);
+				pGame->GameLoop();
+
+				delete pGame;
+				pGame = nullptr;
+			} 
+			
 		}
 		Initialize();
 		break;
 	}
 
 	//This will display the instructions for the game
-	case E_MENU_COMMAND::Rules:
+	case E_MENU_COMMAND::MC_Rules:
 	{
 #ifdef _WIN32
 		system(M_S_CLS_CMD.c_str());
@@ -75,7 +83,7 @@ void CEngine::Run(void)
 	}
 
 	//This will display the credits
-	case E_MENU_COMMAND::Credits:
+	case E_MENU_COMMAND::MC_Credits:
 	{
 #ifdef _WIN32
 		system(M_S_CLS_CMD.c_str());
@@ -88,7 +96,7 @@ void CEngine::Run(void)
 	}
 
 	//Will break the Run-Loop to initiate Finalize and exit the application
-	case E_MENU_COMMAND::Quit:
+	case E_MENU_COMMAND::MC_Quit:
 	{
 		m_bIsRunning = false;
 		break;

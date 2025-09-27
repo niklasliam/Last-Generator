@@ -19,6 +19,7 @@ private:
 	char m_cMenuInput = ' ';
 	char m_cInstInput = ' ';
 	CEngine* m_pEngine = nullptr;
+	
 
 
 	const string M_S_INI_CMD = string("The Labubu Escape");
@@ -38,10 +39,12 @@ private:
 	/// </summary>
 	enum class E_MENU_COMMAND : char
 	{
-		Start = '1',
-		Rules = '2',
-		Credits = '3',
-		Quit = '4'
+		MC_None = 0,
+		MC_Start = '1',
+		MC_Rules = '2',
+		MC_Credits = '3',
+		MC_Quit = '4',
+		MC_Count 
 	};
 };
 

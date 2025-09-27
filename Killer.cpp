@@ -9,10 +9,10 @@
 /// and got additional help from Perplexity AI to help me with this part of the code.
 /// </summary>
 CKiller::Node CKiller::HuntPlayer(const std::vector<std::vector<char>>& m_cRoom,
-	int m_iRoomX,
-	int m_iRoomY,
-	int m_iPlayerX,
-	int m_iPlayerY,
+	int32_t m_iRoomX,
+	int32_t m_iRoomY,
+	int32_t m_iPlayerX,
+	int32_t m_iPlayerY,
 	const CStructLibrary& structs,
 	const CStructLibrary::Killer& killer)
 {
