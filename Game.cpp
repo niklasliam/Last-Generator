@@ -136,8 +136,34 @@ void CGame::GameLoop(void)
 			//Break after every line
 			std::cout << '\n';
 		}
+
 		//Game Details
-		/*std::cout <<  << std::endl;*/
+		//First line
+		std::cout << std::endl; 
+		std::cout << "Player: ";
+		std::cout << "\033[33m" << u8"⚉  " << "\033[0m";
+		std::cout << "Vaults: ";
+		std::cout << "\033[36m" << u8"𖣟  " << "\033[0m" << "\033[0m";
+		std::cout << "Pallets: ";
+		std::cout << "\033[96m" << u8"𖥝" << "\033[0m";
+
+		//Second 
+		std::cout << std::endl;
+		std::cout << std::endl;
+		std::cout << "Killer: ";
+		std::cout << "\033[91m" << u8"𔘐  " << "\033[0m";
+		std::cout << "Lever: ";
+		std::cout << "\033[91m" << u8"𓐟  " << "\033[0m";
+		std::cout << "Door: ";
+		std::cout << "\033[31m" << u8"░" << "\033[0m";
+		
+		//Third Line
+		std::cout << std::endl;
+		std::cout << std::endl;
+		std::cout << m_Structs.m_Generators.size() << "x Gens: ";
+		std::cout << "\033[91m" << u8"𔔝  " << "\033[0m";
+		std::cout << m_iFinishedGens << "/" << m_Structs.m_Generators.size() << "x finished Gens: ";
+		std::cout << "\033[92m" << u8"𔔝 " << "\033[0m";
 
 		//To catch the game input that the user enters
 		m_cPlayerInput = _getch();
