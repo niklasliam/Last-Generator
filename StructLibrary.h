@@ -69,8 +69,9 @@ public:
 	{
 		int m_iKillerPosX = 0;
 		int m_iKillerPosY = 0;
+		char m_cLastTile = ' ';
 	};
-	Killer m_Killer;
+	std::vector<Killer> m_Killers;
 
 
 	struct LevelLayout 
@@ -83,7 +84,7 @@ public:
 		std::vector<Vault> m_Vaults;
 		std::vector<Pallet> m_Pallets;
 		std::vector<Keypad> m_Keypads;
-		Killer m_Killer;
+		std::vector<Killer> m_Killers;
 	};
 };
 

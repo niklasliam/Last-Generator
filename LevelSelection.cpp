@@ -94,7 +94,7 @@ CStructLibrary::LevelLayout CLevelSelection::InitializeFirstLevel()
 	level.m_Keypads.push_back({ 1, 9, 2 });
 
 	//Killer
-	level.m_Killer = { 2, 2 };
+	level.m_Killers.push_back({ 2, 2 });
 
 	return level;
 }
@@ -127,7 +127,7 @@ CStructLibrary::LevelLayout CLevelSelection::InitializeSecondLevel()
 	level.m_Keypads.push_back({ 1, 16, 1 });
 
 	//Killer
-	level.m_Killer = { 2, 2 };
+	level.m_Killers.push_back({ 2, 2 });
 
 	return level;
 }
@@ -162,7 +162,8 @@ CStructLibrary::LevelLayout CLevelSelection::InitializeThirdLevel()
 	level.m_Keypads.push_back({ 21, 25, 1 });
 
 	//Killer
-	level.m_Killer = { 2, 2 };
+	level.m_Killers.push_back({ 2, 2 });
+	level.m_Killers.push_back({ 4, 4 });
 
 	return level;
 }
@@ -194,7 +195,7 @@ CStructLibrary::LevelLayout CLevelSelection::InitializeFourthLevel()
 	level.m_Keypads.push_back({ 13, 18, 0 });
 
 	//Killer
-	level.m_Killer = { 2, 2 };
+	level.m_Killers.push_back({ 2, 2 });
 
 	return level;
 }

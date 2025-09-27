@@ -8,12 +8,13 @@
 /// I used this website https://www.geeksforgeeks.org/dsa/breadth-first-search-or-bfs-for-a-graph/ to understand the BFS
 /// and got additional help from Perplexity AI to help me with this part of the code.
 /// </summary>
-CKiller::Node CKiller::HuntPlayer(std::vector<std::vector<char>>& m_cRoom,
+CKiller::Node CKiller::HuntPlayer(const std::vector<std::vector<char>>& m_cRoom,
 	int m_iRoomX,
 	int m_iRoomY,
 	int m_iPlayerX,
 	int m_iPlayerY,
-	const CStructLibrary& structs)
+	const CStructLibrary& structs,
+	const CStructLibrary::Killer& killer)
 {
 	//The queue for the BFS, saves positions that need to be checked
 	std::queue<Node> q;
@@ -21,7 +22,7 @@ CKiller::Node CKiller::HuntPlayer(std::vector<std::vector<char>>& m_cRoom,
 	std::map<std::pair<int, int>, std::pair<int, int>> parent;
 
 	//The starting node, the current killer position
-	Node start = { structs.m_Killer.m_iKillerPosX, structs.m_Killer.m_iKillerPosY };
+	Node start = { killer.m_iKillerPosX, killer.m_iKillerPosY };
 	//The target node, the player that should be reached
 	Node target = { m_iPlayerX, m_iPlayerY };
 

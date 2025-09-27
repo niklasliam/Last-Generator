@@ -27,7 +27,7 @@ void CGame::InitializeRoom(const CStructLibrary::LevelLayout& level)
 	m_Structs.m_Generators = level.m_Generators;
 	m_Structs.m_Doors = level.m_Doors;
 	m_Structs.m_Keypads = level.m_Keypads;
-	m_Structs.m_Killer = level.m_Killer;
+	m_Structs.m_Killers = level.m_Killers;
 
 
 	//For room creation
@@ -85,7 +85,10 @@ void CGame::InitializeRoom(const CStructLibrary::LevelLayout& level)
 			}
 
 			//Killer
-			m_Room[m_Structs.m_Killer.m_iKillerPosY][m_Structs.m_Killer.m_iKillerPosX] = 'K';
+			for (auto& killer : m_Structs.m_Killers)
+			{
+				m_Room[killer.m_iKillerPosY][killer.m_iKillerPosX] = 'K';
+			}
 		}
 	}
 }
@@ -320,38 +323,34 @@ void CGame::GameLoop(void)
 		
 		//Pointer?
 		CKiller killer;
-		if (m_bPlayerMoved && !m_bIsPlayerGone)
+		for (auto& killerStruct : m_Structs.m_Killers)
 		{
-			//Move killer
+			m_Room[killerStruct.m_iKillerPosY][killerStruct.m_iKillerPosX] = killerStruct.m_cLastTile;
+
 			CKiller::Node nextStep = killer.HuntPlayer(m_Room,
 				m_iRoomX,
 				m_iRoomY,
 				m_iPlayerX,
 				m_iPlayerY,
-				m_Structs);
+				m_Structs,
+				killerStruct); // <--- den aktuellen Killer übergeben
 
-			for (auto& pallets : m_Structs.m_Pallets)
-			{
-				//Clear previous space and put pallet back if it was pallet
-				if (m_Room[m_Structs.m_Killer.m_iKillerPosY][m_Structs.m_Killer.m_iKillerPosX] == m_Room[pallets.m_iPalletPosMidY][pallets.m_iPalletPosMidX])
-				{
-					m_Room[m_Structs.m_Killer.m_iKillerPosY][m_Structs.m_Killer.m_iKillerPosX] = 'T';
-				}
-				else m_Room[m_Structs.m_Killer.m_iKillerPosY][m_Structs.m_Killer.m_iKillerPosX] = ' ';
-			}
+			// UnterTile für den neuen Platz merken
+			killerStruct.m_cLastTile = m_Room[nextStep.y][nextStep.x];
 
-			//Update killer position
-			m_Structs.m_Killer.m_iKillerPosX = nextStep.x;
-			m_Structs.m_Killer.m_iKillerPosY = nextStep.y;
+			// Update Position
+			killerStruct.m_iKillerPosX = nextStep.x;
+			killerStruct.m_iKillerPosY = nextStep.y;
 
-			//Draw killer
-			m_Room[m_Structs.m_Killer.m_iKillerPosY][m_Structs.m_Killer.m_iKillerPosX] = 'K';
+			// Zeichne Killer
+			m_Room[killerStruct.m_iKillerPosY][killerStruct.m_iKillerPosX] = 'K';
 
-			//Check if game over
-			if (m_Structs.m_Killer.m_iKillerPosX == m_iPlayerX && m_Structs.m_Killer.m_iKillerPosY == m_iPlayerY)
+			// Check Game Over
+			if (killerStruct.m_iKillerPosX == m_iPlayerX && killerStruct.m_iKillerPosY == m_iPlayerY)
 			{
 				m_bIsLooping = false;
 				GameOver();
+				break; // sonst laufen die anderen Killer noch weiter
 			}
 		}
 	}

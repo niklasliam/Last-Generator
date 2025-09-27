@@ -8,12 +8,13 @@ class CKiller
 {
 public:
 	struct Node { int x, y; };
-    Node HuntPlayer(std::vector<std::vector<char>>& m_cRoom,
+    Node HuntPlayer(const std::vector<std::vector<char>>& m_cRoom,
         int m_iRoomX,
         int m_iRoomY,
         int m_iPlayerX,
         int m_iPlayerY,
-        const CStructLibrary& structs);
+        const CStructLibrary& structs,
+        const CStructLibrary::Killer& killer);
 };
 
 #endif // !KILLER_H
