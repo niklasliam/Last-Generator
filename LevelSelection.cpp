@@ -2,6 +2,10 @@
 #include <iostream>
 #include <conio.h>
 
+/// <summary>
+/// This will present the user with an option to chose between different levels,
+/// that can be selected by desire.
+/// </summary>
 bool CLevelSelection::SelectLevel(CStructLibrary::LevelLayout& level)
 {
 #ifdef _WIN32
@@ -62,10 +66,14 @@ bool CLevelSelection::SelectLevel(CStructLibrary::LevelLayout& level)
 			break;
 		}
 	}
-	//When nothing selected for fall back
+
+	//When nothing is selected for fall back
 	return false;
 }
 
+/// <summary>
+/// The Layout for the first level.
+/// </summary>
 CStructLibrary::LevelLayout CLevelSelection::InitializeFirstLevel()
 {
 	CStructLibrary::LevelLayout level;
@@ -99,6 +107,9 @@ CStructLibrary::LevelLayout CLevelSelection::InitializeFirstLevel()
 	return level;
 }
 
+/// <summary>
+/// The Layout for the second level.
+/// </summary>
 CStructLibrary::LevelLayout CLevelSelection::InitializeSecondLevel()
 {
 	CStructLibrary::LevelLayout level;
@@ -132,6 +143,9 @@ CStructLibrary::LevelLayout CLevelSelection::InitializeSecondLevel()
 	return level;
 }
 
+/// <summary>
+/// The Layout for the third level.
+/// </summary>
 CStructLibrary::LevelLayout CLevelSelection::InitializeThirdLevel()
 {
 	CStructLibrary::LevelLayout level;
@@ -168,6 +182,9 @@ CStructLibrary::LevelLayout CLevelSelection::InitializeThirdLevel()
 	return level;
 }
 
+/// <summary>
+/// The Layout for the fourth level.
+/// </summary>
 CStructLibrary::LevelLayout CLevelSelection::InitializeFourthLevel()
 {
 	CStructLibrary::LevelLayout level;

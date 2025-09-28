@@ -30,6 +30,10 @@ private:
 	bool m_bUnlockedKeypads = false;
 	bool m_bPlayerMoved = false;
 	bool m_bIsPlayerGone = false;
+	bool m_bIsNextToGen = false;
+	bool m_bIsNextToPad = false;
+	bool m_bIsNextToPallet = false;
+
 	CStructLibrary m_Structs;
 	CGame* m_pGame = nullptr;
 

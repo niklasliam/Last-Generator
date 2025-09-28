@@ -116,11 +116,18 @@ void CEngine::Run(void)
 	}
 }
 
+/// <summary>
+/// To check if the application should be running.
+/// </summary>
 bool CEngine::GetRun(void)
 {
 	return m_bIsRunning;
 }
 
+/// <summary>
+/// Will appear when the user closes the application.
+/// </summary>
+/// <param name=""></param>
 void CEngine::Finalize(void)
 {
 #ifdef _WIN32

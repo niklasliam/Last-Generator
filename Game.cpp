@@ -2,8 +2,7 @@
 #include "StructLibrary.h"
 #include "Killer.h"
 #include <iostream>
-#include <map>
-#include <queue>
+
 
 /// <summary>
 /// Will create the room according to the measurements, with 
@@ -52,6 +51,7 @@ void CGame::InitializeRoom(const CStructLibrary::LevelLayout& level)
 				m_Room[y][x] = ' '; 
 			}
 
+			//Define vault 
 			for (auto& vault : m_Structs.m_Vaults)
 			{
 				m_Room[vault.m_iVaultPosUpY][vault.m_iVaultPosUpX] = 'H';
@@ -59,6 +59,7 @@ void CGame::InitializeRoom(const CStructLibrary::LevelLayout& level)
 				m_Room[vault.m_iVaultPosDownY][vault.m_iVaultPosDownX] = 'H';
 			}
 
+			//Define pallets
 			for (auto& pallet : m_Structs.m_Pallets)
 			{
 				m_Room[pallet.m_iPalletPosUpY][pallet.m_iPalletPosUpX] = 'R';
@@ -241,14 +242,14 @@ void CGame::GameLoop(void)
 			//For the gens
 			for (auto& gen : m_Structs.m_Generators)
 			{
-				bool isNextToGen =
+				     m_bIsNextToGen =
 					(m_iPlayerX == gen.m_iGenPosX && m_iPlayerY == gen.m_iGenPosY - 1) ||
 					(m_iPlayerX == gen.m_iGenPosX && m_iPlayerY == gen.m_iGenPosY + 1) ||
 					(m_iPlayerX == gen.m_iGenPosX - 1 && m_iPlayerY == gen.m_iGenPosY) ||
 					(m_iPlayerX == gen.m_iGenPosX + 1 && m_iPlayerY == gen.m_iGenPosY);
 
 				//Check if player is close and the gen needs to be done
-				if (isNextToGen && !gen.m_bIsGenDone)
+				if (m_bIsNextToGen && !gen.m_bIsGenDone)
 				{
 					//Add progress
 					gen.m_iGenProg++;
@@ -272,14 +273,14 @@ void CGame::GameLoop(void)
 			//For the keypads
 			for (auto& keypads : m_Structs.m_Keypads)
 			{
-				bool isNextToPad =
+				    m_bIsNextToPad =
 					(m_iPlayerX == keypads.m_iKeyPosX && m_iPlayerY == keypads.m_iKeyPosY - 1) ||
 					(m_iPlayerX == keypads.m_iKeyPosX && m_iPlayerY == keypads.m_iKeyPosY + 1) ||
 					(m_iPlayerX == keypads.m_iKeyPosX - 1 && m_iPlayerY == keypads.m_iKeyPosY) ||
 					(m_iPlayerX == keypads.m_iKeyPosX + 1 && m_iPlayerY == keypads.m_iKeyPosY);
 
 				//Check if player is close, the keypads are unlocked and need to be done
-				if (isNextToPad && m_bUnlockedKeypads && !keypads.m_bIsKeyDone)
+				if (m_bIsNextToPad && m_bUnlockedKeypads && !keypads.m_bIsKeyDone)
 				{
 					//Add progress
 					keypads.m_iKeyProg++;
@@ -304,15 +305,16 @@ void CGame::GameLoop(void)
 				}
 			}
 
+			//Define the pallets
 			for (auto& pallets : m_Structs.m_Pallets)
 			{
-				bool isNextToPallet = 
+				    m_bIsNextToPallet = 
 					(m_iPlayerX == pallets.m_iPalletPosMidX && m_iPlayerY == pallets.m_iPalletPosMidY - 1) ||
 					(m_iPlayerX == pallets.m_iPalletPosMidX && m_iPlayerY == pallets.m_iPalletPosMidY + 1) ||
 					(m_iPlayerX == pallets.m_iPalletPosMidX - 1 && m_iPlayerY == pallets.m_iPalletPosMidY) ||
 					(m_iPlayerX == pallets.m_iPalletPosMidX + 1 && m_iPlayerY == pallets.m_iPalletPosMidY);
 
-				if (isNextToPallet && !pallets.m_bWasDrooped)
+				if (m_bIsNextToPallet && !pallets.m_bWasDrooped)
 				{
 					pallets.m_bWasDrooped = true;
 					m_Room[pallets.m_iPalletPosMidY][pallets.m_iPalletPosMidX] = 'I';
@@ -321,36 +323,38 @@ void CGame::GameLoop(void)
 			break;
 		}
 		
-		//Pointer?
+		//Create the killer logic that will hunt the player
 		CKiller killer;
 		for (auto& killerStruct : m_Structs.m_Killers)
 		{
+			//Save the last position of the killer
 			m_Room[killerStruct.m_iKillerPosY][killerStruct.m_iKillerPosX] = killerStruct.m_cLastTile;
 
+			//The next step for the killer will be determined
 			CKiller::Node nextStep = killer.HuntPlayer(m_Room,
 				m_iRoomX,
 				m_iRoomY,
 				m_iPlayerX,
 				m_iPlayerY,
 				m_Structs,
-				killerStruct); // <--- den aktuellen Killer übergeben
+				killerStruct); 
 
-			// UnterTile für den neuen Platz merken
+			//Before stepping onto the next tile, the killer "remembers" what kind of tile it steps on
 			killerStruct.m_cLastTile = m_Room[nextStep.y][nextStep.x];
 
-			// Update Position
+			//Update the killer position
 			killerStruct.m_iKillerPosX = nextStep.x;
 			killerStruct.m_iKillerPosY = nextStep.y;
 
-			// Zeichne Killer
+			//Draw the killer at the new position
 			m_Room[killerStruct.m_iKillerPosY][killerStruct.m_iKillerPosX] = 'K';
 
-			// Check Game Over
+			//Initiate the game over when the killer reaches the player position
 			if (killerStruct.m_iKillerPosX == m_iPlayerX && killerStruct.m_iKillerPosY == m_iPlayerY)
 			{
 				m_bIsLooping = false;
 				GameOver();
-				break; // sonst laufen die anderen Killer noch weiter
+				break; 
 			}
 		}
 	}

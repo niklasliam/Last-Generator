@@ -4,7 +4,9 @@
 
 
 /// <summary>
-/// The BFS that will make the Killer know the fastest route to the player.
+/// The BFS that will make the Killer know the fastest route to the player, by calculating the shortest path
+/// to the desired position. The BFS algorithm goes through every possible move step by step and then in the end,
+/// returns the most efficient one.
 /// I used this website https://www.geeksforgeeks.org/dsa/breadth-first-search-or-bfs-for-a-graph/ to understand the BFS
 /// and got additional help from Perplexity AI to help me with this part of the code.
 /// </summary>
@@ -16,7 +18,7 @@ CKiller::Node CKiller::HuntPlayer(const std::vector<std::vector<char>>& m_cRoom,
 	const CStructLibrary& structs,
 	const CStructLibrary::Killer& killer)
 {
-	//The queue for the BFS, saves positions that need to be checked
+	//The queue for the BFS, saves positions that need to be checked 
 	std::queue<Node> q;
 	//Saves for every position where the killer came from to track the path later on
 	std::map<std::pair<int, int>, std::pair<int, int>> parent;
@@ -26,7 +28,7 @@ CKiller::Node CKiller::HuntPlayer(const std::vector<std::vector<char>>& m_cRoom,
 	//The target node, the player that should be reached
 	Node target = { m_iPlayerX, m_iPlayerY };
 
-	//Push start node in queue, initiate BSF
+	//Start the BFS algorithm at the current killer position 
 	q.push(start);
 	//The parent node to register that it wont go further back
 	parent[{start.x, start.y}] = { -1, -1 };
