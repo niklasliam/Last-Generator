@@ -25,8 +25,8 @@ private:
 	const string M_S_INI_CMD = string("The Labubu Escape");
 	const string M_S_START_CMD = string("1. Start Game");
 	const string M_S_INST_CMD = string("2. Game Instructions");
-	const string M_S_CRED_CMD = string("3. Credits");
-	const string M_S_EXIT_CMD = string("4. Exit");
+	const string M_S_CRED_CMD = string("4. Credits");
+	const string M_S_EXIT_CMD = string("5. Exit");
 	const string M_S_FIN_CMD = string("Application ended...");
 	const string M_S_CLS_CMD = string("cls");
 	const string M_S_RULE_CMD = string("The Instuctions of the Game:");
@@ -42,8 +42,9 @@ private:
 		MC_None = 0,
 		MC_Start = '1',
 		MC_Rules = '2',
-		MC_Credits = '3',
-		MC_Quit = '4',
+		MC_Maps = '3',
+		MC_Credits = '4',
+		MC_Quit = '5',
 		MC_Count 
 	};
 };

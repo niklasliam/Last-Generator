@@ -1,6 +1,7 @@
 ﻿#include "Engine.h"
 #include "Game.h"
 #include "LevelSelection.h"
+#include "Maps.h"
 #include <iostream>
 #include <windows.h>
 
@@ -24,6 +25,8 @@ void CEngine::Initialize(void)
 	std::cout << M_S_START_CMD << std::endl;
 	std::cout << std::endl;
 	std::cout << M_S_INST_CMD << std::endl;
+	std::cout << std::endl;
+	std::cout << "3. Map Overview" << std::endl;
 	std::cout << std::endl;
 	std::cout << M_S_CRED_CMD << std::endl;
 	std::cout << std::endl;
@@ -78,6 +81,18 @@ void CEngine::Run(void)
 		std::cout << M_S_RULE_CMD << std::endl;
 		std::cout << std::endl;
 		m_cInstInput = _getch();
+		Initialize();
+		break;
+	}
+
+	//This will display the playable maps
+	case E_MENU_COMMAND::MC_Maps:
+	{
+#ifdef _WIN32
+		system(M_S_CLS_CMD.c_str());
+#endif
+		CMaps maps;
+		maps.DisplayMapSelection();
 		Initialize();
 		break;
 	}
