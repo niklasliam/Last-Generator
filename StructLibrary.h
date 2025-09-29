@@ -53,7 +53,15 @@ public:
 	};
 	std::vector<Pallet> m_Pallets;
 
-	//The Keypad the player needs to interact with to open the door
+	//The walls that act as obsticales
+	struct Wall
+	{
+		int32_t m_iWallPosX = 0;
+		int32_t m_iWallPosY = 0;
+	};
+	std::vector<Wall> m_Walls;
+
+	//The keypad the player needs to interact with to open the door
 	struct Keypad
 	{
 		int32_t m_iKeyPosX = 0;
@@ -74,7 +82,6 @@ public:
 	};
 	std::vector<Killer> m_Killers;
 
-
 	struct LevelLayout 
 	{
 		int32_t m_iHeight = 0;
@@ -84,6 +91,7 @@ public:
 		std::vector<Door> m_Doors;
 		std::vector<Vault> m_Vaults;
 		std::vector<Pallet> m_Pallets;
+		std::vector<Wall> m_Walls;
 		std::vector<Keypad> m_Keypads;
 		std::vector<Killer> m_Killers;
 	};

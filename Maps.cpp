@@ -4,7 +4,7 @@
 
 void CMaps::DisplayMapSelection(void)
 {
-	std::cout << "Select one of the follwoing maps to view the specific layout:" << std::endl;
+	std::cout << "Select one of the following maps to view the specific layout:" << std::endl;
 	std::cout << std::endl;
 	std::cout << "1: Test" << std::endl;
 	std::cout << "2: Test" << std::endl;
@@ -110,6 +110,7 @@ void CMaps::ChooseMap(void)
 			std::cout << "2: Test" << std::endl;
 			std::cout << "3: Test" << std::endl;
 			std::cout << "4: Test" << std::endl;
+			std::cout << "5: Return to main menu" << std::endl;
 			std::cout << std::endl;
 			std::cout << "ERROR: " << m_cMapInput << " is an unvalid input!" << std::endl;
 			break;

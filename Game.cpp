@@ -23,6 +23,7 @@ void CGame::InitializeRoom(const CStructLibrary::LevelLayout& level)
 	//Level components
 	m_Structs.m_Vaults = level.m_Vaults;
 	m_Structs.m_Pallets = level.m_Pallets;
+	m_Structs.m_Walls = level.m_Walls;
 	m_Structs.m_Generators = level.m_Generators;
 	m_Structs.m_Doors = level.m_Doors;
 	m_Structs.m_Keypads = level.m_Keypads;
@@ -65,6 +66,12 @@ void CGame::InitializeRoom(const CStructLibrary::LevelLayout& level)
 				m_Room[pallet.m_iPalletPosUpY][pallet.m_iPalletPosUpX] = 'R';
 				m_Room[pallet.m_iPalletPosMidY][pallet.m_iPalletPosMidX] = 'T';
 				m_Room[pallet.m_iPalletPosDownY][pallet.m_iPalletPosDownX] = 'R';
+			}
+
+			//Draw Walls
+			for (auto& wall : m_Structs.m_Walls)
+			{
+				m_Room[wall.m_iWallPosY][wall.m_iWallPosX] = 'H';
 			}
 
 			//Draw the gens
@@ -231,11 +238,7 @@ void CGame::GameLoop(void)
 			m_bPlayerMoved = false;
 			break;
 
-		default:
-			m_bPlayerMoved = false;
-			break;
-
-		//Default interaction (for gens, and keypads)
+		//Default interaction (for gens keypads and pallets)
 		case E_GAME_COMMAND::GC_Interact:
 
 			m_bPlayerMoved = true;
@@ -321,41 +324,49 @@ void CGame::GameLoop(void)
 				}
 			}
 			break;
+
+		default:
+			m_bPlayerMoved = false;
+			break;
 		}
+		
 		
 		//Create the killer logic that will hunt the player
 		CKiller killer;
 		for (auto& killerStruct : m_Structs.m_Killers)
 		{
-			//Save the last position of the killer
-			m_Room[killerStruct.m_iKillerPosY][killerStruct.m_iKillerPosX] = killerStruct.m_cLastTile;
-
-			//The next step for the killer will be determined
-			CKiller::Node nextStep = killer.HuntPlayer(m_Room,
-				m_iRoomX,
-				m_iRoomY,
-				m_iPlayerX,
-				m_iPlayerY,
-				m_Structs,
-				killerStruct); 
-
-			//Before stepping onto the next tile, the killer "remembers" what kind of tile it steps on
-			killerStruct.m_cLastTile = m_Room[nextStep.y][nextStep.x];
-
-			//Update the killer position
-			killerStruct.m_iKillerPosX = nextStep.x;
-			killerStruct.m_iKillerPosY = nextStep.y;
-
-			//Draw the killer at the new position
-			m_Room[killerStruct.m_iKillerPosY][killerStruct.m_iKillerPosX] = 'K';
-
-			//Initiate the game over when the killer reaches the player position
-			if (killerStruct.m_iKillerPosX == m_iPlayerX && killerStruct.m_iKillerPosY == m_iPlayerY)
+			if (m_bPlayerMoved)
 			{
-				m_bIsLooping = false;
-				GameOver();
-				break; 
-			}
+				//Save the last position of the killer
+				m_Room[killerStruct.m_iKillerPosY][killerStruct.m_iKillerPosX] = killerStruct.m_cLastTile;
+
+				//The next step for the killer will be determined
+				CKiller::Node nextStep = killer.HuntPlayer(m_Room,
+					m_iRoomX,
+					m_iRoomY,
+					m_iPlayerX,
+					m_iPlayerY,
+					m_Structs,
+					killerStruct);
+
+				//Before stepping onto the next tile, the killer "remembers" what kind of tile it steps on
+				killerStruct.m_cLastTile = m_Room[nextStep.y][nextStep.x];
+
+				//Update the killer position
+				killerStruct.m_iKillerPosX = nextStep.x;
+				killerStruct.m_iKillerPosY = nextStep.y;
+
+				//Draw the killer at the new position
+				m_Room[killerStruct.m_iKillerPosY][killerStruct.m_iKillerPosX] = 'K';
+
+				//Initiate the game over when the killer reaches the player position
+				if (killerStruct.m_iKillerPosX == m_iPlayerX && killerStruct.m_iKillerPosY == m_iPlayerY && !m_bIsPlayerGone)
+				{
+					m_bIsLooping = false;
+					GameOver();
+					break;
+				}
+			}	
 		}
 	}
 }

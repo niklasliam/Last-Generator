@@ -82,10 +82,17 @@ CStructLibrary::LevelLayout CLevelSelection::InitializeFirstLevel()
 
 	//Vaults
 	level.m_Vaults.push_back({ 19, 11, 19, 12, 19, 13 });
+	level.m_Walls.push_back({ 18, 11 });
+	level.m_Walls.push_back({ 20, 13 });
+
 	level.m_Vaults.push_back({ 7, 16, 8, 16, 9, 16 });
+	level.m_Walls.push_back({ 10, 16 });
+	
 
 	//Pallets
 	level.m_Pallets.push_back({ 12, 3, 12, 4, 12, 5 });
+	level.m_Walls.push_back({ 12, 2 });
+	level.m_Walls.push_back({ 12, 1 });
 
 	//Generators
 	level.m_Generators.push_back({ 17, 4 });
@@ -118,11 +125,21 @@ CStructLibrary::LevelLayout CLevelSelection::InitializeSecondLevel()
 
 	//Vaults
 	level.m_Vaults.push_back({ 7, 12, 7, 13, 7, 14 });
+
 	level.m_Vaults.push_back({ 17, 3, 18, 3, 19, 3 });
+	level.m_Walls.push_back({ 17, 2 });
+	level.m_Walls.push_back({ 17, 1 });
 
 	//Pallets
 	level.m_Pallets.push_back({ 23, 8, 23, 9, 23, 10 });
+	level.m_Walls.push_back({ 22, 8 });
+	level.m_Walls.push_back({ 24, 8 });
+	level.m_Walls.push_back({ 22, 10 });
+	level.m_Walls.push_back({ 24, 10 });
+
 	level.m_Pallets.push_back({ 26, 15, 27, 15, 28, 15 });
+	level.m_Walls.push_back({ 25, 15 });
+	level.m_Walls.push_back({ 29, 15 });
 
 	//Generators
 	level.m_Generators.push_back({ 32, 15 });
@@ -153,8 +170,13 @@ CStructLibrary::LevelLayout CLevelSelection::InitializeThirdLevel()
 	level.m_iHeight = 27;
 
 	//Vaults
-	level.m_Vaults.push_back({ 5, 7, 5, 8, 5, 9 });
+	level.m_Vaults.push_back({ 3, 7, 3, 8, 3, 9 });
+	level.m_Vaults.push_back({ 1, 9 , 2, 9 });
+	level.m_Walls.push_back({ 3, 6 });
+	level.m_Walls.push_back({ 3, 5 });
+
 	level.m_Vaults.push_back({ 11, 23, 12, 23, 13, 23 });
+	level.m_Vaults.push_back({ 13, 24, 13, 25 });
 
 	//Pallets
 	level.m_Pallets.push_back({ 36, 10, 36, 11, 36, 12 });
@@ -177,7 +199,7 @@ CStructLibrary::LevelLayout CLevelSelection::InitializeThirdLevel()
 
 	//Killer
 	level.m_Killers.push_back({ 2, 2 });
-	level.m_Killers.push_back({ 4, 4 });
+	level.m_Killers.push_back({ 42, 24 });
 
 	return level;
 }
