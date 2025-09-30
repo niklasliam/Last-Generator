@@ -1,17 +1,26 @@
 #ifndef MAPS_H
 #define MAPS_H
 
+#include<vector>
+
 #pragma once
 class CMaps
 {
 public:
 	void DisplayMapSelection(void);
 	void ChooseMap(void);
+	void DisplayFirstMap(void);
+	void DisplaySecondMap(void);
+	void DisplayThirdMap(void);
+	void DisplayFourthMap(void);
 
 private:
 	bool m_bIsLooping = false;
 	char m_cMapInput = ' ';
 	char m_cCheckInput = ' ';
+	int32_t m_iRoomX = 0;
+	int32_t m_iRoomY = 0;
+	std::vector<std::vector<char>> m_Room;
 
 
 	/// <summary>
