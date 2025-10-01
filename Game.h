@@ -20,9 +20,10 @@ public:
 private:
 	int32_t m_iRoomX = 0;
 	int32_t m_iRoomY = 0;
-	std::vector<std::vector<char>> m_Room;
 	int32_t m_iPlayerX = 0;
 	int32_t m_iPlayerY = 0;
+
+	std::vector<std::vector<char>> m_Room;
 	bool m_bIsLooping = false;
 	char m_cPlayerInput = ' ';
 	char m_cScreenInput = ' ';
@@ -34,8 +35,9 @@ private:
 	bool m_bIsNextToPad = false;
 	bool m_bIsNextToPallet = false;
 
-	CStructLibrary m_Structs;
-	CGame* m_pGame = nullptr;
+	CStructLibrary m_structs;
+	//std::vector<CStructLibrary::Generator> m_generators = {};
+
 
 	const string M_S_WON_CMD = "You Won";
 	const string M_S_OVER_CMD = u8R"(

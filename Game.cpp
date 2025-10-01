@@ -21,13 +21,14 @@ void CGame::InitializeRoom(const CStructLibrary::LevelLayout& level)
 
 
 	//Level components
-	m_Structs.m_Vaults = level.m_Vaults;
-	m_Structs.m_Pallets = level.m_Pallets;
-	m_Structs.m_Walls = level.m_Walls;
-	m_Structs.m_Generators = level.m_Generators;
-	m_Structs.m_Doors = level.m_Doors;
-	m_Structs.m_Keypads = level.m_Keypads;
-	m_Structs.m_Killers = level.m_Killers;
+	m_structs.m_Vaults = level.m_Vaults;
+	m_structs.m_Pallets = level.m_Pallets;
+	m_structs.m_Walls = level.m_Walls;
+	m_structs.m_Generators = level.m_Generators;
+	//m_generators = level.m_Generators;
+	m_structs.m_Doors = level.m_Doors;
+	m_structs.m_Keypads = level.m_Keypads;
+	m_structs.m_Killers = level.m_Killers;
 
 
 	//For room creation
@@ -53,7 +54,7 @@ void CGame::InitializeRoom(const CStructLibrary::LevelLayout& level)
 			}
 
 			//Define vault 
-			for (auto& vault : m_Structs.m_Vaults)
+			for (auto& vault : m_structs.m_Vaults)
 			{
 				m_Room[vault.m_iVaultPosUpY][vault.m_iVaultPosUpX] = 'H';
 				m_Room[vault.m_iVaultPosMidY][vault.m_iVaultPosMidX] = 'I';
@@ -61,7 +62,7 @@ void CGame::InitializeRoom(const CStructLibrary::LevelLayout& level)
 			}
 
 			//Define pallets
-			for (auto& pallet : m_Structs.m_Pallets)
+			for (auto& pallet : m_structs.m_Pallets)
 			{
 				m_Room[pallet.m_iPalletPosUpY][pallet.m_iPalletPosUpX] = 'R';
 				m_Room[pallet.m_iPalletPosMidY][pallet.m_iPalletPosMidX] = 'T';
@@ -69,31 +70,31 @@ void CGame::InitializeRoom(const CStructLibrary::LevelLayout& level)
 			}
 
 			//Draw Walls
-			for (auto& wall : m_Structs.m_Walls)
+			for (auto& wall : m_structs.m_Walls)
 			{
 				m_Room[wall.m_iWallPosY][wall.m_iWallPosX] = 'H';
 			}
 
 			//Draw the gens
-			for (auto& gen : m_Structs.m_Generators)
+			for (auto& gen : m_structs.m_Generators)
 			{
 				m_Room[gen.m_iGenPosY][gen.m_iGenPosX] = 'G';
 			}
 
 			//Draw the doors
-			for (auto& doors : m_Structs.m_Doors)
+			for (auto& doors : m_structs.m_Doors)
 			{
 				m_Room[doors.m_iDoorPosY][doors.m_iDoorPosX] = 'D';
 			}
 
 			//Draw the keypads
-			for (auto& keypads : m_Structs.m_Keypads)
+			for (auto& keypads : m_structs.m_Keypads)
 			{
 				m_Room[keypads.m_iKeyPosY][keypads.m_iKeyPosX] = '*';
 			}
 
 			//Killer
-			for (auto& killer : m_Structs.m_Killers)
+			for (auto& killer : m_structs.m_Killers)
 			{
 				m_Room[killer.m_iKillerPosY][killer.m_iKillerPosX] = 'K';
 			}
@@ -171,9 +172,9 @@ void CGame::GameLoop(void)
 		//Third Line
 		std::cout << std::endl;
 		std::cout << std::endl;
-		std::cout << m_Structs.m_Generators.size() << "x Gens: ";
+		std::cout << m_structs.m_Generators.size() << "x Gens: ";
 		std::cout << "\033[91m" << u8"𔔝  " << "\033[0m";
-		std::cout << m_iFinishedGens << "/" << m_Structs.m_Generators.size() << "x finished Gens: ";
+		std::cout << m_iFinishedGens << "/" << m_structs.m_Generators.size() << "x finished Gens: ";
 		std::cout << "\033[92m" << u8"𔔝 " << "\033[0m";
 
 		//To catch the game input that the user enters
@@ -184,7 +185,7 @@ void CGame::GameLoop(void)
 		case E_GAME_COMMAND::GC_Up:
 			m_bPlayerMoved = true;
 			if (m_Room[m_iPlayerY - 1][m_iPlayerX] == ' ' || m_Room[m_iPlayerY - 1][m_iPlayerX] == 'T') m_iPlayerY--;
-			else if (m_Room[m_iPlayerY - 1][m_iPlayerX] == 'I') m_iPlayerY--, m_iPlayerY--;
+			else if (m_Room[m_iPlayerY - 1][m_iPlayerX] == 'I') m_iPlayerY -= 2;
 			else if (m_Room[m_iPlayerY - 1][m_iPlayerX] == 'E') 
 			{
 				m_bIsLooping = false;
@@ -196,7 +197,7 @@ void CGame::GameLoop(void)
 		case E_GAME_COMMAND::GC_Down:
 			m_bPlayerMoved = true;
 			if (m_Room[m_iPlayerY + 1][m_iPlayerX] == ' ' || m_Room[m_iPlayerY + 1][m_iPlayerX] == 'T') m_iPlayerY++;
-			else if (m_Room[m_iPlayerY + 1][m_iPlayerX] == 'I') m_iPlayerY++, m_iPlayerY++;
+			else if (m_Room[m_iPlayerY + 1][m_iPlayerX] == 'I') m_iPlayerY += 2;
 			//To exit through the opened door
 			else if (m_Room[m_iPlayerY + 1][m_iPlayerX] == 'E') 
 			{ 
@@ -210,7 +211,7 @@ void CGame::GameLoop(void)
 			m_bPlayerMoved = true;
 			if (m_Room[m_iPlayerY][m_iPlayerX - 1] == ' ' || m_Room[m_iPlayerY][m_iPlayerX - 1] == 'T') m_iPlayerX--;
 			//To vault the obsticale
-			else if (m_Room[m_iPlayerY][m_iPlayerX - 1] == 'I') m_iPlayerX--, m_iPlayerX--;
+			else if (m_Room[m_iPlayerY][m_iPlayerX - 1] == 'I') m_iPlayerX -= 2;
 			else if (m_Room[m_iPlayerY][m_iPlayerX - 1] == 'E')
 			{
 				m_bIsLooping = false;
@@ -223,7 +224,7 @@ void CGame::GameLoop(void)
 			m_bPlayerMoved = true;
 			if (m_Room[m_iPlayerY][m_iPlayerX + 1] == ' ' || m_Room[m_iPlayerY][m_iPlayerX + 1] == 'T') m_iPlayerX++;
 			//To vault the obsticale
-			else if (m_Room[m_iPlayerY][m_iPlayerX + 1] == 'I') m_iPlayerX++, m_iPlayerX++;
+			else if (m_Room[m_iPlayerY][m_iPlayerX + 1] == 'I') m_iPlayerX += 2;
 			//To exit through the opened door
 			else if (m_Room[m_iPlayerY][m_iPlayerX + 1] == 'E')
 			{
@@ -243,7 +244,7 @@ void CGame::GameLoop(void)
 
 			m_bPlayerMoved = true;
 			//For the gens
-			for (auto& gen : m_Structs.m_Generators)
+			for (auto& gen : m_structs.m_Generators)
 			{
 				     m_bIsNextToGen =
 					(m_iPlayerX == gen.m_iGenPosX && m_iPlayerY == gen.m_iGenPosY - 1) ||
@@ -266,7 +267,7 @@ void CGame::GameLoop(void)
 					}
 
 					//When all gens are done, unlock keypads
-					if (m_iFinishedGens == m_Structs.m_Generators.size())
+					if (m_iFinishedGens == m_structs.m_Generators.size())
 					{
 						m_bUnlockedKeypads = true;
 					}
@@ -274,7 +275,7 @@ void CGame::GameLoop(void)
 			}
 
 			//For the keypads
-			for (auto& keypads : m_Structs.m_Keypads)
+			for (auto& keypads : m_structs.m_Keypads)
 			{
 				    m_bIsNextToPad =
 					(m_iPlayerX == keypads.m_iKeyPosX && m_iPlayerY == keypads.m_iKeyPosY - 1) ||
@@ -295,9 +296,9 @@ void CGame::GameLoop(void)
 						
 						//Every keypad has their own door that will be powered
 						int doorIndex = keypads.m_iKeyIndex;
-						if (doorIndex >= 0 && doorIndex < m_Structs.m_Doors.size())
+						if (doorIndex >= 0 && doorIndex < m_structs.m_Doors.size())
 						{
-							CStructLibrary::Door& door = m_Structs.m_Doors[doorIndex];
+							CStructLibrary::Door& door = m_structs.m_Doors[doorIndex];
 							door.m_bIsOpen = true;
 
 							m_Room[keypads.m_iKeyPosY][keypads.m_iKeyPosX] = 'Q';
@@ -309,7 +310,7 @@ void CGame::GameLoop(void)
 			}
 
 			//Define the pallets
-			for (auto& pallets : m_Structs.m_Pallets)
+			for (auto& pallets : m_structs.m_Pallets)
 			{
 				    m_bIsNextToPallet = 
 					(m_iPlayerX == pallets.m_iPalletPosMidX && m_iPlayerY == pallets.m_iPalletPosMidY - 1) ||
@@ -333,7 +334,7 @@ void CGame::GameLoop(void)
 		
 		//Create the killer logic that will hunt the player
 		CKiller killer;
-		for (auto& killerStruct : m_Structs.m_Killers)
+		for (auto& killerStruct : m_structs.m_Killers)
 		{
 			if (m_bPlayerMoved)
 			{
@@ -346,7 +347,7 @@ void CGame::GameLoop(void)
 					m_iRoomY,
 					m_iPlayerX,
 					m_iPlayerY,
-					m_Structs,
+					m_structs,
 					killerStruct);
 
 				//Before stepping onto the next tile, the killer "remembers" what kind of tile it steps on

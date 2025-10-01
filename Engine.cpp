@@ -17,6 +17,8 @@ void CEngine::Initialize(void)
 
 #ifdef _WIN32 
 	system(M_S_CLS_CMD.c_str());
+//#else
+//	system("clear");
 #endif
 
 	std::cout << M_S_INI_CMD << std::endl;

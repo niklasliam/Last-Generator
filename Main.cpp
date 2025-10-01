@@ -6,7 +6,7 @@
 /// The main application and heart of the game, that is responsible
 /// for initializing looping and ending the application accordingly.
 /// </summary>
-/// <returns></returns>
+/// <returns>The error code of the Projec. 0 if no error occured.</returns>
 int main()
 {
 	CEngine* pEngine = nullptr;

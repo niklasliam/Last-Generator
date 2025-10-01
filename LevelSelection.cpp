@@ -62,7 +62,7 @@ bool CLevelSelection::SelectLevel(CStructLibrary::LevelLayout& level)
 			std::cout << M_S_THRD_CMD << std::endl;
 			std::cout << M_S_FRTH_CMD << std::endl;
 			std::cout << std::endl;
-			std::cout << M_S_ERR_CMD << m_cSelectionInput << M_S_NOCO_CMD << std::endl;		
+			std::cout << M_S_ERR_CMD << m_cSelectionInput << M_S_NOCO_CMD << std::endl;
 			break;
 		}
 	}
@@ -87,7 +87,7 @@ CStructLibrary::LevelLayout CLevelSelection::InitializeFirstLevel()
 
 	level.m_Vaults.push_back({ 7, 16, 8, 16, 9, 16 });
 	level.m_Walls.push_back({ 10, 16 });
-	
+
 
 	//Pallets
 	level.m_Pallets.push_back({ 12, 3, 12, 4, 12, 5 });
@@ -242,3 +242,7 @@ CStructLibrary::LevelLayout CLevelSelection::InitializeFourthLevel()
 }
 
 
+// Filestram opens .txt file with the level in it
+// For(each) loop iterates over each character
+// X and/or Y Coordinates increase for each iterations
+// Switch for each character, depnding what character, you add a wall or whatever (level.m_Walls.push_back({ xs, y });)

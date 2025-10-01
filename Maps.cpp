@@ -126,6 +126,10 @@ void CMaps::DisplayFirstMap(void)
 			else if (y == 10 && x == 24 || y == 19 && x == 12 || y == 10 && x == 0) m_Room[y][x] = 'D';
 			else if (y == 9 && x == 23 || y == 18 && x == 13 || y == 9 && x == 1) m_Room[y][x] = '*';
 			else if (y == 0 || y == m_iRoomY - 1 || x == 0 || x == m_iRoomX - 1) m_Room[y][x] = 'X';
+			else if (y == 11 && x == 19 || y == 13 && x == 19 || y == 11 && x == 18 ||
+					 y == 13 && x == 20 || y == 16 && x == 7 || y == 16 && x == 9 ||
+				     y == 16 && x == 10 || y == 3 && x == 12) m_Room[y][x] = 'H';
+			else if (y == 12 && x == 19 || y == 16 && x == 8) m_Room[y][x] = 'I';
 
 			//The empty default game ground
 			else

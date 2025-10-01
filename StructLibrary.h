@@ -17,7 +17,7 @@ public:
 		int32_t m_iGenFin = 5;
 		bool m_bIsGenDone = false;
 	};
-	std::vector<Generator> m_Generators;
+	std::vector<Generator> m_Generators = {};
 
 	//The Doors the player can escape through
 	struct Door
