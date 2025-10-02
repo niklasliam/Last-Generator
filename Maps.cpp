@@ -24,7 +24,7 @@ void CMaps::ChooseMap(void)
 
 		switch (static_cast<E_MAP_COMMAND>(m_cMapInput))
 		{
-		case E_MAP_COMMAND::MC_First:
+		case E_MAP_COMMAND::MC_FIRST:
 #ifdef _WIN32
 			system("cls");
 #endif
@@ -40,7 +40,7 @@ void CMaps::ChooseMap(void)
 			else m_bIsLooping = false;
 			break;
 
-		case E_MAP_COMMAND::MC_Second:
+		case E_MAP_COMMAND::MC_SECOND:
 #ifdef _WIN32
 			system("cls");
 #endif
@@ -56,7 +56,7 @@ void CMaps::ChooseMap(void)
 			else m_bIsLooping = false;
 			break;
 
-		case E_MAP_COMMAND::MC_Third:
+		case E_MAP_COMMAND::MC_THIRD:
 #ifdef _WIN32
 			system("cls");
 #endif
@@ -72,7 +72,7 @@ void CMaps::ChooseMap(void)
 			else m_bIsLooping = false;
 			break;
 
-		case E_MAP_COMMAND::MC_Fourth:
+		case E_MAP_COMMAND::MC_FOURTH:
 #ifdef _WIN32
 			system("cls");
 #endif
@@ -88,7 +88,7 @@ void CMaps::ChooseMap(void)
 			else m_bIsLooping = false;
 			break;
 
-		case E_MAP_COMMAND::MC_Quit:
+		case E_MAP_COMMAND::MC_QUIT:
 			m_bIsLooping = false;
 			break;
 

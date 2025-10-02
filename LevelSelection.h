@@ -33,11 +33,11 @@ private:
 	/// </summary>
 	enum class E_SELECTION_COMMAND : char
 	{
-		First = '1',
-		Second = '2',
-		Third = '3',
-		Fourth = '4',
-		Quit = 'q'
+		SC_FIRST = '1',
+		SC_SECOND = '2',
+		SC_THIRD = '3',
+		SC_FOURTH = '4',
+		SC_QUIT = 'q'
 	};
 };
 

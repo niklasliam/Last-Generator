@@ -38,13 +38,11 @@ private:
 	/// </summary>
 	enum class E_MENU_COMMAND : char
 	{
-		MC_NONE = 0,
-		MC_Start = '1',
-		MC_Rules = '2',
-		MC_Maps = '3',
-		MC_Credits = '4',
-		MC_Quit = '5',
-		//MC_Count // weil Marcus
+		MC_START = '1',
+		MC_RULES = '2',
+		MC_MAPS = '3',
+		MC_CREDITS = '4',
+		MC_QUIT = '5',	
 	};
 };
 

@@ -36,7 +36,13 @@ private:
 	bool m_bIsNextToPallet = false;
 
 	CStructLibrary m_structs;
-	//std::vector<CStructLibrary::Generator> m_generators = {};
+	std::vector<CStructLibrary::Generator> m_generators = {};
+	std::vector<CStructLibrary::Door> m_doors = {};
+	std::vector<CStructLibrary::Vault> m_vaults = {};
+	std::vector<CStructLibrary::Pallet> m_pallets = {};
+	std::vector<CStructLibrary::Wall> m_walls = {};
+	std::vector<CStructLibrary::Keypad> m_keypads = {};
+	std::vector<CStructLibrary::Killer> m_killers = {};
 
 
 	const string M_S_WON_CMD = "You Won";

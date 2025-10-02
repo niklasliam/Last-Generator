@@ -49,7 +49,7 @@ void CEngine::Run(void)
 	{
 
 	//This will start the game loop
-	case E_MENU_COMMAND::MC_Start: 
+	case E_MENU_COMMAND::MC_START: 
 	{
 #ifdef _WIN32
 		system(M_S_CLS_CMD.c_str());
@@ -75,7 +75,7 @@ void CEngine::Run(void)
 	}
 
 	//This will display the instructions for the game
-	case E_MENU_COMMAND::MC_Rules:
+	case E_MENU_COMMAND::MC_RULES:
 	{
 #ifdef _WIN32
 		system(M_S_CLS_CMD.c_str());
@@ -88,7 +88,7 @@ void CEngine::Run(void)
 	}
 
 	//This will display the playable maps
-	case E_MENU_COMMAND::MC_Maps:
+	case E_MENU_COMMAND::MC_MAPS:
 	{
 #ifdef _WIN32
 		system(M_S_CLS_CMD.c_str());
@@ -100,7 +100,7 @@ void CEngine::Run(void)
 	}
 
 	//This will display the credits
-	case E_MENU_COMMAND::MC_Credits:
+	case E_MENU_COMMAND::MC_CREDITS:
 	{
 #ifdef _WIN32
 		system(M_S_CLS_CMD.c_str());
@@ -113,7 +113,7 @@ void CEngine::Run(void)
 	}
 
 	//Will break the Run-Loop to initiate Finalize and exit the application
-	case E_MENU_COMMAND::MC_Quit:
+	case E_MENU_COMMAND::MC_QUIT:
 	{
 		m_bIsRunning = false;
 		break;

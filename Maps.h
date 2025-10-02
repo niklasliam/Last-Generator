@@ -28,13 +28,11 @@ private:
 	/// </summary>
 	enum class E_MAP_COMMAND : char
 	{
-		MC_None = 0,
-		MC_First = '1',
-		MC_Second = '2',
-		MC_Third = '3',
-		MC_Fourth = '4',
-		MC_Quit = '5',
-		MC_Count
+		MC_FIRST = '1',
+		MC_SECOND = '2',
+		MC_THIRD = '3',
+		MC_FOURTH = '4',
+		MC_QUIT = '5'
 	};
 };
 

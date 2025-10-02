@@ -17,7 +17,6 @@ public:
 		int32_t m_iGenFin = 5;
 		bool m_bIsGenDone = false;
 	};
-	std::vector<Generator> m_Generators = {};
 
 	//The Doors the player can escape through
 	struct Door
@@ -26,7 +25,6 @@ public:
 		int32_t m_iDoorPosY = 0;
 		bool m_bIsOpen = false;
 	};
-	std::vector<Door> m_Doors;
 
 	//Vaults that can be vaulted
 	struct Vault
@@ -38,7 +36,6 @@ public:
 		int32_t m_iVaultPosDownX = 0;
 		int32_t m_iVaultPosDownY = 0;
 	};
-	std::vector<Vault> m_Vaults;
 
 	//The pallets wich can be dropped and then transform into vaults
 	struct Pallet
@@ -51,7 +48,6 @@ public:
 		int32_t m_iPalletPosDownY = 0;
 		bool m_bWasDrooped = false;
 	};
-	std::vector<Pallet> m_Pallets;
 
 	//The walls that act as obsticales
 	struct Wall
@@ -59,7 +55,6 @@ public:
 		int32_t m_iWallPosX = 0;
 		int32_t m_iWallPosY = 0;
 	};
-	std::vector<Wall> m_Walls;
 
 	//The keypad the player needs to interact with to open the door
 	struct Keypad
@@ -71,7 +66,6 @@ public:
 		int32_t m_iKeyFin = 3;
 		bool m_bIsKeyDone = false;
 	};
-	std::vector<Keypad> m_Keypads;
 
 	//The Killer that will hunt the player
 	struct Killer
@@ -80,20 +74,19 @@ public:
 		int32_t m_iKillerPosY = 0;
 		char m_cLastTile = ' ';
 	};
-	std::vector<Killer> m_Killers;
 
 	struct LevelLayout 
 	{
 		int32_t m_iHeight = 0;
 		int32_t m_iWidth = 0;
 		
-		std::vector<Generator> m_Generators;
-		std::vector<Door> m_Doors;
-		std::vector<Vault> m_Vaults;
-		std::vector<Pallet> m_Pallets;
-		std::vector<Wall> m_Walls;
-		std::vector<Keypad> m_Keypads;
-		std::vector<Killer> m_Killers;
+		std::vector<Generator> m_generators;
+		std::vector<Door> m_doors;
+		std::vector<Vault> m_vaults;
+		std::vector<Pallet> m_pallets;
+		std::vector<Wall> m_walls;
+		std::vector<Keypad> m_keypads;
+		std::vector<Killer> m_killers;
 	};
 };
 
