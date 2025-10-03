@@ -44,8 +44,31 @@ private:
 	std::vector<CStructLibrary::Keypad> m_keypads = {};
 	std::vector<CStructLibrary::Killer> m_killers = {};
 
-
-	const string M_S_WON_CMD = "You Won";
+	const char M_C_WLL_CMD = '#';
+	const char M_C_EMPT_CMD = ' ';
+	const char M_C_VLTW_CMD = 'H';
+	const char M_C_VLT_CMD = 'I';
+	const char M_C_PLTT_CMD = 'T';
+	const char M_C_GENS_CMD = 'G';
+	const char M_C_DRS_CMD = 'D';
+	const char M_C_LVR_CMD = '*';
+	const char M_C_KLLR_CMD = 'K';
+	const char M_C_DRSD_CMD = 'E';
+	const char M_C_GNSD_CMD = 'C';
+	const char M_C_LVRD_CMD = 'Q';
+	const char M_C_LNBR_CMD = '\n';
+	const string M_S_PLR_CMD = string("Player: ");
+	const string M_S_VLTS_CMD = string("Vaults: ");
+	const string M_S_PLTT_CMD = string("Pallets: ");
+	const string M_S_KLLR_CMD = string("Killer: ");
+	const string M_S_LVR_CMD = string("Lever: ");
+	const string M_S_DRS_CMD = string("Door: ");
+	const string M_S_XGNS_CMD = string("x Gens: ");
+	const string M_S_BCKS_CMD = string("/");
+	const string M_S_FNGN_CMD = string("x finished Gens: ");
+	const string M_S_CLS_CMD = string("cls");
+	const string M_S_QUIT_CMD = string("Press 'q' to quit at any time.");
+	const string M_S_WON_CMD = string("You Won");
 	const string M_S_OVER_CMD = u8R"(
 					      ⣛⣤⣿⣦⣰⠀⠀⠀⠀⠀⠀ ⠀   ⠀⠀⠀⠀ ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 		⠀⠀⠀⠀⠀  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣨⣿⣿⠿⠻⣿⡙⠆⠀⠀⣠⣾⡟⢹⣶⣦⡄⠀⠀⠀⠀⠀ ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀

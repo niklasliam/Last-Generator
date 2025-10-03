@@ -5,13 +5,18 @@
 
 void CMaps::DisplayMapSelection(void)
 {
-	std::cout << "Select one of the following maps to view the specific layout:" << std::endl;
+	std::cout << M_S_SLCT_CMD << std::endl;
 	std::cout << std::endl;
-	std::cout << "1: Test" << std::endl;
-	std::cout << "2: Test" << std::endl;
-	std::cout << "3: Test" << std::endl;
-	std::cout << "4: Test" << std::endl;
-	std::cout << "5: Return to main menu" << std::endl;
+	std::cout << M_S_FRST_CMD << std::endl;
+	std::cout << std::endl;
+	std::cout << M_S_SCND_CMD << std::endl;
+	std::cout << std::endl;
+	std::cout << M_S_THRD_CMD << std::endl;
+	std::cout << std::endl;
+	std::cout << M_S_FRTH_CMD << std::endl;
+	std::cout << std::endl;
+	std::cout << std::endl;
+	std::cout << M_S_QUIT_CMD << std::endl;
 
 	m_bIsLooping = true;
 	ChooseMap();
@@ -28,90 +33,103 @@ void CMaps::ChooseMap(void)
 		case E_MAP_COMMAND::MC_FIRST:
 		{
 #ifdef _WIN32
-			system("cls");
+			system(M_S_CLS_CMD.c_str());
 #endif
 			m_iRoomX = 25;
 			m_iRoomY = 20;
-			m_Room = std::vector<std::vector<char>>(m_iRoomY, std::vector<char>(m_iRoomX, ' '));
-			for (int y = 0; y < m_iRoomY; ++y)
+
+			CLevelSelection levelSelection;
+			CStructLibrary::LevelLayout level = levelSelection.InitializeFirstLevel();
+
+			DisplayLevel(level);
+
+			m_cCheckInput = _getch();
+			if (m_cCheckInput == M_C_RTRN_CMD)
 			{
-				for (int x = 0; x < m_iRoomX; ++x)
-				{
-					if (y == 0 || y == m_iRoomY - 1 || x == 0 || x == m_iRoomX - 1)
-					{
-						m_Room[y][x] = '#';
-					}
-
-					//The empty default game ground
-					else
-					{
-						m_Room[y][x] = ' ';
-					}
-				}
+#ifdef _WIN32
+				system(M_S_CLS_CMD.c_str());
+#endif
+				DisplayMapSelection();
 			}
-
-//			CLevelSelection levelSelection;
-//			CStructLibrary::LevelLayout level = levelSelection.InitializeFirstLevel();
-//
-//			DisplayLevel(level);
-//			m_cCheckInput = _getch();
-//			if (m_cCheckInput == '1')
-//			{
-//#ifdef _WIN32
-//				system("cls");
-//#endif
-//				DisplayMapSelection();
-//			}
-//			else m_bIsLooping = false;
+			else m_bIsLooping = false;
 			break;
 		}
 		case E_MAP_COMMAND::MC_SECOND:
+		{
 #ifdef _WIN32
-			system("cls");
+			system(M_S_CLS_CMD.c_str());
 #endif
-			DisplaySecondMap();
+			m_iRoomX = 40;
+			m_iRoomY = 20;
+
+			CLevelSelection levelSelection;
+			CStructLibrary::LevelLayout level = levelSelection.InitializeSecondLevel();
+
+			DisplayLevel(level);
+
 			m_cCheckInput = _getch();
-			if (m_cCheckInput == '1')
+			if (m_cCheckInput == M_C_RTRN_CMD)
 			{
 #ifdef _WIN32
-				system("cls");
+				system(M_S_CLS_CMD.c_str());
 #endif
 				DisplayMapSelection();
 			}
 			else m_bIsLooping = false;
 			break;
+		}
 
 		case E_MAP_COMMAND::MC_THIRD:
+		{
 #ifdef _WIN32
-			system("cls");
+			system(M_S_CLS_CMD.c_str());
 #endif
-			DisplayThirdMap();
+
+			m_iRoomX = 25;
+			m_iRoomY = 20;
+
+			CLevelSelection levelSelection;
+			CStructLibrary::LevelLayout level = levelSelection.InitializeThirdLevel();
+
+			DisplayLevel(level);
+
 			m_cCheckInput = _getch();
-			if (m_cCheckInput == '1')
+			if (m_cCheckInput == M_C_RTRN_CMD)
 			{
 #ifdef _WIN32
-				system("cls");
+				system(M_S_CLS_CMD.c_str());
 #endif
 				DisplayMapSelection();
 			}
 			else m_bIsLooping = false;
 			break;
+		}
 
 		case E_MAP_COMMAND::MC_FOURTH:
+		{
 #ifdef _WIN32
-			system("cls");
+			system(M_S_CLS_CMD.c_str());
 #endif
-			DisplayFourthMap();
+
+			m_iRoomX = 45;
+			m_iRoomY = 27;
+
+			CLevelSelection levelSelection;
+			CStructLibrary::LevelLayout level = levelSelection.InitializeFourthLevel();
+
+			DisplayLevel(level);
+
 			m_cCheckInput = _getch();
-			if (m_cCheckInput == '1')
+			if (m_cCheckInput == M_C_RTRN_CMD)
 			{
 #ifdef _WIN32
-				system("cls");
+				system(M_S_CLS_CMD.c_str());
 #endif
 				DisplayMapSelection();
 			}
 			else m_bIsLooping = false;
 			break;
+		}
 
 		case E_MAP_COMMAND::MC_QUIT:
 			m_bIsLooping = false;
@@ -119,17 +137,20 @@ void CMaps::ChooseMap(void)
 
 		default:
 #ifdef _WIN32
-			system("cls");
+			system(M_S_CLS_CMD.c_str());
 #endif
-			std::cout << "Select one of the follwoing maps to view the specific layout:" << std::endl;
+			std::cout << M_S_SLCT_CMD << std::endl;
 			std::cout << std::endl;
-			std::cout << "1: Test" << std::endl;
-			std::cout << "2: Test" << std::endl;
-			std::cout << "3: Test" << std::endl;
-			std::cout << "4: Test" << std::endl;
-			std::cout << "5: Return to main menu" << std::endl;
+			std::cout << M_S_FRST_CMD << std::endl;
 			std::cout << std::endl;
-			std::cout << "ERROR: " << m_cMapInput << " is an unvalid input!" << std::endl;
+			std::cout << M_S_SCND_CMD << std::endl;
+			std::cout << std::endl;
+			std::cout << M_S_THRD_CMD << std::endl;
+			std::cout << std::endl;
+			std::cout << M_S_FRTH_CMD << std::endl;
+			std::cout << std::endl;
+			std::cout << M_S_QUIT_CMD << std::endl;
+			std::cout << M_S_ERRR_CMD << m_cMapInput << M_S_NVLD_CMD << std::endl;
 			break;
 		}
 	}
@@ -140,78 +161,96 @@ void CMaps::DisplayLevel(const CStructLibrary::LevelLayout& level)
 	m_iRoomX = level.m_iWidth;
 	m_iRoomY = level.m_iHeight;
 
-	m_Room = std::vector<std::vector<char>>(m_iRoomY, std::vector<char>(m_iRoomX, ' '));
+	m_iPlayerX = m_iRoomX / 2;
+	m_iPlayerY = m_iRoomY / 2;
 
-	// Killer
+	m_Room = std::vector<std::vector<char>>(m_iRoomY, std::vector<char>(m_iRoomX, M_C_EMPT_CMD));
+
+	for (int y = 0; y < m_iRoomY; ++y) 
+	{
+		for (int x = 0; x < m_iRoomX; ++x) 
+		{
+			if (y == 0 || y == m_iRoomY - 1 || x == 0 || x == m_iRoomX - 1) 
+			{
+				m_Room[y][x] = M_C_OWLL_CMD;
+			}
+		}
+	}
+
+	//Fill in the specific components
+	ComponentCreation(level);
+
+	//Repaint the tiles
+	Repaint();
+
+	std::cout << M_S_PRSS_CMD << std::endl;
+	std::cout << M_S_MNMN_CMD << std::endl;
+}
+
+void CMaps::ComponentCreation(const CStructLibrary::LevelLayout& level)
+{
+	//Killer
 	for (auto& killer : level.m_killers)
-		m_Room[killer.m_iKillerPosY][killer.m_iKillerPosX] = 'K';
+		m_Room[killer.m_iKillerPosY][killer.m_iKillerPosX] = M_C_KLLR_CMD;
 
-	// Generators
+	//Generators
 	for (auto& gen : level.m_generators)
-		m_Room[gen.m_iGenPosY][gen.m_iGenPosX] = 'G';
+		m_Room[gen.m_iGenPosY][gen.m_iGenPosX] = M_C_GNS_CMD;
 
-	// Doors
+	//Doors
 	for (auto& door : level.m_doors)
-		m_Room[door.m_iDoorPosY][door.m_iDoorPosX] = 'D';
+		m_Room[door.m_iDoorPosY][door.m_iDoorPosX] = M_C_DRS_CMD;
 
-	// Keypads
+	//Keypads
 	for (auto& key : level.m_keypads)
-		m_Room[key.m_iKeyPosY][key.m_iKeyPosX] = '*';
+		m_Room[key.m_iKeyPosY][key.m_iKeyPosX] = M_C_LVR_CMD;
 
-	// Walls
+	//Walls
 	for (auto& wall : level.m_walls)
-		m_Room[wall.m_iWallPosY][wall.m_iWallPosX] = 'X';
+		m_Room[wall.m_iWallPosY][wall.m_iWallPosX] = M_C_VLTW_CMD;
 
-	// Pallets (mehrere Koordinaten)
+	//Pallets 
 	for (auto& pallet : level.m_pallets)
 	{
-		m_Room[pallet.m_iPalletPosUpY][pallet.m_iPalletPosUpX] = 'H';
-		m_Room[pallet.m_iPalletPosMidY][pallet.m_iPalletPosMidX] = 'H';
-		m_Room[pallet.m_iPalletPosDownY][pallet.m_iPalletPosDownX] = 'H';
+		m_Room[pallet.m_iPalletPosUpY][pallet.m_iPalletPosUpX] = M_C_VLTW_CMD;
+		m_Room[pallet.m_iPalletPosMidY][pallet.m_iPalletPosMidX] = M_C_VLT_CMD;
+		m_Room[pallet.m_iPalletPosDownY][pallet.m_iPalletPosDownX] = M_C_VLTW_CMD;
 	}
 
-	// Vaults (auch 3 Teile)
+	//Vaults 
 	for (auto& vault : level.m_vaults)
 	{
-		m_Room[vault.m_iVaultPosUpY][vault.m_iVaultPosUpX] = 'I';
-		m_Room[vault.m_iVaultPosMidY][vault.m_iVaultPosMidX] = 'I';
-		m_Room[vault.m_iVaultPosDownY][vault.m_iVaultPosDownX] = 'I';
+		m_Room[vault.m_iVaultPosUpY][vault.m_iVaultPosUpX] = M_C_VLTW_CMD;
+		m_Room[vault.m_iVaultPosMidY][vault.m_iVaultPosMidX] = M_C_PLLT_CMD;
+		m_Room[vault.m_iVaultPosDownY][vault.m_iVaultPosDownX] = M_C_VLTW_CMD;
 	}
 
-	// Ausgabe
+	//Player
+	m_Room[m_iPlayerY][m_iPlayerX] = M_C_PLR_CMD;
+}
+
+
+
+void CMaps::Repaint(void)
+{
 	for (int y = 0; y < m_iRoomY; ++y)
 	{
 		for (int x = 0; x < m_iRoomX; ++x)
 		{
-			char tile = m_Room[y][x];
-			if (tile == 'X') std::cout << "\033[90m" << u8"▒" << "\033[0m";
-			else if (tile == 'D') std::cout << "\033[31m" << u8"░" << "\033[0m";
-			else std::cout << tile;
+			m_cTile = m_Room[y][x];
+			if (m_cTile == M_C_OWLL_CMD) std::cout << "\033[90m" << u8"▒" << "\033[0m";
+			else if (m_cTile == M_C_DRS_CMD) std::cout << "\033[31m" << u8"░" << "\033[0m";
+			else if (m_cTile == M_C_PLR_CMD) std::cout << "\033[33m" << u8"⚉" << "\033[0m";
+			else if (m_cTile == M_C_VLTW_CMD) std::cout << "\033[90m" << u8"𖥅" << "\033[0m";
+			else if (m_cTile == M_C_PLLT_CMD) std::cout << "\033[36m" << u8"𖣟" << "\033[0m";
+			else if (m_cTile == M_C_VLT_CMD) std::cout << "\033[96m" << u8"𖥝" << "\033[0m";
+			else if (m_cTile == M_C_LVR_CMD) std::cout << "\033[91m" << u8"𓐟" << "\033[0m";
+			else if (m_cTile == M_C_GNS_CMD) std::cout << "\033[91m" << u8"𔔝" << "\033[0m";
+			else if (m_cTile == M_C_KLLR_CMD) std::cout << "\033[91m" << u8"𔘐" << "\033[0m";
+			else std::cout << m_cTile;
 		}
 		std::cout << std::endl;
 	}
-
-	std::cout << "\nPress 1. to return to map overview selection." << std::endl;
-	std::cout << "Press anything else to return to main menu." << std::endl;
 }
 
-void CMaps::DisplaySecondMap(void)
-{
-	std::cout << "2 Test" << std::endl;
-	std::cout << "Press 1. to return to map overview selection." << std::endl;
-	std::cout << "Press anything else to return to main menu." << std::endl;
-}
 
-void CMaps::DisplayThirdMap(void)
-{
-	std::cout << "3 Test" << std::endl;
-	std::cout << "Press 1. to return to map overview selection." << std::endl;
-	std::cout << "Press anything else to return to main menu." << std::endl;
-}
-
-void CMaps::DisplayFourthMap(void)
-{
-	std::cout << "4 Test" << std::endl;
-	std::cout << "Press 1. to return to map overview selection." << std::endl;
-	std::cout << "Press anything else to return to main menu." << std::endl;
-}

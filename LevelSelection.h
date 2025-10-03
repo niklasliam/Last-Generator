@@ -20,13 +20,13 @@ private:
 	bool m_bIsLooping = true;
 
 	const string M_S_SLCT_CMD = string("Select a Level");
-	const string M_S_FRST_CMD = string("1. (easy)");
-	const string M_S_SCND_CMD = string("2. (medium)");
-	const string M_S_THRD_CMD = string("3. (hard)");
-	const string M_S_FRTH_CMD = string("4. (very hard)");
+	const string M_S_FRST_CMD = string("1. Landing Site (easy)");
+	const string M_S_SCND_CMD = string("2. Hollow Fields (medium)");
+	const string M_S_THRD_CMD = string("3. Forgotten Path (hard)");
+	const string M_S_FRTH_CMD = string("4. The Labubu Burrow (very hard)");
 	const string M_S_ERR_CMD = string("ERROR: ");
 	const string M_S_NOCO_CMD = string(" was no correct command.");
-
+	const string M_S_CLS_CMD = string("cls");
 
 	/// <summary>
 	/// Enum for the input options of the selection menu.

@@ -9,7 +9,7 @@
 bool CLevelSelection::SelectLevel(CStructLibrary::LevelLayout& level)
 {
 #ifdef _WIN32
-	system("cls");
+	system(M_S_CLS_CMD.c_str());
 #endif
 
 	std::cout << M_S_SLCT_CMD << std::endl;
@@ -53,7 +53,7 @@ bool CLevelSelection::SelectLevel(CStructLibrary::LevelLayout& level)
 
 		default:
 #ifdef _WIN32
-			system("cls");
+			system(M_S_CLS_CMD.c_str());
 #endif
 
 			std::cout << M_S_SLCT_CMD << std::endl;
@@ -240,9 +240,3 @@ CStructLibrary::LevelLayout CLevelSelection::InitializeFourthLevel()
 
 	return level;
 }
-
-
-// Filestram opens .txt file with the level in it
-// For(each) loop iterates over each character
-// X and/or Y Coordinates increase for each iterations
-// Switch for each character, depnding what character, you add a wall or whatever (level.m_Walls.push_back({ xs, y });)

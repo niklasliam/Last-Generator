@@ -21,7 +21,7 @@ CKiller::Node CKiller::HuntPlayer(const std::vector<std::vector<char>>& m_cRoom,
 	//The queue for the BFS, saves positions that need to be checked 
 	std::queue<Node> q;
 	//Saves for every position where the killer came from to track the path later on
-	std::map<std::pair<int, int>, std::pair<int, int>> parent;
+	std::map<std::pair<int32_t, int32_t>, std::pair<int32_t, int32_t>> parent;
 
 	//The starting node, the current killer position
 	Node start = { killer.m_iKillerPosX, killer.m_iKillerPosY };
@@ -34,8 +34,8 @@ CKiller::Node CKiller::HuntPlayer(const std::vector<std::vector<char>>& m_cRoom,
 	parent[{start.x, start.y}] = { -1, -1 };
 
 	//The moving directions
-	int dx[4] = { 1, -1, 0, 0 };
-	int dy[4] = { 0, 0, 1, -1 };
+	int32_t dx[4] = { 1, -1, 0, 0 };
+	int32_t dy[4] = { 0, 0, 1, -1 };
 
 	//As long as there are positions in queue
 	while (!q.empty())
@@ -49,7 +49,7 @@ CKiller::Node CKiller::HuntPlayer(const std::vector<std::vector<char>>& m_cRoom,
 		{
 			//Go back step by step until starting node is reached, to get the first step towards plaer
 			Node step = current;
-			while (parent[{step.x, step.y}] != std::pair<int, int>{start.x, start.y})
+			while (parent[{step.x, step.y}] != std::pair<int32_t, int32_t>{start.x, start.y})
 			{
 				//Get the patent nodes of the current position
 				auto p = parent[{step.x, step.y}];
@@ -60,18 +60,18 @@ CKiller::Node CKiller::HuntPlayer(const std::vector<std::vector<char>>& m_cRoom,
 		}
 
 		//Check all neighbours
-		for (int i = 0; i < 4; i++)
+		for (int32_t i = 0; i < 4; i++)
 		{
-			int nx = current.x + dx[i];
-			int ny = current.y + dy[i];
+			int32_t nx = current.x + dx[i];
+			int32_t ny = current.y + dy[i];
 
 			//Check if neighbour is inside of valid room
 			if (nx >= 0 && nx < m_iRoomX && ny >= 0 && ny < m_iRoomY)
 			{
 				//Symbol for neigbour spot
-				char tile = m_cRoom[ny][nx];
-				//Only enter valid spaces (empty or player)
-				if (tile == ' ' || tile == 'P' || tile == 'T')
+				m_cTile = m_cRoom[ny][nx];
+				//Only enter valid spaces (empty, player, or palette)
+				if (m_cTile == M_C_EMPT_CMD || m_cTile == M_C_PLR_CMD || m_cTile == M_C_PLTT_CMD)
 				{
 					auto result = parent.find({ nx, ny });
 					//Check if position was already visited

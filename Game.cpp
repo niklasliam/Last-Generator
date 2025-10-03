@@ -13,7 +13,7 @@ void CGame::InitializeRoom(const CStructLibrary::LevelLayout& level)
 	m_iRoomX = level.m_iWidth;
 	m_iRoomY = level.m_iHeight;
 
-	m_Room = std::vector<std::vector<char>>(m_iRoomY, std::vector<char>(m_iRoomX, ' '));
+	m_Room = std::vector<std::vector<char>>(m_iRoomY, std::vector<char>(m_iRoomX, M_C_EMPT_CMD));
 
 	//Player spawn always in middle
 	m_iPlayerX = m_iRoomX / 2;
@@ -21,13 +21,6 @@ void CGame::InitializeRoom(const CStructLibrary::LevelLayout& level)
 
 
 	//Level components
-	//m_structs.m_Vaults = level.m_Vaults;
-	//m_structs.m_Pallets = level.m_Pallets;
-	//m_structs.m_Walls = level.m_Walls;
-	//m_structs.m_Generators = level.m_Generators;
-	//m_structs.m_Doors = level.m_Doors;
-	//m_structs.m_Keypads = level.m_Keypads;
-	//m_structs.m_Killers = level.m_Killers;
 	m_generators = level.m_generators;
 	m_doors = level.m_doors;
 	m_vaults = level.m_vaults;
@@ -44,59 +37,59 @@ void CGame::InitializeRoom(const CStructLibrary::LevelLayout& level)
 		{
 			if (y == 0 || y == m_iRoomY - 1 || x == 0 || x == m_iRoomX - 1)
 			{
-				m_Room[y][x] = '#'; 
+				m_Room[y][x] = M_C_WLL_CMD;
 			}
 
 			//The empty default game ground
 			else
 			{
-				m_Room[y][x] = ' '; 
+				m_Room[y][x] = M_C_EMPT_CMD;
 			}
 
 			//Define vault 
 			for (auto& vault : level.m_vaults)
 			{
-				m_Room[vault.m_iVaultPosUpY][vault.m_iVaultPosUpX] = 'H';
-				m_Room[vault.m_iVaultPosMidY][vault.m_iVaultPosMidX] = 'I';
-				m_Room[vault.m_iVaultPosDownY][vault.m_iVaultPosDownX] = 'H';
+				m_Room[vault.m_iVaultPosUpY][vault.m_iVaultPosUpX] = M_C_VLTW_CMD;
+				m_Room[vault.m_iVaultPosMidY][vault.m_iVaultPosMidX] = M_C_VLT_CMD;
+				m_Room[vault.m_iVaultPosDownY][vault.m_iVaultPosDownX] = M_C_VLTW_CMD;
 			}
 
 			//Define pallets
 			for (auto& pallet : level.m_pallets)
 			{
-				m_Room[pallet.m_iPalletPosUpY][pallet.m_iPalletPosUpX] = 'R';
-				m_Room[pallet.m_iPalletPosMidY][pallet.m_iPalletPosMidX] = 'T';
-				m_Room[pallet.m_iPalletPosDownY][pallet.m_iPalletPosDownX] = 'R';
+				m_Room[pallet.m_iPalletPosUpY][pallet.m_iPalletPosUpX] = M_C_VLTW_CMD;
+				m_Room[pallet.m_iPalletPosMidY][pallet.m_iPalletPosMidX] = M_C_PLTT_CMD;
+				m_Room[pallet.m_iPalletPosDownY][pallet.m_iPalletPosDownX] = M_C_VLTW_CMD;
 			}
 
 			//Draw Walls
 			for (auto& wall : level.m_walls)
 			{
-				m_Room[wall.m_iWallPosY][wall.m_iWallPosX] = 'H';
+				m_Room[wall.m_iWallPosY][wall.m_iWallPosX] = M_C_VLTW_CMD;
 			}
 
 			//Draw the gens
 			for (auto& gen : level.m_generators)
 			{
-				m_Room[gen.m_iGenPosY][gen.m_iGenPosX] = 'G';
+				m_Room[gen.m_iGenPosY][gen.m_iGenPosX] = M_C_GENS_CMD;
 			}
 
 			//Draw the doors
 			for (auto& doors : level.m_doors)
 			{
-				m_Room[doors.m_iDoorPosY][doors.m_iDoorPosX] = 'D';
+				m_Room[doors.m_iDoorPosY][doors.m_iDoorPosX] = M_C_DRS_CMD;
 			}
 
 			//Draw the keypads
 			for (auto& keypads : level.m_keypads)
 			{
-				m_Room[keypads.m_iKeyPosY][keypads.m_iKeyPosX] = '*';
+				m_Room[keypads.m_iKeyPosY][keypads.m_iKeyPosX] = M_C_LVR_CMD;
 			}
 
 			//Killer
 			for (auto& killer : level.m_killers)
 			{
-				m_Room[killer.m_iKillerPosY][killer.m_iKillerPosX] = 'K';
+				m_Room[killer.m_iKillerPosY][killer.m_iKillerPosX] = M_C_KLLR_CMD;
 			}
 		}
 	}
@@ -115,7 +108,7 @@ void CGame::GameLoop(void)
 	while (m_bIsLooping)
 	{
 #ifdef _WIN32
-		system("cls");
+		system(M_S_CLS_CMD.c_str());
 #endif
 
 		//Draw game again after every move
@@ -124,58 +117,62 @@ void CGame::GameLoop(void)
 			for (int x = 0; x < m_iRoomX; ++x)
 			{
 				//Player at position
-				if (x == m_iPlayerX && y == m_iPlayerY)
-					std::cout << "\033[33m" << u8"⚉" << "\033[0m";
+				if (x == m_iPlayerX && y == m_iPlayerY) std::cout << "\033[33m" << u8"⚉" << "\033[0m";
 				//The room itself
 				else
 				{
-					if (m_Room[y][x] == 'K') std::cout << "\033[91m" << u8"𔘐" << "\033[0m";
-					else if (m_Room[y][x] == '#') std::cout << "\033[90m" << u8"▒" << "\033[0m";
-					else if (m_Room[y][x] == 'D') std::cout << "\033[31m" << u8"░" << "\033[0m";
-					else if (m_Room[y][x] == 'E') std::cout << "\033[32m" << u8"░" << "\033[0m";
-					else if (m_Room[y][x] == 'G') std::cout << "\033[91m" << u8"𔔝" << "\033[0m";
-					else if (m_Room[y][x] == 'C') std::cout << "\033[92m" << u8"𔔝" << "\033[0m";
-					else if (m_Room[y][x] == '*') std::cout << "\033[91m" << u8"𓐟" << "\033[0m";
-					else if (m_Room[y][x] == 'Q') std::cout << "\033[32m" << u8"𓐟" << "\033[0m";
-					else if (m_Room[y][x] == 'H') std::cout << "\033[90m" << u8"𖥅" << "\033[0m";
-					else if (m_Room[y][x] == 'I') std::cout << "\033[36m" << u8"𖣟" << "\033[0m";
-					else if (m_Room[y][x] == 'R') std::cout << "\033[90m" << u8"𖥅" << "\033[0m";
-					else if (m_Room[y][x] == 'T') std::cout << "\033[96m" << u8"𖥝" << "\033[0m";
+					if (m_Room[y][x] == M_C_KLLR_CMD) std::cout << "\033[91m" << u8"𔘐" << "\033[0m";
+					else if (m_Room[y][x] == M_C_WLL_CMD) std::cout << "\033[90m" << u8"▒" << "\033[0m";
+					else if (m_Room[y][x] == M_C_DRS_CMD) std::cout << "\033[31m" << u8"░" << "\033[0m";
+					else if (m_Room[y][x] == M_C_DRSD_CMD) std::cout << "\033[32m" << u8"░" << "\033[0m";
+					else if (m_Room[y][x] == M_C_GENS_CMD) std::cout << "\033[91m" << u8"𔔝" << "\033[0m";
+					else if (m_Room[y][x] == M_C_GNSD_CMD) std::cout << "\033[92m" << u8"𔔝" << "\033[0m";
+					else if (m_Room[y][x] == M_C_LVR_CMD) std::cout << "\033[91m" << u8"𓐟" << "\033[0m";
+					else if (m_Room[y][x] == M_C_LVRD_CMD) std::cout << "\033[32m" << u8"𓐟" << "\033[0m";
+					else if (m_Room[y][x] == M_C_VLTW_CMD) std::cout << "\033[90m" << u8"𖥅" << "\033[0m";
+					else if (m_Room[y][x] == M_C_VLT_CMD) std::cout << "\033[36m" << u8"𖣟" << "\033[0m";
+					else if (m_Room[y][x] == M_C_PLTT_CMD) std::cout << "\033[96m" << u8"𖥝" << "\033[0m";
 
 					else std::cout << m_Room[y][x];
 				}
 			}
 			//Break after every line
-			std::cout << '\n';
+			std::cout << M_C_LNBR_CMD;
 		}
 
 		//Game Details
 		//First line
 		std::cout << std::endl; 
-		std::cout << "Player: ";
+		std::cout << M_S_PLR_CMD;
 		std::cout << "\033[33m" << u8"⚉  " << "\033[0m";
-		std::cout << "Vaults: ";
+		std::cout << M_S_VLTS_CMD;
 		std::cout << "\033[36m" << u8"𖣟  " << "\033[0m" << "\033[0m";
-		std::cout << "Pallets: ";
+		std::cout << M_S_PLTT_CMD;
 		std::cout << "\033[96m" << u8"𖥝" << "\033[0m";
 
 		//Second 
 		std::cout << std::endl;
 		std::cout << std::endl;
-		std::cout << "Killer: ";
+		std::cout << M_S_KLLR_CMD;
 		std::cout << "\033[91m" << u8"𔘐  " << "\033[0m";
-		std::cout << "Lever: ";
+		std::cout << M_S_LVR_CMD;
 		std::cout << "\033[91m" << u8"𓐟  " << "\033[0m";
-		std::cout << "Door: ";
+		std::cout << M_S_DRS_CMD;
 		std::cout << "\033[31m" << u8"░" << "\033[0m";
 		
 		//Third Line
 		std::cout << std::endl;
 		std::cout << std::endl;
-		std::cout << m_generators.size() << "x Gens: ";
+		std::cout << m_generators.size() << M_S_XGNS_CMD;
 		std::cout << "\033[91m" << u8"𔔝  " << "\033[0m";
-		std::cout << m_iFinishedGens << "/" << m_generators.size() << "x finished Gens: ";
+		std::cout << m_iFinishedGens << M_S_BCKS_CMD << m_generators.size() << M_S_FNGN_CMD;
 		std::cout << "\033[92m" << u8"𔔝 " << "\033[0m";
+
+		//Fourth Line
+		std::cout << std::endl;
+		std::cout << std::endl;
+		std::cout << std::endl;
+		std::cout << M_S_QUIT_CMD;
 
 		//To catch the game input that the user enters
 		m_cPlayerInput = _getch();
@@ -184,9 +181,10 @@ void CGame::GameLoop(void)
 		{
 		case E_GAME_COMMAND::GC_Up:
 			m_bPlayerMoved = true;
-			if (m_Room[m_iPlayerY - 1][m_iPlayerX] == ' ' || m_Room[m_iPlayerY - 1][m_iPlayerX] == 'T') m_iPlayerY--;
-			else if (m_Room[m_iPlayerY - 1][m_iPlayerX] == 'I') m_iPlayerY -= 2;
-			else if (m_Room[m_iPlayerY - 1][m_iPlayerX] == 'E') 
+			if (m_Room[m_iPlayerY - 1][m_iPlayerX] == M_C_EMPT_CMD 
+			   || m_Room[m_iPlayerY - 1][m_iPlayerX] == M_C_PLTT_CMD) m_iPlayerY--;
+			else if (m_Room[m_iPlayerY - 1][m_iPlayerX] == M_C_VLT_CMD) m_iPlayerY -= 2;
+			else if (m_Room[m_iPlayerY - 1][m_iPlayerX] == M_C_DRSD_CMD)
 			{
 				m_bIsLooping = false;
 				m_bIsPlayerGone = true;
@@ -196,10 +194,11 @@ void CGame::GameLoop(void)
 
 		case E_GAME_COMMAND::GC_Down:
 			m_bPlayerMoved = true;
-			if (m_Room[m_iPlayerY + 1][m_iPlayerX] == ' ' || m_Room[m_iPlayerY + 1][m_iPlayerX] == 'T') m_iPlayerY++;
-			else if (m_Room[m_iPlayerY + 1][m_iPlayerX] == 'I') m_iPlayerY += 2;
+			if (m_Room[m_iPlayerY + 1][m_iPlayerX] == M_C_EMPT_CMD
+			   || m_Room[m_iPlayerY + 1][m_iPlayerX] == M_C_PLTT_CMD) m_iPlayerY++;
+			else if (m_Room[m_iPlayerY + 1][m_iPlayerX] == M_C_VLT_CMD) m_iPlayerY += 2;
 			//To exit through the opened door
-			else if (m_Room[m_iPlayerY + 1][m_iPlayerX] == 'E') 
+			else if (m_Room[m_iPlayerY + 1][m_iPlayerX] == M_C_DRSD_CMD)
 			{ 
 				m_bIsLooping = false; 
 				m_bIsPlayerGone = true;
@@ -209,10 +208,11 @@ void CGame::GameLoop(void)
 
 		case E_GAME_COMMAND::GC_Left:
 			m_bPlayerMoved = true;
-			if (m_Room[m_iPlayerY][m_iPlayerX - 1] == ' ' || m_Room[m_iPlayerY][m_iPlayerX - 1] == 'T') m_iPlayerX--;
-			//To vault the obsticale
-			else if (m_Room[m_iPlayerY][m_iPlayerX - 1] == 'I') m_iPlayerX -= 2;
-			else if (m_Room[m_iPlayerY][m_iPlayerX - 1] == 'E')
+			if (m_Room[m_iPlayerY][m_iPlayerX - 1] == M_C_EMPT_CMD 
+			   || m_Room[m_iPlayerY][m_iPlayerX - 1] == M_C_PLTT_CMD) m_iPlayerX--;
+			//To vault the obsticle
+			else if (m_Room[m_iPlayerY][m_iPlayerX - 1] == M_C_VLT_CMD) m_iPlayerX -= 2;
+			else if (m_Room[m_iPlayerY][m_iPlayerX - 1] == M_C_DRSD_CMD)
 			{
 				m_bIsLooping = false;
 				m_bIsPlayerGone = true;
@@ -222,11 +222,12 @@ void CGame::GameLoop(void)
 
 		case E_GAME_COMMAND::GC_Right:
 			m_bPlayerMoved = true;
-			if (m_Room[m_iPlayerY][m_iPlayerX + 1] == ' ' || m_Room[m_iPlayerY][m_iPlayerX + 1] == 'T') m_iPlayerX++;
-			//To vault the obsticale
-			else if (m_Room[m_iPlayerY][m_iPlayerX + 1] == 'I') m_iPlayerX += 2;
+			if (m_Room[m_iPlayerY][m_iPlayerX + 1] == M_C_EMPT_CMD
+			   || m_Room[m_iPlayerY][m_iPlayerX + 1] == M_C_PLTT_CMD) m_iPlayerX++;
+			//To vault the obsticle
+			else if (m_Room[m_iPlayerY][m_iPlayerX + 1] == M_C_VLT_CMD) m_iPlayerX += 2;
 			//To exit through the opened door
-			else if (m_Room[m_iPlayerY][m_iPlayerX + 1] == 'E')
+			else if (m_Room[m_iPlayerY][m_iPlayerX + 1] == M_C_DRSD_CMD)
 			{
 				m_bIsLooping = false;
 				m_bIsPlayerGone = true;
@@ -263,7 +264,7 @@ void CGame::GameLoop(void)
 					{
 						gen.m_bIsGenDone = true;
 						m_iFinishedGens++; 
-						m_Room[gen.m_iGenPosY][gen.m_iGenPosX] = 'C';
+						m_Room[gen.m_iGenPosY][gen.m_iGenPosX] = M_C_GNSD_CMD;
 					}
 
 					//When all gens are done, unlock keypads
@@ -301,9 +302,9 @@ void CGame::GameLoop(void)
 							CStructLibrary::Door& door = m_doors[doorIndex];
 							door.m_bIsOpen = true;
 
-							m_Room[keypads.m_iKeyPosY][keypads.m_iKeyPosX] = 'Q';
+							m_Room[keypads.m_iKeyPosY][keypads.m_iKeyPosX] = M_C_LVRD_CMD;
 							//Create exit for player
-							m_Room[door.m_iDoorPosY][door.m_iDoorPosX] = 'E';
+							m_Room[door.m_iDoorPosY][door.m_iDoorPosX] = M_C_DRSD_CMD;
 						}
 					}
 				}
@@ -321,7 +322,7 @@ void CGame::GameLoop(void)
 				if (m_bIsNextToPallet && !pallets.m_bWasDrooped)
 				{
 					pallets.m_bWasDrooped = true;
-					m_Room[pallets.m_iPalletPosMidY][pallets.m_iPalletPosMidX] = 'I';
+					m_Room[pallets.m_iPalletPosMidY][pallets.m_iPalletPosMidX] = M_C_VLT_CMD;
 				}
 			}
 			break;
@@ -358,7 +359,7 @@ void CGame::GameLoop(void)
 				killerStruct.m_iKillerPosY = nextStep.y;
 
 				//Draw the killer at the new position
-				m_Room[killerStruct.m_iKillerPosY][killerStruct.m_iKillerPosX] = 'K';
+				m_Room[killerStruct.m_iKillerPosY][killerStruct.m_iKillerPosX] = M_C_KLLR_CMD;
 
 				//Initiate the game over when the killer reaches the player position
 				if (killerStruct.m_iKillerPosX == m_iPlayerX && killerStruct.m_iKillerPosY == m_iPlayerY && !m_bIsPlayerGone)
@@ -375,7 +376,7 @@ void CGame::GameLoop(void)
 void CGame::GameWon(void)
 {
 #ifdef _WIN32
-	system("cls");
+	system(M_S_CLS_CMD.c_str());
 #endif
 	std::cout << M_S_WON_CMD << std::endl;
 	m_cScreenInput = _getch();
@@ -384,7 +385,7 @@ void CGame::GameWon(void)
 void CGame::GameOver(void)
 {
 #ifdef _WIN32
-	system("cls");
+	system(M_S_CLS_CMD.c_str());
 #endif
 	std::cout << M_S_OVER_CMD << std::endl;
 	m_cScreenInput = _getch();
