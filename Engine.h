@@ -24,6 +24,7 @@ private:
 	const string M_S_INI_CMD = string("The Labubu Escape");
 	const string M_S_START_CMD = string("1. Start Game");
 	const string M_S_INST_CMD = string("2. Game Instructions");
+	const string M_S_MAP_CMD = string("3. Map Overview");
 	const string M_S_CRED_CMD = string("4. Credits");
 	const string M_S_EXIT_CMD = string("5. Exit");
 	const string M_S_FIN_CMD = string("Application ended...");

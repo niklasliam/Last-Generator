@@ -42,15 +42,9 @@ void CGame::InitializeRoom(const CStructLibrary::LevelLayout& level)
 	{
 		for (int x = 0; x < m_iRoomX; ++x)
 		{
-			if (y == 0 || y == m_iRoomY - 1)
+			if (y == 0 || y == m_iRoomY - 1 || x == 0 || x == m_iRoomX - 1)
 			{
 				m_Room[y][x] = '#'; 
-			}
-
-			//The left and right wall of the map
-			else if (x == 0 || x == m_iRoomX - 1)
-			{
-				m_Room[y][x] = 'X'; 
 			}
 
 			//The empty default game ground
@@ -136,7 +130,7 @@ void CGame::GameLoop(void)
 				else
 				{
 					if (m_Room[y][x] == 'K') std::cout << "\033[91m" << u8"𔘐" << "\033[0m";
-					else if (m_Room[y][x] == 'X' || m_Room[y][x] == '#') std::cout << "\033[90m" << u8"▒" << "\033[0m";
+					else if (m_Room[y][x] == '#') std::cout << "\033[90m" << u8"▒" << "\033[0m";
 					else if (m_Room[y][x] == 'D') std::cout << "\033[31m" << u8"░" << "\033[0m";
 					else if (m_Room[y][x] == 'E') std::cout << "\033[32m" << u8"░" << "\033[0m";
 					else if (m_Room[y][x] == 'G') std::cout << "\033[91m" << u8"𔔝" << "\033[0m";

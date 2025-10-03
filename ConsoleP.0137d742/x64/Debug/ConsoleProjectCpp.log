@@ -1,7 +1,2 @@
-﻿  Engine.cpp
-  Game.cpp
-  Killer.cpp
-  LevelSelection.cpp
-  StructLibrary.cpp
-  Generating Code...
+﻿  Maps.cpp
   ConsoleProjectCpp.vcxproj -> C:\Users\-\source\repos\ConsoleProjectCpp\x64\Debug\ConsoleProjectCpp.exe

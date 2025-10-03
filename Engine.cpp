@@ -28,11 +28,12 @@ void CEngine::Initialize(void)
 	std::cout << std::endl;
 	std::cout << M_S_INST_CMD << std::endl;
 	std::cout << std::endl;
-	std::cout << "3. Map Overview" << std::endl;
+	std::cout << M_S_MAP_CMD << std::endl;
 	std::cout << std::endl;
 	std::cout << M_S_CRED_CMD << std::endl;
 	std::cout << std::endl;
 	std::cout << M_S_EXIT_CMD << std::endl;
+
 	m_bIsRunning = true;
 }
 

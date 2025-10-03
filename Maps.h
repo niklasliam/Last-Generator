@@ -2,6 +2,7 @@
 #define MAPS_H
 
 #include<vector>
+#include"StructLibrary.h"
 
 #pragma once
 class CMaps
@@ -9,7 +10,7 @@ class CMaps
 public:
 	void DisplayMapSelection(void);
 	void ChooseMap(void);
-	void DisplayFirstMap(void);
+	void DisplayLevel(const CStructLibrary::LevelLayout& level);
 	void DisplaySecondMap(void);
 	void DisplayThirdMap(void);
 	void DisplayFourthMap(void);
