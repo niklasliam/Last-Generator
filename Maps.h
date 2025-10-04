@@ -1,9 +1,10 @@
-#ifndef MAPS_H
+﻿#ifndef MAPS_H
 #define MAPS_H
 
+#include"StructLibrary.h"
 #include<vector>
 #include <string>
-#include"StructLibrary.h"
+#include <conio.h>
 using namespace std;
 
 #pragma once
@@ -38,6 +39,15 @@ private:
 	const string M_S_CLS_CMD = string("cls");
 	const string M_S_PRSS_CMD = string("\nPress 'r' to return to map overview selection.");
 	const string M_S_MNMN_CMD = string("Press anything else to return to main menu.");
+	const string M_S_SOWLL_CMD = string("\033[90m" u8"▒" "\033[0m");
+	const string M_S_SDRS_CMD = string("\033[31m" u8"░" "\033[0m");
+	const string M_S_SPLR_CMD = string("\033[33m" u8"⚉" "\033[0m");
+	const string M_S_SVLTW_CMD = string("\033[90m" u8"𖥅" "\033[0m");
+	const string M_S_SPLLT_CMD = string("\033[36m" u8"𖣟" "\033[0m");
+	const string M_S_SVLT_CMD = string("\033[96m" u8"𖥝" "\033[0m");
+	const string M_S_SLVR_CMD = string("\033[91m" u8"𓐟" "\033[0m");
+	const string M_S_SGNS_CMD = string("\033[91m" u8"𔔝" "\033[0m");
+	const string M_S_SKLLR_CMD = string("\033[91m" u8"𔘐" "\033[0m");
 	const char M_C_RTRN_CMD = 'r';
 	const char M_C_EMPT_CMD = ' ';
 	const char M_C_OWLL_CMD = '#';

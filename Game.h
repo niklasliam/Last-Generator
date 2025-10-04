@@ -99,6 +99,26 @@ private:
 		⠀⠀⠀⠀⠀⠀⠀⠀             ⢼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠃⠀⠀⠀⠀⠀⠀             
 		⠀⠀⠀⠀⠀⠀⠀⠀⠀    ⠀⠀   ⠀⠀⠀⠀ ⢹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀               ⠀⠀                  ⠀⠀                
 		⠀⠀    ⠀⠀⠀⠀⠀            ⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣟⣭⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣄)";
+	const string M_S_SPLR_CMD = string("\033[33m" u8"⚉" "\033[0m");
+	const string M_S_SKLLR_CMD = string("\033[91m" u8"𔘐" "\033[0m");
+	const string M_S_SWLL_CMD = string("\033[90m" u8"▒" "\033[0m");
+	const string M_S_SDRS_CMD = string("\033[31m" u8"░" "\033[0m");
+	const string M_S_SDRSD_CMD = string("\033[32m" u8"░" "\033[0m");
+	const string M_S_SGNS_CMD = string("\033[91m" u8"𔔝" "\033[0m");
+	const string M_S_SGNSD_CMD = string("\033[92m" u8"𔔝" "\033[0m");
+	const string M_S_SLVR_CMD = string("\033[91m" u8"𓐟" "\033[0m");
+	const string M_S_SLVRD_CMD = string("\033[32m" u8"𓐟" "\033[0m");
+	const string M_S_SVLTW_CMD = string("\033[90m" u8"𖥅" "\033[0m");
+	const string M_S_SVLT_CMD = string("\033[36m" u8"𖣟" "\033[0m");
+	const string M_S_SPLTT_CMD = string("\033[96m" u8"𖥝" "\033[0m");
+	const string M_S_SPLRS_CMD = string("\033[33m" u8"⚉  " "\033[0m");
+	const string M_S_SVLTSS_CMD = string("\033[36m" u8"𖣟  " "\033[0m" "\033[0m");
+	const string M_S_SPLTSS_CMD = string("\033[96m" u8"𖥝" "\033[0m");
+	const string M_S_SKLLRS_CMD = string("\033[91m" u8"𔘐  " "\033[0m");
+	const string M_S_SLVRS_CMD = string("\033[91m" u8"𓐟  " "\033[0m");
+	const string M_S_SDRSS_CMD = string("\033[31m" u8"░" "\033[0m");
+	const string M_S_SXGNSS_CMD = string("\033[91m" u8"𔔝  " "\033[0m");
+	const string M_S_SBCKSS_CMD = string("\033[92m" u8"𔔝 " "\033[0m");
 
 	//Enum for the controls of the player 
 	enum class E_GAME_COMMAND : char

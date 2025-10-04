@@ -238,15 +238,15 @@ void CMaps::Repaint(void)
 		for (int x = 0; x < m_iRoomX; ++x)
 		{
 			m_cTile = m_Room[y][x];
-			if (m_cTile == M_C_OWLL_CMD) std::cout << "\033[90m" << u8"▒" << "\033[0m";
-			else if (m_cTile == M_C_DRS_CMD) std::cout << "\033[31m" << u8"░" << "\033[0m";
-			else if (m_cTile == M_C_PLR_CMD) std::cout << "\033[33m" << u8"⚉" << "\033[0m";
-			else if (m_cTile == M_C_VLTW_CMD) std::cout << "\033[90m" << u8"𖥅" << "\033[0m";
-			else if (m_cTile == M_C_PLLT_CMD) std::cout << "\033[36m" << u8"𖣟" << "\033[0m";
-			else if (m_cTile == M_C_VLT_CMD) std::cout << "\033[96m" << u8"𖥝" << "\033[0m";
-			else if (m_cTile == M_C_LVR_CMD) std::cout << "\033[91m" << u8"𓐟" << "\033[0m";
-			else if (m_cTile == M_C_GNS_CMD) std::cout << "\033[91m" << u8"𔔝" << "\033[0m";
-			else if (m_cTile == M_C_KLLR_CMD) std::cout << "\033[91m" << u8"𔘐" << "\033[0m";
+			if (m_cTile == M_C_OWLL_CMD) std::cout << M_S_SOWLL_CMD;
+			else if (m_cTile == M_C_DRS_CMD) std::cout << M_S_SDRS_CMD;
+			else if (m_cTile == M_C_PLR_CMD) std::cout << M_S_SPLR_CMD;
+			else if (m_cTile == M_C_VLTW_CMD) std::cout << M_S_SVLTW_CMD;
+			else if (m_cTile == M_C_PLLT_CMD) std::cout << M_S_SPLLT_CMD;
+			else if (m_cTile == M_C_VLT_CMD) std::cout << M_S_SVLT_CMD;
+			else if (m_cTile == M_C_LVR_CMD) std::cout << M_S_SLVR_CMD;
+			else if (m_cTile == M_C_GNS_CMD) std::cout << M_S_SGNS_CMD;
+			else if (m_cTile == M_C_KLLR_CMD) std::cout << M_S_SKLLR_CMD;
 			else std::cout << m_cTile;
 		}
 		std::cout << std::endl;

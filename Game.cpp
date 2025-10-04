@@ -117,21 +117,21 @@ void CGame::GameLoop(void)
 			for (int x = 0; x < m_iRoomX; ++x)
 			{
 				//Player at position
-				if (x == m_iPlayerX && y == m_iPlayerY) std::cout << "\033[33m" << u8"⚉" << "\033[0m";
+				if (x == m_iPlayerX && y == m_iPlayerY) std::cout << M_S_SPLR_CMD;
 				//The room itself
 				else
 				{
-					if (m_Room[y][x] == M_C_KLLR_CMD) std::cout << "\033[91m" << u8"𔘐" << "\033[0m";
-					else if (m_Room[y][x] == M_C_WLL_CMD) std::cout << "\033[90m" << u8"▒" << "\033[0m";
-					else if (m_Room[y][x] == M_C_DRS_CMD) std::cout << "\033[31m" << u8"░" << "\033[0m";
-					else if (m_Room[y][x] == M_C_DRSD_CMD) std::cout << "\033[32m" << u8"░" << "\033[0m";
-					else if (m_Room[y][x] == M_C_GENS_CMD) std::cout << "\033[91m" << u8"𔔝" << "\033[0m";
-					else if (m_Room[y][x] == M_C_GNSD_CMD) std::cout << "\033[92m" << u8"𔔝" << "\033[0m";
-					else if (m_Room[y][x] == M_C_LVR_CMD) std::cout << "\033[91m" << u8"𓐟" << "\033[0m";
-					else if (m_Room[y][x] == M_C_LVRD_CMD) std::cout << "\033[32m" << u8"𓐟" << "\033[0m";
-					else if (m_Room[y][x] == M_C_VLTW_CMD) std::cout << "\033[90m" << u8"𖥅" << "\033[0m";
-					else if (m_Room[y][x] == M_C_VLT_CMD) std::cout << "\033[36m" << u8"𖣟" << "\033[0m";
-					else if (m_Room[y][x] == M_C_PLTT_CMD) std::cout << "\033[96m" << u8"𖥝" << "\033[0m";
+					if (m_Room[y][x] == M_C_KLLR_CMD) std::cout << M_S_SKLLR_CMD;
+					else if (m_Room[y][x] == M_C_WLL_CMD) std::cout << M_S_SWLL_CMD;
+					else if (m_Room[y][x] == M_C_DRS_CMD) std::cout << M_S_SDRS_CMD;
+					else if (m_Room[y][x] == M_C_DRSD_CMD) std::cout << M_S_SDRSD_CMD;
+					else if (m_Room[y][x] == M_C_GENS_CMD) std::cout << M_S_SGNS_CMD;
+					else if (m_Room[y][x] == M_C_GNSD_CMD) std::cout << M_S_SGNSD_CMD;
+					else if (m_Room[y][x] == M_C_LVR_CMD) std::cout << M_S_SLVR_CMD;
+					else if (m_Room[y][x] == M_C_LVRD_CMD) std::cout << M_S_SLVRD_CMD;
+					else if (m_Room[y][x] == M_C_VLTW_CMD) std::cout << M_S_SVLTW_CMD;
+					else if (m_Room[y][x] == M_C_VLT_CMD) std::cout << M_S_SVLT_CMD;
+					else if (m_Room[y][x] == M_C_PLTT_CMD) std::cout << M_S_SPLTT_CMD;
 
 					else std::cout << m_Room[y][x];
 				}
@@ -144,29 +144,29 @@ void CGame::GameLoop(void)
 		//First line
 		std::cout << std::endl; 
 		std::cout << M_S_PLR_CMD;
-		std::cout << "\033[33m" << u8"⚉  " << "\033[0m";
+		std::cout << M_S_SPLRS_CMD;
 		std::cout << M_S_VLTS_CMD;
-		std::cout << "\033[36m" << u8"𖣟  " << "\033[0m" << "\033[0m";
+		std::cout << M_S_SVLTSS_CMD;
 		std::cout << M_S_PLTT_CMD;
-		std::cout << "\033[96m" << u8"𖥝" << "\033[0m";
+		std::cout << M_S_SPLTSS_CMD;
 
 		//Second 
 		std::cout << std::endl;
 		std::cout << std::endl;
 		std::cout << M_S_KLLR_CMD;
-		std::cout << "\033[91m" << u8"𔘐  " << "\033[0m";
+		std::cout << M_S_SKLLRS_CMD;
 		std::cout << M_S_LVR_CMD;
-		std::cout << "\033[91m" << u8"𓐟  " << "\033[0m";
+		std::cout << M_S_SLVRS_CMD;
 		std::cout << M_S_DRS_CMD;
-		std::cout << "\033[31m" << u8"░" << "\033[0m";
+		std::cout << M_S_SDRSS_CMD;
 		
 		//Third Line
 		std::cout << std::endl;
 		std::cout << std::endl;
 		std::cout << m_generators.size() << M_S_XGNS_CMD;
-		std::cout << "\033[91m" << u8"𔔝  " << "\033[0m";
+		std::cout << M_S_SXGNSS_CMD;
 		std::cout << m_iFinishedGens << M_S_BCKS_CMD << m_generators.size() << M_S_FNGN_CMD;
-		std::cout << "\033[92m" << u8"𔔝 " << "\033[0m";
+		std::cout << M_S_SBCKSS_CMD;
 
 		//Fourth Line
 		std::cout << std::endl;
