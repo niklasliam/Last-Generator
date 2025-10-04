@@ -38,11 +38,17 @@ void CMaps::ChooseMap(void)
 			m_iRoomX = 25;
 			m_iRoomY = 20;
 
-			CLevelSelection levelSelection;
-			CStructLibrary::LevelLayout level = levelSelection.InitializeFirstLevel();
+			CLevelSelection* pLevelSelection = nullptr;
+			if (pLevelSelection == nullptr) pLevelSelection = new CLevelSelection();
+			
+			if (pLevelSelection != nullptr)
+			{
+				CStructLibrary::LevelLayout level = pLevelSelection->InitializeFirstLevel();
+				DisplayLevel(level);
 
-			DisplayLevel(level);
-
+				delete pLevelSelection;
+				pLevelSelection = nullptr;
+			}		
 			m_cCheckInput = _getch();
 			if (m_cCheckInput == M_C_RTRN_CMD)
 			{
@@ -62,10 +68,17 @@ void CMaps::ChooseMap(void)
 			m_iRoomX = 40;
 			m_iRoomY = 20;
 
-			CLevelSelection levelSelection;
-			CStructLibrary::LevelLayout level = levelSelection.InitializeSecondLevel();
+			CLevelSelection* pLevelSelection = nullptr;
+			if (pLevelSelection == nullptr) pLevelSelection = new CLevelSelection();
+			if (pLevelSelection != nullptr)
+			{
+				CStructLibrary::LevelLayout level = pLevelSelection->InitializeSecondLevel();
+				DisplayLevel(level);
 
-			DisplayLevel(level);
+				delete pLevelSelection;
+				pLevelSelection = nullptr;
+			}
+
 
 			m_cCheckInput = _getch();
 			if (m_cCheckInput == M_C_RTRN_CMD)
@@ -88,10 +101,16 @@ void CMaps::ChooseMap(void)
 			m_iRoomX = 25;
 			m_iRoomY = 20;
 
-			CLevelSelection levelSelection;
-			CStructLibrary::LevelLayout level = levelSelection.InitializeThirdLevel();
-
+			CLevelSelection* pLevelSelection = nullptr;
+			if (pLevelSelection == nullptr) pLevelSelection = new CLevelSelection();
+			if (pLevelSelection != nullptr)
+			{
+			CStructLibrary::LevelLayout level = pLevelSelection->InitializeThirdLevel();
 			DisplayLevel(level);
+
+				delete pLevelSelection;
+				pLevelSelection = nullptr;
+			}
 
 			m_cCheckInput = _getch();
 			if (m_cCheckInput == M_C_RTRN_CMD)
@@ -114,10 +133,16 @@ void CMaps::ChooseMap(void)
 			m_iRoomX = 45;
 			m_iRoomY = 27;
 
-			CLevelSelection levelSelection;
-			CStructLibrary::LevelLayout level = levelSelection.InitializeFourthLevel();
-
+			CLevelSelection* pLevelSelection = nullptr;
+			if (pLevelSelection == nullptr) pLevelSelection = new CLevelSelection();
+			if (pLevelSelection != nullptr)
+			{
+			CStructLibrary::LevelLayout level = pLevelSelection->InitializeFourthLevel();
 			DisplayLevel(level);
+
+				delete pLevelSelection;
+				pLevelSelection = nullptr;
+			}
 
 			m_cCheckInput = _getch();
 			if (m_cCheckInput == M_C_RTRN_CMD)

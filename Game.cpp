@@ -334,7 +334,10 @@ void CGame::GameLoop(void)
 		
 		
 		//Create the killer logic that will hunt the player
-		CKiller killer;
+
+		CKiller* pKiller = nullptr;
+		if (pKiller == nullptr) pKiller = new CKiller();
+
 		for (auto& killerStruct : m_killers)
 		{
 			if (m_bPlayerMoved)
@@ -342,32 +345,38 @@ void CGame::GameLoop(void)
 				//Save the last position of the killer
 				m_Room[killerStruct.m_iKillerPosY][killerStruct.m_iKillerPosX] = killerStruct.m_cLastTile;
 
-				//The next step for the killer will be determined
-				CKiller::Node nextStep = killer.HuntPlayer(m_Room,
-					m_iRoomX,
-					m_iRoomY,
-					m_iPlayerX,
-					m_iPlayerY,
-					m_structs,
-					killerStruct);
-
-				//Before stepping onto the next tile, the killer "remembers" what kind of tile it steps on
-				killerStruct.m_cLastTile = m_Room[nextStep.y][nextStep.x];
-
-				//Update the killer position
-				killerStruct.m_iKillerPosX = nextStep.x;
-				killerStruct.m_iKillerPosY = nextStep.y;
-
-				//Draw the killer at the new position
-				m_Room[killerStruct.m_iKillerPosY][killerStruct.m_iKillerPosX] = M_C_KLLR_CMD;
-
-				//Initiate the game over when the killer reaches the player position
-				if (killerStruct.m_iKillerPosX == m_iPlayerX && killerStruct.m_iKillerPosY == m_iPlayerY && !m_bIsPlayerGone)
+				if (pKiller != nullptr)
 				{
-					m_bIsLooping = false;
-					GameOver();
-					break;
-				}
+					//The next step for the killer will be determined
+					CKiller::Node nextStep = pKiller->HuntPlayer(m_Room,
+						m_iRoomX,
+						m_iRoomY,
+						m_iPlayerX,
+						m_iPlayerY,
+						m_structs,
+						killerStruct);
+
+					//Before stepping onto the next tile, the killer "remembers" what kind of tile it steps on
+					killerStruct.m_cLastTile = m_Room[nextStep.y][nextStep.x];
+
+					//Update the killer position
+					killerStruct.m_iKillerPosX = nextStep.x;
+					killerStruct.m_iKillerPosY = nextStep.y;
+
+					//Draw the killer at the new position
+					m_Room[killerStruct.m_iKillerPosY][killerStruct.m_iKillerPosX] = M_C_KLLR_CMD;
+
+					//Initiate the game over when the killer reaches the player position
+					if (killerStruct.m_iKillerPosX == m_iPlayerX && killerStruct.m_iKillerPosY == m_iPlayerY && !m_bIsPlayerGone)
+					{
+						m_bIsLooping = false;
+						GameOver();
+						break;
+					}
+
+					delete pKiller;
+					pKiller = nullptr;
+				}			
 			}	
 		}
 	}
