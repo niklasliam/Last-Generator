@@ -17,6 +17,7 @@ bool CLevelSelection::SelectLevel(CStructLibrary::LevelLayout& level)
 	std::cout << M_S_SCND_CMD << std::endl;
 	std::cout << M_S_THRD_CMD << std::endl;
 	std::cout << M_S_FRTH_CMD << std::endl;
+	std::cout << M_S_QUIT_CMD;
 
 	m_bIsLooping = true;
 
@@ -61,6 +62,7 @@ bool CLevelSelection::SelectLevel(CStructLibrary::LevelLayout& level)
 			std::cout << M_S_SCND_CMD << std::endl;
 			std::cout << M_S_THRD_CMD << std::endl;
 			std::cout << M_S_FRTH_CMD << std::endl;
+			std::cout << M_S_QUIT_CMD;
 			std::cout << std::endl;
 			std::cout << M_S_ERR_CMD << m_cSelectionInput << M_S_NOCO_CMD << std::endl;
 			break;

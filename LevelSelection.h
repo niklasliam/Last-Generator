@@ -24,7 +24,8 @@ private:
 	const string M_S_SCND_CMD = string("2. Hollow Fields (medium)");
 	const string M_S_THRD_CMD = string("3. Forgotten Path (hard)");
 	const string M_S_FRTH_CMD = string("4. The Labubu Burrow (very hard)");
-	const string M_S_ERR_CMD = string("ERROR: ");
+	const string M_S_QUIT_CMD = string("\n\n" "Press 'q' to return to main menu");
+	const string M_S_ERR_CMD = string("\n" "ERROR: ");
 	const string M_S_NOCO_CMD = string(" was no correct command.");
 	const string M_S_CLS_CMD = string("cls");
 

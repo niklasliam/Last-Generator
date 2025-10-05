@@ -1,4 +1,5 @@
 ﻿  Engine.cpp
-  Main.cpp
+  LevelSelection.cpp
+  Maps.cpp
   Generating Code...
   ConsoleProjectCpp.vcxproj -> C:\Development\repos\ConsoleProjectCpp\x64\Debug\ConsoleProjectCpp.exe

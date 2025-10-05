@@ -88,30 +88,30 @@ void CEngine::Run(void)
 		system(M_S_CLS_CMD.c_str());
 #endif
 		std::cout << M_S_RULE_CMD;
-		std::cout << "\n\n" "Welcome to the Labubu Escape!";
-		std::cout << "\n" "You will take control of the Player " << "'P', ";
-		std::cout << "using the W,A,S,D, keys to move around and the Spacebar to interact.";
-		std::cout << "\n" "Your goal is to escape. You will achieve that by repairing all of the Generators " << "'G' ";
-		std::cout << "\n" "that are scattered across the map. Each Generator is repaired by standing right next"; 
-		std::cout << "\n" "to them, while pressing the interaction key. ";
-		std::cout << "Be carefull though, as interacting will count as moving!";
-		std::cout << "\n" "Once all Generators have been repaired you will have to pull a Lever " << "'L',";
-		std::cout << "\n" "three times to open the associated Door " << "'D', " << "and leave.";
-		std::cout << "\n" "There is a danger though, as you will try to get done with all of these tasks, ";
-		std::cout << "\n" "you will be constantly hunted by an evil Labubu, " << "'K'.";
-		std::cout << "\n" "If the Labubu catches you in any way, you will immediately go game over.";
-		std::cout << "\n" "To prevent this from happening you have a way of building up distance.";
-		std::cout << "\n" "Across the whole map there will be vaults " << "'V', ";
-		std::cout << "that you can use to jump across a wall.";
-		std::cout << "\n" "The Labubu will not be able to do the same and as a result, will have to walk around.";
-		std::cout << "\n" "But that's not all, there will also be Pallets " << "'T'.";
-		std::cout << "You and the Labubu will be able to go through those kind of tiles";
-		std::cout << "\n" "Standing right next to a Pallet and using the interaction key, ";
-		std::cout << "will cause it to fall down.";
-		std::cout << "\n" "From this point on, it can be used as a vault.";
-		std::cout << "\n\n" "Hint: Using the interaction key without an interactable on purpose, ";
-		std::cout << "might prove helpfull at times.";
-		std::cout << "\n\n\n" "Press any key to return to main menu";
+		std::cout << M_S_TXT1_CMD;
+		std::cout << M_S_TXT2_CMD << M_S_SPLR_CMD;
+		std::cout << M_S_TXT3_CMD;
+		std::cout << M_S_TXT4_CMD << M_S_SGNS_CMD;
+		std::cout << M_S_TXT5_CMD;
+		std::cout << M_S_TXT6_CMD;
+		std::cout << M_S_TXT7_CMD;
+		std::cout << M_S_TXT8_CMD << M_S_SLVR_CMD;
+		std::cout << M_S_TXT9_CMD << M_S_DRS_CMD << M_S_TXT10_CMD;
+		std::cout << M_S_TXT11_CMD;
+		std::cout << M_S_TXT12_CMD << M_S_SKLLR_CMD;
+		std::cout << M_S_TXT13_CMD;
+		std::cout << M_S_TXT14_CMD;
+		std::cout << M_S_TXT15_CMD << M_S_SVLT_CMD;
+		std::cout << M_S_TXT16_CMD;
+		std::cout << M_S_TXT17_CMD;
+		std::cout << M_S_TXT18_CMD << M_S_SPLT_CMD;
+		std::cout << M_S_TXT19_CMD;
+		std::cout << M_S_TXT20_CMD;
+		std::cout << M_S_TXT21_CMD;
+		std::cout << M_S_TXT22_CMD;
+		std::cout << M_S_TXT23_CMD;
+		std::cout << M_S_TXT24_CMD;
+		std::cout << M_S_PRSS_CMD;
 		std::cout << std::endl;
 		m_cInstInput = _getch();
 		Initialize();
@@ -124,8 +124,16 @@ void CEngine::Run(void)
 #ifdef _WIN32
 		system(M_S_CLS_CMD.c_str());
 #endif
-		CMaps maps;
-		maps.DisplayMapSelection();
+		CMaps* pMaps = nullptr;
+		if (pMaps == nullptr) pMaps = new CMaps();
+		if (pMaps != nullptr)
+		{
+			pMaps->DisplayMapSelection();
+
+			delete pMaps;
+			pMaps = nullptr;
+		}
+		
 		Initialize();
 		break;
 	}
@@ -137,9 +145,9 @@ void CEngine::Run(void)
 		system(M_S_CLS_CMD.c_str());
 #endif
 		std::cout << M_S_CRHE_CMD;
-		std::cout << "\n\n" "Developer- Niklas Mosbach";
-		std::cout << "\n\n" "Labubu ASCII-Art- anonymous submitter";
-		std::cout << "\n\n\n" "Press any key to return to main menu";
+		std::cout << M_S_DVLP_CMD;
+		std::cout << M_S_LART_CMD;
+		std::cout << M_S_PRSS_CMD;
 		m_cInstInput = _getch();
 		Initialize();
 		break;
