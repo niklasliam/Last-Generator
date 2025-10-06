@@ -11,6 +11,10 @@ class CEngine
 public:
 	void Initialize(void);
 	void Run(void);
+	void StartGame(void);
+	void DisplayInstructions(void);
+	void DisplayMaps(void);
+	void DisplayCredits(void);
 	bool GetRun(void);
 	void Finalize(void);
 
@@ -18,8 +22,6 @@ private:
 	bool m_bIsRunning = false;
 	char m_cMenuInput = ' ';
 	char m_cInstInput = ' ';
-	
-
 
 	const string M_S_START_CMD = string("1. Start Game");
 	const string M_S_INST_CMD = string("2. Game Instructions");
@@ -28,6 +30,7 @@ private:
 	const string M_S_EXIT_CMD = string("5. Exit");
 	const string M_S_FIN_CMD = string("Application ended...");
 	const string M_S_CLS_CMD = string("cls");
+	const string M_S_CLEAR_CMD = string("clear");
 	const string M_S_RULE_CMD = string("The Instructions of the Game:");
 	const string M_S_ERR_CMD = string("ERROR: ");
 	const string M_S_NOCO_CMD = string(" was no correct command.");

@@ -28,6 +28,7 @@ private:
 	const string M_S_ERR_CMD = string("\n" "ERROR: ");
 	const string M_S_NOCO_CMD = string(" was no correct command.");
 	const string M_S_CLS_CMD = string("cls");
+	const string M_S_CLEAR_CMD = string("clear");
 
 	/// <summary>
 	/// Enum for the input options of the selection menu.

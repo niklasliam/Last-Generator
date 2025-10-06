@@ -10,6 +10,8 @@ bool CLevelSelection::SelectLevel(CStructLibrary::LevelLayout& level)
 {
 #ifdef _WIN32
 	system(M_S_CLS_CMD.c_str());
+#else
+	system(M_S_CLEAR_CMD);
 #endif
 
 	std::cout << M_S_SLCT_CMD << std::endl;
@@ -55,6 +57,8 @@ bool CLevelSelection::SelectLevel(CStructLibrary::LevelLayout& level)
 		default:
 #ifdef _WIN32
 			system(M_S_CLS_CMD.c_str());
+#else
+			system(M_S_CLEAR_CMD);
 #endif
 
 			std::cout << M_S_SLCT_CMD << std::endl;

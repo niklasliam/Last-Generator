@@ -31,6 +31,42 @@ void CGame::InitializeRoom(const CStructLibrary::LevelLayout& level)
 
 
 	//For room creation
+	CreateRoom(level);
+}
+
+/// <summary>
+/// The game loop of the game itself, the player can make their decision what to do next.
+/// The player with the interaction possibilitys, the logic for the gens, doors and keypads
+/// and the moves of the killer are managed here.
+/// </summary>
+void CGame::GameLoop(void)
+{
+	m_bIsLooping = true;
+
+	//Only loop when game is still in progress
+	while (m_bIsLooping)
+	{
+#ifdef _WIN32
+		system(M_S_CLS_CMD.c_str());
+#else
+		system(M_S_CLEAR_CMD);
+#endif
+
+		//Draw game again after every move
+		DrawGame();
+
+		//Game Details
+		GameDetails();
+
+		PlayerInput();
+				
+		//Create the killer logic that will hunt the player
+		InitiateKillerLogic();		
+	}
+}
+
+void CGame::CreateRoom(const CStructLibrary::LevelLayout& level)
+{
 	for (int y = 0; y < m_iRoomY; ++y)
 	{
 		for (int x = 0; x < m_iRoomX; ++x)
@@ -95,290 +131,286 @@ void CGame::InitializeRoom(const CStructLibrary::LevelLayout& level)
 	}
 }
 
-/// <summary>
-/// The game loop of the game itself, the player can make their decision what to do next.
-/// The player with the interaction possibilitys, the logic for the gens, doors and keypads
-/// and the moves of the killer are managed here.
-/// </summary>
-void CGame::GameLoop(void)
+void CGame::DrawGame(void)
 {
-	m_bIsLooping = true;
-
-	//Only loop when game is still in progress
-	while (m_bIsLooping)
+	for (int y = 0; y < m_iRoomY; ++y)
 	{
-#ifdef _WIN32
-		system(M_S_CLS_CMD.c_str());
-#endif
-
-		//Draw game again after every move
-		for (int y = 0; y < m_iRoomY; ++y)
+		for (int x = 0; x < m_iRoomX; ++x)
 		{
-			for (int x = 0; x < m_iRoomX; ++x)
+			//Player at position
+			if (x == m_iPlayerX && y == m_iPlayerY) std::cout << M_S_SPLR_CMD;
+			//The room itself
+			else
 			{
-				//Player at position
-				if (x == m_iPlayerX && y == m_iPlayerY) std::cout << M_S_SPLR_CMD;
-				//The room itself
-				else
-				{
-					if (m_Room[y][x] == M_C_KLLR_CMD) std::cout << M_S_SKLLR_CMD;
-					else if (m_Room[y][x] == M_C_WLL_CMD) std::cout << M_S_SWLL_CMD;
-					else if (m_Room[y][x] == M_C_DRS_CMD) std::cout << M_S_SDRS_CMD;
-					else if (m_Room[y][x] == M_C_DRSD_CMD) std::cout << M_S_SDRSD_CMD;
-					else if (m_Room[y][x] == M_C_GENS_CMD) std::cout << M_S_SGNS_CMD;
-					else if (m_Room[y][x] == M_C_GNSD_CMD) std::cout << M_S_SGNSD_CMD;
-					else if (m_Room[y][x] == M_C_LVR_CMD) std::cout << M_S_SLVR_CMD;
-					else if (m_Room[y][x] == M_C_LVRD_CMD) std::cout << M_S_SLVRD_CMD;
-					else if (m_Room[y][x] == M_C_VLTW_CMD) std::cout << M_S_SVLTW_CMD;
-					else if (m_Room[y][x] == M_C_VLT_CMD) std::cout << M_S_SVLT_CMD;
-					else if (m_Room[y][x] == M_C_PLTT_CMD) std::cout << M_S_SPLTT_CMD;
+				if (m_Room[y][x] == M_C_KLLR_CMD) std::cout << M_S_SKLLR_CMD;
+				else if (m_Room[y][x] == M_C_WLL_CMD) std::cout << M_S_SWLL_CMD;
+				else if (m_Room[y][x] == M_C_DRS_CMD) std::cout << M_S_SDRS_CMD;
+				else if (m_Room[y][x] == M_C_DRSD_CMD) std::cout << M_S_SDRSD_CMD;
+				else if (m_Room[y][x] == M_C_GENS_CMD) std::cout << M_S_SGNS_CMD;
+				else if (m_Room[y][x] == M_C_GNSD_CMD) std::cout << M_S_SGNSD_CMD;
+				else if (m_Room[y][x] == M_C_LVR_CMD) std::cout << M_S_SLVR_CMD;
+				else if (m_Room[y][x] == M_C_LVRD_CMD) std::cout << M_S_SLVRD_CMD;
+				else if (m_Room[y][x] == M_C_VLTW_CMD) std::cout << M_S_SVLTW_CMD;
+				else if (m_Room[y][x] == M_C_VLT_CMD) std::cout << M_S_SVLT_CMD;
+				else if (m_Room[y][x] == M_C_PLTT_CMD) std::cout << M_S_SPLTT_CMD;
 
-					else std::cout << m_Room[y][x];
-				}
+				else std::cout << m_Room[y][x];
 			}
-			//Break after every line
-			std::cout << M_C_LNBR_CMD;
 		}
+		//Break after every line
+		std::cout << M_C_LNBR_CMD;
+	}
+}
 
-		//Game Details
-		//First line
-		std::cout << std::endl; 
-		std::cout << M_S_PLR_CMD;
-		std::cout << M_S_SPLRS_CMD;
-		std::cout << M_S_VLTS_CMD;
-		std::cout << M_S_SVLTSS_CMD;
-		std::cout << M_S_PLTT_CMD;
-		std::cout << M_S_SPLTSS_CMD;
+void CGame::GameDetails(void)
+{
+	//First line
+	std::cout << std::endl;
+	std::cout << M_S_PLR_CMD;
+	std::cout << M_S_SPLRS_CMD;
+	std::cout << M_S_VLTS_CMD;
+	std::cout << M_S_SVLTSS_CMD;
+	std::cout << M_S_PLTT_CMD;
+	std::cout << M_S_SPLTSS_CMD;
 
-		//Second 
-		std::cout << std::endl;
-		std::cout << std::endl;
-		std::cout << M_S_KLLR_CMD;
-		std::cout << M_S_SKLLRS_CMD;
-		std::cout << M_S_LVR_CMD;
-		std::cout << M_S_SLVRS_CMD;
-		std::cout << M_S_DRS_CMD;
-		std::cout << M_S_SDRSS_CMD;
-		
-		//Third Line
-		std::cout << std::endl;
-		std::cout << std::endl;
-		std::cout << m_generators.size() << M_S_XGNS_CMD;
-		std::cout << M_S_SXGNSS_CMD;
-		std::cout << m_iFinishedGens << M_S_BCKS_CMD << m_generators.size() << M_S_FNGN_CMD;
-		std::cout << M_S_SBCKSS_CMD;
+	//Second 
+	std::cout << std::endl;
+	std::cout << std::endl;
+	std::cout << M_S_KLLR_CMD;
+	std::cout << M_S_SKLLRS_CMD;
+	std::cout << M_S_LVR_CMD;
+	std::cout << M_S_SLVRS_CMD;
+	std::cout << M_S_DRS_CMD;
+	std::cout << M_S_SDRSS_CMD;
 
-		//Fourth Line
-		std::cout << std::endl;
-		std::cout << std::endl;
-		std::cout << std::endl;
-		std::cout << M_S_QUIT_CMD;
+	//Third Line
+	std::cout << std::endl;
+	std::cout << std::endl;
+	std::cout << m_generators.size() << M_S_XGNS_CMD;
+	std::cout << M_S_SXGNSS_CMD;
+	std::cout << m_iFinishedGens << M_S_BCKS_CMD << m_generators.size() << M_S_FNGN_CMD;
+	std::cout << M_S_SBCKSS_CMD;
 
-		//To catch the game input that the user enters
-		m_cPlayerInput = _getch();
+	//Fourth Line
+	std::cout << std::endl;
+	std::cout << std::endl;
+	std::cout << std::endl;
+	std::cout << M_S_QUIT_CMD;
+}
 
-		switch (static_cast<E_GAME_COMMAND>(m_cPlayerInput))
+void CGame::PlayerInput(void)
+{
+	//To catch the game input that the user enters
+	m_cPlayerInput = _getch();
+
+	switch (static_cast<E_GAME_COMMAND>(m_cPlayerInput))
+	{
+	case E_GAME_COMMAND::GC_Up:
+		m_bPlayerMoved = true;
+		if (m_Room[m_iPlayerY - 1][m_iPlayerX] == M_C_EMPT_CMD
+			|| m_Room[m_iPlayerY - 1][m_iPlayerX] == M_C_PLTT_CMD) m_iPlayerY--;
+		else if (m_Room[m_iPlayerY - 1][m_iPlayerX] == M_C_VLT_CMD) m_iPlayerY -= 2;
+		else if (m_Room[m_iPlayerY - 1][m_iPlayerX] == M_C_DRSD_CMD)
 		{
-		case E_GAME_COMMAND::GC_Up:
-			m_bPlayerMoved = true;
-			if (m_Room[m_iPlayerY - 1][m_iPlayerX] == M_C_EMPT_CMD 
-			   || m_Room[m_iPlayerY - 1][m_iPlayerX] == M_C_PLTT_CMD) m_iPlayerY--;
-			else if (m_Room[m_iPlayerY - 1][m_iPlayerX] == M_C_VLT_CMD) m_iPlayerY -= 2;
-			else if (m_Room[m_iPlayerY - 1][m_iPlayerX] == M_C_DRSD_CMD)
-			{
-				m_bIsLooping = false;
-				m_bIsPlayerGone = true;
-				GameWon();
-			}
-			break;
-
-		case E_GAME_COMMAND::GC_Down:
-			m_bPlayerMoved = true;
-			if (m_Room[m_iPlayerY + 1][m_iPlayerX] == M_C_EMPT_CMD
-			   || m_Room[m_iPlayerY + 1][m_iPlayerX] == M_C_PLTT_CMD) m_iPlayerY++;
-			else if (m_Room[m_iPlayerY + 1][m_iPlayerX] == M_C_VLT_CMD) m_iPlayerY += 2;
-			//To exit through the opened door
-			else if (m_Room[m_iPlayerY + 1][m_iPlayerX] == M_C_DRSD_CMD)
-			{ 
-				m_bIsLooping = false; 
-				m_bIsPlayerGone = true;
-				GameWon();
-			}
-			break;
-
-		case E_GAME_COMMAND::GC_Left:
-			m_bPlayerMoved = true;
-			if (m_Room[m_iPlayerY][m_iPlayerX - 1] == M_C_EMPT_CMD 
-			   || m_Room[m_iPlayerY][m_iPlayerX - 1] == M_C_PLTT_CMD) m_iPlayerX--;
-			//To vault the obsticle
-			else if (m_Room[m_iPlayerY][m_iPlayerX - 1] == M_C_VLT_CMD) m_iPlayerX -= 2;
-			else if (m_Room[m_iPlayerY][m_iPlayerX - 1] == M_C_DRSD_CMD)
-			{
-				m_bIsLooping = false;
-				m_bIsPlayerGone = true;
-				GameWon();
-			}
-			break;
-
-		case E_GAME_COMMAND::GC_Right:
-			m_bPlayerMoved = true;
-			if (m_Room[m_iPlayerY][m_iPlayerX + 1] == M_C_EMPT_CMD
-			   || m_Room[m_iPlayerY][m_iPlayerX + 1] == M_C_PLTT_CMD) m_iPlayerX++;
-			//To vault the obsticle
-			else if (m_Room[m_iPlayerY][m_iPlayerX + 1] == M_C_VLT_CMD) m_iPlayerX += 2;
-			//To exit through the opened door
-			else if (m_Room[m_iPlayerY][m_iPlayerX + 1] == M_C_DRSD_CMD)
-			{
-				m_bIsLooping = false;
-				m_bIsPlayerGone = true;
-				GameWon();
-			}
-			break;
-
-		case E_GAME_COMMAND::GC_Quit:
 			m_bIsLooping = false;
-			m_bPlayerMoved = false;
-			break;
+			m_bIsPlayerGone = true;
+			GameWon();
+		}
+		break;
+
+	case E_GAME_COMMAND::GC_Down:
+		m_bPlayerMoved = true;
+		if (m_Room[m_iPlayerY + 1][m_iPlayerX] == M_C_EMPT_CMD
+			|| m_Room[m_iPlayerY + 1][m_iPlayerX] == M_C_PLTT_CMD) m_iPlayerY++;
+		else if (m_Room[m_iPlayerY + 1][m_iPlayerX] == M_C_VLT_CMD) m_iPlayerY += 2;
+		//To exit through the opened door
+		else if (m_Room[m_iPlayerY + 1][m_iPlayerX] == M_C_DRSD_CMD)
+		{
+			m_bIsLooping = false;
+			m_bIsPlayerGone = true;
+			GameWon();
+		}
+		break;
+
+	case E_GAME_COMMAND::GC_Left:
+		m_bPlayerMoved = true;
+		if (m_Room[m_iPlayerY][m_iPlayerX - 1] == M_C_EMPT_CMD
+			|| m_Room[m_iPlayerY][m_iPlayerX - 1] == M_C_PLTT_CMD) m_iPlayerX--;
+		//To vault the obsticle
+		else if (m_Room[m_iPlayerY][m_iPlayerX - 1] == M_C_VLT_CMD) m_iPlayerX -= 2;
+		else if (m_Room[m_iPlayerY][m_iPlayerX - 1] == M_C_DRSD_CMD)
+		{
+			m_bIsLooping = false;
+			m_bIsPlayerGone = true;
+			GameWon();
+		}
+		break;
+
+	case E_GAME_COMMAND::GC_Right:
+		m_bPlayerMoved = true;
+		if (m_Room[m_iPlayerY][m_iPlayerX + 1] == M_C_EMPT_CMD
+			|| m_Room[m_iPlayerY][m_iPlayerX + 1] == M_C_PLTT_CMD) m_iPlayerX++;
+		//To vault the obsticle
+		else if (m_Room[m_iPlayerY][m_iPlayerX + 1] == M_C_VLT_CMD) m_iPlayerX += 2;
+		//To exit through the opened door
+		else if (m_Room[m_iPlayerY][m_iPlayerX + 1] == M_C_DRSD_CMD)
+		{
+			m_bIsLooping = false;
+			m_bIsPlayerGone = true;
+			GameWon();
+		}
+		break;
+
+	case E_GAME_COMMAND::GC_Quit:
+		m_bIsLooping = false;
+		m_bPlayerMoved = false;
+		break;
 
 		//Default interaction (for gens keypads and pallets)
-		case E_GAME_COMMAND::GC_Interact:
+	case E_GAME_COMMAND::GC_Interact:
+		PlayerInteraction();
+		break;
 
-			m_bPlayerMoved = true;
-			//For the gens
-			for (auto& gen : m_generators)
-			{
-				     m_bIsNextToGen =
-					(m_iPlayerX == gen.m_iGenPosX && m_iPlayerY == gen.m_iGenPosY - 1) ||
-					(m_iPlayerX == gen.m_iGenPosX && m_iPlayerY == gen.m_iGenPosY + 1) ||
-					(m_iPlayerX == gen.m_iGenPosX - 1 && m_iPlayerY == gen.m_iGenPosY) ||
-					(m_iPlayerX == gen.m_iGenPosX + 1 && m_iPlayerY == gen.m_iGenPosY);
+	default:
+		m_bPlayerMoved = false;
+		break;
+	}
+}
 
-				//Check if player is close and the gen needs to be done
-				if (m_bIsNextToGen && !gen.m_bIsGenDone)
-				{
-					//Add progress
-					gen.m_iGenProg++;
+void CGame::PlayerInteraction(void)
+{
+	m_bPlayerMoved = true;
+	//For the gens
+	for (auto& gen : m_generators)
+	{
+		m_bIsNextToGen =
+			(m_iPlayerX == gen.m_iGenPosX && m_iPlayerY == gen.m_iGenPosY - 1) ||
+			(m_iPlayerX == gen.m_iGenPosX && m_iPlayerY == gen.m_iGenPosY + 1) ||
+			(m_iPlayerX == gen.m_iGenPosX - 1 && m_iPlayerY == gen.m_iGenPosY) ||
+			(m_iPlayerX == gen.m_iGenPosX + 1 && m_iPlayerY == gen.m_iGenPosY);
 
-					//When the gen progress reaches goal progress and is done
-					if (gen.m_iGenProg >= gen.m_iGenFin)
-					{
-						gen.m_bIsGenDone = true;
-						m_iFinishedGens++; 
-						m_Room[gen.m_iGenPosY][gen.m_iGenPosX] = M_C_GNSD_CMD;
-					}
-
-					//When all gens are done, unlock keypads
-					if (m_iFinishedGens == m_generators.size())
-					{
-						m_bUnlockedKeypads = true;
-					}
-				}
-			}
-
-			//For the keypads
-			for (auto& keypads : m_keypads)
-			{
-				    m_bIsNextToPad =
-					(m_iPlayerX == keypads.m_iKeyPosX && m_iPlayerY == keypads.m_iKeyPosY - 1) ||
-					(m_iPlayerX == keypads.m_iKeyPosX && m_iPlayerY == keypads.m_iKeyPosY + 1) ||
-					(m_iPlayerX == keypads.m_iKeyPosX - 1 && m_iPlayerY == keypads.m_iKeyPosY) ||
-					(m_iPlayerX == keypads.m_iKeyPosX + 1 && m_iPlayerY == keypads.m_iKeyPosY);
-
-				//Check if player is close, the keypads are unlocked and need to be done
-				if (m_bIsNextToPad && m_bUnlockedKeypads && !keypads.m_bIsKeyDone)
-				{
-					//Add progress
-					keypads.m_iKeyProg++;
-
-					//When the gen progress reaches goal progress and is done
-					if (keypads.m_iKeyProg >= keypads.m_iKeyFin)
-					{
-						keypads.m_bIsKeyDone = true;
-						
-						//Every keypad has their own door that will be powered
-						int doorIndex = keypads.m_iKeyIndex;
-						if (doorIndex >= 0 && doorIndex < m_doors.size())
-						{
-							CStructLibrary::Door& door = m_doors[doorIndex];
-							door.m_bIsOpen = true;
-
-							m_Room[keypads.m_iKeyPosY][keypads.m_iKeyPosX] = M_C_LVRD_CMD;
-							//Create exit for player
-							m_Room[door.m_iDoorPosY][door.m_iDoorPosX] = M_C_DRSD_CMD;
-						}
-					}
-				}
-			}
-
-			//Define the pallets
-			for (auto& pallets : m_pallets)
-			{
-				    m_bIsNextToPallet = 
-					(m_iPlayerX == pallets.m_iPalletPosMidX && m_iPlayerY == pallets.m_iPalletPosMidY - 1) ||
-					(m_iPlayerX == pallets.m_iPalletPosMidX && m_iPlayerY == pallets.m_iPalletPosMidY + 1) ||
-					(m_iPlayerX == pallets.m_iPalletPosMidX - 1 && m_iPlayerY == pallets.m_iPalletPosMidY) ||
-					(m_iPlayerX == pallets.m_iPalletPosMidX + 1 && m_iPlayerY == pallets.m_iPalletPosMidY);
-
-				if (m_bIsNextToPallet && !pallets.m_bWasDrooped)
-				{
-					pallets.m_bWasDrooped = true;
-					m_Room[pallets.m_iPalletPosMidY][pallets.m_iPalletPosMidX] = M_C_VLT_CMD;
-				}
-			}
-			break;
-
-		default:
-			m_bPlayerMoved = false;
-			break;
-		}
-		
-		
-		//Create the killer logic that will hunt the player
-
-		CKiller* pKiller = nullptr;
-		if (pKiller == nullptr) pKiller = new CKiller();
-
-		for (auto& killerStruct : m_killers)
+		//Check if player is close and the gen needs to be done
+		if (m_bIsNextToGen && !gen.m_bIsGenDone)
 		{
-			if (m_bPlayerMoved)
+			//Add progress
+			gen.m_iGenProg++;
+
+			//When the gen progress reaches goal progress and is done
+			if (gen.m_iGenProg >= gen.m_iGenFin)
 			{
-				//Save the last position of the killer
-				m_Room[killerStruct.m_iKillerPosY][killerStruct.m_iKillerPosX] = killerStruct.m_cLastTile;
+				gen.m_bIsGenDone = true;
+				m_iFinishedGens++;
+				m_Room[gen.m_iGenPosY][gen.m_iGenPosX] = M_C_GNSD_CMD;
+			}
 
-				if (pKiller != nullptr)
-				{
-					//The next step for the killer will be determined
-					CKiller::Node nextStep = pKiller->HuntPlayer(m_Room,
-						m_iRoomX,
-						m_iRoomY,
-						m_iPlayerX,
-						m_iPlayerY,
-						m_structs,
-						killerStruct);
-
-					//Before stepping onto the next tile, the killer "remembers" what kind of tile it steps on
-					killerStruct.m_cLastTile = m_Room[nextStep.y][nextStep.x];
-
-					//Update the killer position
-					killerStruct.m_iKillerPosX = nextStep.x;
-					killerStruct.m_iKillerPosY = nextStep.y;
-
-					//Draw the killer at the new position
-					m_Room[killerStruct.m_iKillerPosY][killerStruct.m_iKillerPosX] = M_C_KLLR_CMD;
-
-					//Initiate the game over when the killer reaches the player position
-					if (killerStruct.m_iKillerPosX == m_iPlayerX && killerStruct.m_iKillerPosY == m_iPlayerY && !m_bIsPlayerGone)
-					{
-						m_bIsLooping = false;
-						GameOver();
-						break;
-					}
-
-					delete pKiller;
-					pKiller = nullptr;
-				}			
-			}	
+			//When all gens are done, unlock keypads
+			if (m_iFinishedGens == m_generators.size())
+			{
+				m_bUnlockedKeypads = true;
+			}
 		}
+	}
+
+	//For the keypads
+	for (auto& keypads : m_keypads)
+	{
+		m_bIsNextToPad =
+			(m_iPlayerX == keypads.m_iKeyPosX && m_iPlayerY == keypads.m_iKeyPosY - 1) ||
+			(m_iPlayerX == keypads.m_iKeyPosX && m_iPlayerY == keypads.m_iKeyPosY + 1) ||
+			(m_iPlayerX == keypads.m_iKeyPosX - 1 && m_iPlayerY == keypads.m_iKeyPosY) ||
+			(m_iPlayerX == keypads.m_iKeyPosX + 1 && m_iPlayerY == keypads.m_iKeyPosY);
+
+		//Check if player is close, the keypads are unlocked and need to be done
+		if (m_bIsNextToPad && m_bUnlockedKeypads && !keypads.m_bIsKeyDone)
+		{
+			//Add progress
+			keypads.m_iKeyProg++;
+
+			//When the gen progress reaches goal progress and is done
+			if (keypads.m_iKeyProg >= keypads.m_iKeyFin)
+			{
+				keypads.m_bIsKeyDone = true;
+
+				//Every keypad has their own door that will be powered
+				int doorIndex = keypads.m_iKeyIndex;
+				if (doorIndex >= 0 && doorIndex < m_doors.size())
+				{
+					CStructLibrary::Door& door = m_doors[doorIndex];
+					door.m_bIsOpen = true;
+
+					m_Room[keypads.m_iKeyPosY][keypads.m_iKeyPosX] = M_C_LVRD_CMD;
+					//Create exit for player
+					m_Room[door.m_iDoorPosY][door.m_iDoorPosX] = M_C_DRSD_CMD;
+				}
+			}
+		}
+	}
+
+	//Define the pallets
+	for (auto& pallets : m_pallets)
+	{
+		m_bIsNextToPallet =
+			(m_iPlayerX == pallets.m_iPalletPosMidX && m_iPlayerY == pallets.m_iPalletPosMidY - 1) ||
+			(m_iPlayerX == pallets.m_iPalletPosMidX && m_iPlayerY == pallets.m_iPalletPosMidY + 1) ||
+			(m_iPlayerX == pallets.m_iPalletPosMidX - 1 && m_iPlayerY == pallets.m_iPalletPosMidY) ||
+			(m_iPlayerX == pallets.m_iPalletPosMidX + 1 && m_iPlayerY == pallets.m_iPalletPosMidY);
+
+		if (m_bIsNextToPallet && !pallets.m_bWasDrooped)
+		{
+			pallets.m_bWasDrooped = true;
+			m_Room[pallets.m_iPalletPosMidY][pallets.m_iPalletPosMidX] = M_C_VLT_CMD;
+		}
+	}
+}
+
+void CGame::InitiateKillerLogic(void)
+{
+	CKiller* pKiller = nullptr;
+	if (pKiller == nullptr) pKiller = new CKiller();
+
+	for (auto& killerStruct : m_killers)
+	{
+		if (m_bPlayerMoved)
+		{
+			//Save the last position of the killer
+			m_Room[killerStruct.m_iKillerPosY][killerStruct.m_iKillerPosX] = killerStruct.m_cLastTile;
+
+			if (pKiller != nullptr)
+			{
+				//The next step for the killer will be determined
+				CKiller::Node nextStep = pKiller->HuntPlayer(m_Room,
+					m_iRoomX,
+					m_iRoomY,
+					m_iPlayerX,
+					m_iPlayerY,
+					m_structs,
+					killerStruct);
+
+				//Before stepping onto the next tile, the killer "remembers" what kind of tile it steps on
+				killerStruct.m_cLastTile = m_Room[nextStep.y][nextStep.x];
+
+				//Update the killer position
+				killerStruct.m_iKillerPosX = nextStep.x;
+				killerStruct.m_iKillerPosY = nextStep.y;
+
+				//Draw the killer at the new position
+				m_Room[killerStruct.m_iKillerPosY][killerStruct.m_iKillerPosX] = M_C_KLLR_CMD;
+
+				//Initiate the game over when the killer reaches the player position
+				if (killerStruct.m_iKillerPosX == m_iPlayerX && killerStruct.m_iKillerPosY == m_iPlayerY && !m_bIsPlayerGone)
+				{
+					m_bIsLooping = false;
+					GameOver();
+					break;
+				}
+			}
+		}
+	}
+	if (pKiller != nullptr)
+	{
+
+		delete pKiller;
+		pKiller = nullptr;
 	}
 }
 
@@ -386,6 +418,8 @@ void CGame::GameWon(void)
 {
 #ifdef _WIN32
 	system(M_S_CLS_CMD.c_str());
+#else
+	system(M_S_CLEAR_CMD);
 #endif
 	std::cout << M_S_WON_CMD << std::endl;
 	m_cScreenInput = _getch();
@@ -395,6 +429,8 @@ void CGame::GameOver(void)
 {
 #ifdef _WIN32
 	system(M_S_CLS_CMD.c_str());
+#else
+	system(M_S_CLEAR_CMD);
 #endif
 	std::cout << M_S_OVER_CMD << std::endl;
 	m_cScreenInput = _getch();

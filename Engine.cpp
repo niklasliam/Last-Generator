@@ -17,8 +17,8 @@ void CEngine::Initialize(void)
 
 #ifdef _WIN32 
 	system(M_S_CLS_CMD.c_str());
-//#else
-//	system("clear");
+#else
+	system(M_S_CLEAR_CMD);
 #endif
 
 	std::cout << M_S_INI_CMD << std::endl;
@@ -52,104 +52,28 @@ void CEngine::Run(void)
 	//This will start the game loop
 	case E_MENU_COMMAND::MC_START: 
 	{
-#ifdef _WIN32
-		system(M_S_CLS_CMD.c_str());
-#endif
-		CLevelSelection* pLevelSelection = nullptr;
-		if (pLevelSelection == nullptr) pLevelSelection = new CLevelSelection();
-
-		CStructLibrary::LevelLayout level;
-		if (pLevelSelection != nullptr)
-		{
-			if (pLevelSelection->SelectLevel(level))
-			{
-				CGame* pGame = nullptr;
-				if (pGame == nullptr) pGame = new CGame();
-				if (pGame != nullptr)
-				{
-					pGame->InitializeRoom(level);
-					pGame->GameLoop();
-
-					delete pGame;
-					pGame = nullptr;
-				}
-				delete pLevelSelection;
-				pLevelSelection = nullptr;
-			}
-		}
-		Initialize();
+		StartGame();
 		break;
 	}
 
 	//This will display the instructions for the game
 	case E_MENU_COMMAND::MC_RULES:
 	{
-#ifdef _WIN32
-		system(M_S_CLS_CMD.c_str());
-#endif
-		std::cout << M_S_RULE_CMD;
-		std::cout << M_S_TXT1_CMD;
-		std::cout << M_S_TXT2_CMD << M_S_SPLR_CMD;
-		std::cout << M_S_TXT3_CMD;
-		std::cout << M_S_TXT4_CMD << M_S_SGNS_CMD;
-		std::cout << M_S_TXT5_CMD;
-		std::cout << M_S_TXT6_CMD;
-		std::cout << M_S_TXT7_CMD;
-		std::cout << M_S_TXT8_CMD << M_S_SLVR_CMD;
-		std::cout << M_S_TXT9_CMD << M_S_DRS_CMD << M_S_TXT10_CMD;
-		std::cout << M_S_TXT11_CMD;
-		std::cout << M_S_TXT12_CMD << M_S_SKLLR_CMD;
-		std::cout << M_S_TXT13_CMD;
-		std::cout << M_S_TXT14_CMD;
-		std::cout << M_S_TXT15_CMD << M_S_SVLT_CMD;
-		std::cout << M_S_TXT16_CMD;
-		std::cout << M_S_TXT17_CMD;
-		std::cout << M_S_TXT18_CMD << M_S_SPLT_CMD;
-		std::cout << M_S_TXT19_CMD;
-		std::cout << M_S_TXT20_CMD;
-		std::cout << M_S_TXT21_CMD;
-		std::cout << M_S_TXT22_CMD;
-		std::cout << M_S_TXT23_CMD;
-		std::cout << M_S_TXT24_CMD;
-		std::cout << M_S_PRSS_CMD;
-		std::cout << std::endl;
-		m_cInstInput = _getch();
-		Initialize();
+		DisplayInstructions();
 		break;
 	}
 
 	//This will display the playable maps
 	case E_MENU_COMMAND::MC_MAPS:
 	{
-#ifdef _WIN32
-		system(M_S_CLS_CMD.c_str());
-#endif
-		CMaps* pMaps = nullptr;
-		if (pMaps == nullptr) pMaps = new CMaps();
-		if (pMaps != nullptr)
-		{
-			pMaps->DisplayMapSelection();
-
-			delete pMaps;
-			pMaps = nullptr;
-		}
-		
-		Initialize();
+		DisplayMaps();
 		break;
 	}
 
 	//This will display the credits
 	case E_MENU_COMMAND::MC_CREDITS:
 	{
-#ifdef _WIN32
-		system(M_S_CLS_CMD.c_str());
-#endif
-		std::cout << M_S_CRHE_CMD;
-		std::cout << M_S_DVLP_CMD;
-		std::cout << M_S_LART_CMD;
-		std::cout << M_S_PRSS_CMD;
-		m_cInstInput = _getch();
-		Initialize();
+		DisplayCredits();
 		break;
 	}
 
@@ -165,6 +89,8 @@ void CEngine::Run(void)
 	{
 #ifdef _WIN32
 		system(M_S_CLS_CMD.c_str());
+#else
+		system(M_S_CLEAR_CMD);
 #endif
 		Initialize();
 		std::cout << std::endl;
@@ -172,6 +98,110 @@ void CEngine::Run(void)
 		break;
 	}
 	}
+}
+
+void CEngine::StartGame(void)
+{
+#ifdef _WIN32
+	system(M_S_CLS_CMD.c_str());
+#else
+	system(M_S_CLEAR_CMD);
+#endif
+	CLevelSelection* pLevelSelection = nullptr;
+	if (pLevelSelection == nullptr) pLevelSelection = new CLevelSelection();
+
+	CStructLibrary::LevelLayout level;
+	if (pLevelSelection != nullptr)
+	{
+		if (pLevelSelection->SelectLevel(level))
+		{
+			CGame* pGame = nullptr;
+			if (pGame == nullptr) pGame = new CGame();
+			if (pGame != nullptr)
+			{
+				pGame->InitializeRoom(level);
+				pGame->GameLoop();
+
+				delete pGame;
+				pGame = nullptr;
+			}
+			delete pLevelSelection;
+			pLevelSelection = nullptr;
+		}
+	}
+	Initialize();
+}
+
+void CEngine::DisplayInstructions(void)
+{
+#ifdef _WIN32
+	system(M_S_CLS_CMD.c_str());
+#else
+	system(M_S_CLEAR_CMD);
+#endif
+	std::cout << M_S_RULE_CMD;
+	std::cout << M_S_TXT1_CMD;
+	std::cout << M_S_TXT2_CMD << M_S_SPLR_CMD;
+	std::cout << M_S_TXT3_CMD;
+	std::cout << M_S_TXT4_CMD << M_S_SGNS_CMD;
+	std::cout << M_S_TXT5_CMD;
+	std::cout << M_S_TXT6_CMD;
+	std::cout << M_S_TXT7_CMD;
+	std::cout << M_S_TXT8_CMD << M_S_SLVR_CMD;
+	std::cout << M_S_TXT9_CMD << M_S_DRS_CMD << M_S_TXT10_CMD;
+	std::cout << M_S_TXT11_CMD;
+	std::cout << M_S_TXT12_CMD << M_S_SKLLR_CMD;
+	std::cout << M_S_TXT13_CMD;
+	std::cout << M_S_TXT14_CMD;
+	std::cout << M_S_TXT15_CMD << M_S_SVLT_CMD;
+	std::cout << M_S_TXT16_CMD;
+	std::cout << M_S_TXT17_CMD;
+	std::cout << M_S_TXT18_CMD << M_S_SPLT_CMD;
+	std::cout << M_S_TXT19_CMD;
+	std::cout << M_S_TXT20_CMD;
+	std::cout << M_S_TXT21_CMD;
+	std::cout << M_S_TXT22_CMD;
+	std::cout << M_S_TXT23_CMD;
+	std::cout << M_S_TXT24_CMD;
+	std::cout << M_S_PRSS_CMD;
+	std::cout << std::endl;
+	m_cInstInput = _getch();
+	Initialize();
+}
+
+void CEngine::DisplayMaps(void)
+{
+#ifdef _WIN32
+	system(M_S_CLS_CMD.c_str());
+#else
+	system(M_S_CLEAR_CMD);
+#endif
+	CMaps* pMaps = nullptr;
+	if (pMaps == nullptr) pMaps = new CMaps();
+	if (pMaps != nullptr)
+	{
+		pMaps->DisplayMapSelection();
+
+		delete pMaps;
+		pMaps = nullptr;
+	}
+
+	Initialize();
+}
+
+void CEngine::DisplayCredits(void)
+{
+#ifdef _WIN32
+	system(M_S_CLS_CMD.c_str());
+#else
+	system(M_S_CLEAR_CMD);
+#endif
+	std::cout << M_S_CRHE_CMD;
+	std::cout << M_S_DVLP_CMD;
+	std::cout << M_S_LART_CMD;
+	std::cout << M_S_PRSS_CMD;
+	m_cInstInput = _getch();
+	Initialize();
 }
 
 /// <summary>
@@ -190,6 +220,8 @@ void CEngine::Finalize(void)
 {
 #ifdef _WIN32
 	system(M_S_CLS_CMD.c_str());
+#else
+	system(M_S_CLEAR_CMD);
 #endif
 	std::cout << M_S_FIN_CMD << std::endl;
 }

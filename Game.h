@@ -14,6 +14,12 @@ class CGame
 public:
 	void InitializeRoom(const CStructLibrary::LevelLayout& level);
 	void GameLoop(void);
+	void CreateRoom(const CStructLibrary::LevelLayout& level);
+	void DrawGame(void);
+	void GameDetails(void);
+	void PlayerInput(void);
+	void PlayerInteraction(void);
+	void InitiateKillerLogic(void);
 	void GameWon(void);
 	void GameOver(void);
 
@@ -23,17 +29,17 @@ private:
 	int32_t m_iPlayerX = 0;
 	int32_t m_iPlayerY = 0;
 
-	std::vector<std::vector<char>> m_Room;
 	bool m_bIsLooping = false;
-	char m_cPlayerInput = ' ';
 	char m_cScreenInput = ' ';
+	char m_cPlayerInput = ' ';
+	bool m_bPlayerMoved = false;
+	bool m_bIsNextToGen = false;
 	int32_t m_iFinishedGens = 0;
 	bool m_bUnlockedKeypads = false;
-	bool m_bPlayerMoved = false;
-	bool m_bIsPlayerGone = false;
-	bool m_bIsNextToGen = false;
 	bool m_bIsNextToPad = false;
 	bool m_bIsNextToPallet = false;
+	bool m_bIsPlayerGone = false;
+	std::vector<std::vector<char>> m_Room;
 
 	CStructLibrary m_structs;
 	std::vector<CStructLibrary::Generator> m_generators = {};
@@ -67,8 +73,8 @@ private:
 	const string M_S_BCKS_CMD = string("/");
 	const string M_S_FNGN_CMD = string("x finished Gens: ");
 	const string M_S_CLS_CMD = string("cls");
+	const string M_S_CLEAR_CMD = string("clear");
 	const string M_S_QUIT_CMD = string("Press 'q' to quit at any time.");
-
 	const string M_S_WON_CMD = u8R"(:X$&$&&$$$&&$$$$&&$$$&&$$$&&$$$$&&$$$&&$$$&&$$$$&&$$$&&$$$&&$$$$&&$$$&&$$$&&$$$$&&$$$&&$$$&&$$$&&$$$$&&$&$$$:
 $&$$$$$&&$$$&&$$$$&&$$$&&$$$&&$$$$&&$$$&&$$$&&$&$X$$$XXX$$XXX$$$XX$$$$$&&$$$&&$$$$&&$$$&&$$$&&$$$&&$$$$$&$&$$
 $$&$&$$$$&$$$$&&$$$$&$$$$&$$$$&&$$$$&$$$$&$$$$$&...................$&$$$$&$$$$&&$$$$&$$$$&$$$$&$$$$&&$$&$$&$$

@@ -19,7 +19,6 @@ public:
 
 private:
     char m_cTile = ' ';
-
     const char M_C_EMPT_CMD = ' ';
     const char M_C_PLR_CMD = 'P';
     const char M_C_PLTT_CMD = 'T';

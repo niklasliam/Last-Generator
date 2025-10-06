@@ -12,6 +12,11 @@ class CMaps
 {
 public:
 	void DisplayMapSelection(void);
+	void FirstMap(void);
+	void SecondMap(void);
+	void ThirdMap(void);
+	void FourthMap(void);
+	void DisplayDefaultText(void);
 	void ChooseMap(void);
 	void DisplayLevel(const CStructLibrary::LevelLayout& level);
 	void ComponentCreation(const CStructLibrary::LevelLayout& level);
@@ -37,6 +42,7 @@ private:
 	const string M_S_ERRR_CMD = string("\nERROR: ");
 	const string M_S_NVLD_CMD = string(" is an invalid input!");
 	const string M_S_CLS_CMD = string("cls");
+	const string M_S_CLEAR_CMD = string("clear");
 	const string M_S_PRSS_CMD = string("\nPress 'r' to return to map overview selection.");
 	const string M_S_MNMN_CMD = string("Press anything else to return to main menu.");
 	const string M_S_SOWLL_CMD = string("\033[90m" u8"▒" "\033[0m");

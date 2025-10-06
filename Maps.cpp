@@ -32,127 +32,24 @@ void CMaps::ChooseMap(void)
 		{
 		case E_MAP_COMMAND::MC_FIRST:
 		{
-#ifdef _WIN32
-			system(M_S_CLS_CMD.c_str());
-#endif
-			m_iRoomX = 25;
-			m_iRoomY = 20;
-
-			CLevelSelection* pLevelSelection = nullptr;
-			if (pLevelSelection == nullptr) pLevelSelection = new CLevelSelection();
-			
-			if (pLevelSelection != nullptr)
-			{
-				CStructLibrary::LevelLayout level = pLevelSelection->InitializeFirstLevel();
-				DisplayLevel(level);
-
-				delete pLevelSelection;
-				pLevelSelection = nullptr;
-			}		
-			m_cCheckInput = _getch();
-			if (m_cCheckInput == M_C_RTRN_CMD)
-			{
-#ifdef _WIN32
-				system(M_S_CLS_CMD.c_str());
-#endif
-				DisplayMapSelection();
-			}
-			else m_bIsLooping = false;
+			FirstMap();
 			break;
 		}
 		case E_MAP_COMMAND::MC_SECOND:
 		{
-#ifdef _WIN32
-			system(M_S_CLS_CMD.c_str());
-#endif
-			m_iRoomX = 40;
-			m_iRoomY = 20;
-
-			CLevelSelection* pLevelSelection = nullptr;
-			if (pLevelSelection == nullptr) pLevelSelection = new CLevelSelection();
-			if (pLevelSelection != nullptr)
-			{
-				CStructLibrary::LevelLayout level = pLevelSelection->InitializeSecondLevel();
-				DisplayLevel(level);
-
-				delete pLevelSelection;
-				pLevelSelection = nullptr;
-			}
-
-
-			m_cCheckInput = _getch();
-			if (m_cCheckInput == M_C_RTRN_CMD)
-			{
-#ifdef _WIN32
-				system(M_S_CLS_CMD.c_str());
-#endif
-				DisplayMapSelection();
-			}
-			else m_bIsLooping = false;
+			SecondMap();
 			break;
 		}
 
 		case E_MAP_COMMAND::MC_THIRD:
 		{
-#ifdef _WIN32
-			system(M_S_CLS_CMD.c_str());
-#endif
-
-			m_iRoomX = 25;
-			m_iRoomY = 20;
-
-			CLevelSelection* pLevelSelection = nullptr;
-			if (pLevelSelection == nullptr) pLevelSelection = new CLevelSelection();
-			if (pLevelSelection != nullptr)
-			{
-			CStructLibrary::LevelLayout level = pLevelSelection->InitializeThirdLevel();
-			DisplayLevel(level);
-
-				delete pLevelSelection;
-				pLevelSelection = nullptr;
-			}
-
-			m_cCheckInput = _getch();
-			if (m_cCheckInput == M_C_RTRN_CMD)
-			{
-#ifdef _WIN32
-				system(M_S_CLS_CMD.c_str());
-#endif
-				DisplayMapSelection();
-			}
-			else m_bIsLooping = false;
+			ThirdMap();
 			break;
 		}
 
 		case E_MAP_COMMAND::MC_FOURTH:
 		{
-#ifdef _WIN32
-			system(M_S_CLS_CMD.c_str());
-#endif
-
-			m_iRoomX = 45;
-			m_iRoomY = 27;
-
-			CLevelSelection* pLevelSelection = nullptr;
-			if (pLevelSelection == nullptr) pLevelSelection = new CLevelSelection();
-			if (pLevelSelection != nullptr)
-			{
-			CStructLibrary::LevelLayout level = pLevelSelection->InitializeFourthLevel();
-			DisplayLevel(level);
-
-				delete pLevelSelection;
-				pLevelSelection = nullptr;
-			}
-
-			m_cCheckInput = _getch();
-			if (m_cCheckInput == M_C_RTRN_CMD)
-			{
-#ifdef _WIN32
-				system(M_S_CLS_CMD.c_str());
-#endif
-				DisplayMapSelection();
-			}
-			else m_bIsLooping = false;
+			FourthMap();
 			break;
 		}
 
@@ -161,24 +58,172 @@ void CMaps::ChooseMap(void)
 			break;
 
 		default:
-#ifdef _WIN32
-			system(M_S_CLS_CMD.c_str());
-#endif
-			std::cout << M_S_SLCT_CMD << std::endl;
-			std::cout << std::endl;
-			std::cout << M_S_FRST_CMD << std::endl;
-			std::cout << std::endl;
-			std::cout << M_S_SCND_CMD << std::endl;
-			std::cout << std::endl;
-			std::cout << M_S_THRD_CMD << std::endl;
-			std::cout << std::endl;
-			std::cout << M_S_FRTH_CMD << std::endl;
-			std::cout << std::endl;
-			std::cout << M_S_QUIT_CMD << std::endl;
-			std::cout << M_S_ERRR_CMD << m_cMapInput << M_S_NVLD_CMD << std::endl;
+			DisplayDefaultText();
 			break;
 		}
 	}
+}
+
+void CMaps::FirstMap(void)
+{
+#ifdef _WIN32
+	system(M_S_CLS_CMD.c_str());
+#else
+	system(M_S_CLEAR_CMD);
+#endif
+	m_iRoomX = 25;
+	m_iRoomY = 20;
+
+	CLevelSelection* pLevelSelection = nullptr;
+	if (pLevelSelection == nullptr) pLevelSelection = new CLevelSelection();
+
+	if (pLevelSelection != nullptr)
+	{
+		CStructLibrary::LevelLayout level = pLevelSelection->InitializeFirstLevel();
+		DisplayLevel(level);
+
+		delete pLevelSelection;
+		pLevelSelection = nullptr;
+	}
+	m_cCheckInput = _getch();
+	if (m_cCheckInput == M_C_RTRN_CMD)
+	{
+#ifdef _WIN32
+		system(M_S_CLS_CMD.c_str());
+#else
+		system(M_S_CLEAR_CMD);
+#endif
+		DisplayMapSelection();
+	}
+	else m_bIsLooping = false;
+
+}
+
+void CMaps::SecondMap(void)
+{
+#ifdef _WIN32
+	system(M_S_CLS_CMD.c_str());
+#else
+	system(M_S_CLEAR_CMD);
+#endif
+	m_iRoomX = 40;
+	m_iRoomY = 20;
+
+	CLevelSelection* pLevelSelection = nullptr;
+	if (pLevelSelection == nullptr) pLevelSelection = new CLevelSelection();
+	if (pLevelSelection != nullptr)
+	{
+		CStructLibrary::LevelLayout level = pLevelSelection->InitializeSecondLevel();
+		DisplayLevel(level);
+
+		delete pLevelSelection;
+		pLevelSelection = nullptr;
+	}
+
+
+	m_cCheckInput = _getch();
+	if (m_cCheckInput == M_C_RTRN_CMD)
+	{
+#ifdef _WIN32
+		system(M_S_CLS_CMD.c_str());
+#else
+		system(M_S_CLEAR_CMD);
+#endif
+		DisplayMapSelection();
+	}
+	else m_bIsLooping = false;
+}
+
+void CMaps::ThirdMap(void)
+{
+#ifdef _WIN32
+	system(M_S_CLS_CMD.c_str());
+#else
+	system(M_S_CLEAR_CMD);
+#endif
+
+	m_iRoomX = 25;
+	m_iRoomY = 20;
+
+	CLevelSelection* pLevelSelection = nullptr;
+	if (pLevelSelection == nullptr) pLevelSelection = new CLevelSelection();
+	if (pLevelSelection != nullptr)
+	{
+		CStructLibrary::LevelLayout level = pLevelSelection->InitializeThirdLevel();
+		DisplayLevel(level);
+
+		delete pLevelSelection;
+		pLevelSelection = nullptr;
+	}
+
+	m_cCheckInput = _getch();
+	if (m_cCheckInput == M_C_RTRN_CMD)
+	{
+#ifdef _WIN32
+		system(M_S_CLS_CMD.c_str());
+#else
+		system(M_S_CLEAR_CMD);
+#endif
+		DisplayMapSelection();
+	}
+	else m_bIsLooping = false;
+
+}
+
+void CMaps::FourthMap(void)
+{
+#ifdef _WIN32
+	system(M_S_CLS_CMD.c_str());
+#else
+	system(M_S_CLEAR_CMD);
+#endif
+
+	m_iRoomX = 45;
+	m_iRoomY = 27;
+
+	CLevelSelection* pLevelSelection = nullptr;
+	if (pLevelSelection == nullptr) pLevelSelection = new CLevelSelection();
+	if (pLevelSelection != nullptr)
+	{
+		CStructLibrary::LevelLayout level = pLevelSelection->InitializeFourthLevel();
+		DisplayLevel(level);
+
+		delete pLevelSelection;
+		pLevelSelection = nullptr;
+	}
+
+	m_cCheckInput = _getch();
+	if (m_cCheckInput == M_C_RTRN_CMD)
+	{
+#ifdef _WIN32
+		system(M_S_CLS_CMD.c_str());
+#else
+		system(M_S_CLEAR_CMD);
+#endif
+		DisplayMapSelection();
+	}
+	else m_bIsLooping = false;
+}
+
+void CMaps::DisplayDefaultText(void)
+{
+#ifdef _WIN32
+	system(M_S_CLS_CMD.c_str());
+#else
+	system(M_S_CLEAR_CMD);
+#endif
+	std::cout << M_S_SLCT_CMD << std::endl;
+	std::cout << std::endl;
+	std::cout << M_S_FRST_CMD << std::endl;
+	std::cout << std::endl;
+	std::cout << M_S_SCND_CMD << std::endl;
+	std::cout << std::endl;
+	std::cout << M_S_THRD_CMD << std::endl;
+	std::cout << std::endl;
+	std::cout << M_S_FRTH_CMD << std::endl;
+	std::cout << std::endl;
+	std::cout << M_S_QUIT_CMD << std::endl;
+	std::cout << M_S_ERRR_CMD << m_cMapInput << M_S_NVLD_CMD << std::endl;
 }
 
 void CMaps::DisplayLevel(const CStructLibrary::LevelLayout& level)
