@@ -1,3 +1,23 @@
+/*****************************************************************************
+* Project: ConsoleProjectCpp
+* File : LevelSelection.h
+* Date : 25.09.2025
+* Author : Niklas Mosbach
+*
+* This header is for initializing and managing all of the levels. The layout,
+* for how each level has to specifically look like is saved here, 
+* to later return that finished level. 
+*
+* These coded instructions, statements, and computer programs contain
+* proprietary information of the author and are protected by Federal
+* copyright law. They may not be disclosed to third parties or copied
+* or duplicated in any form, in whole or in part, without the prior
+* written consent of the author.
+*
+* History:
+* 25.09.2025 NM Created
+******************************************************************************/
+
 #ifndef LEVELSELECTION_H
 #define LEVELSELECTION_H
 
@@ -9,16 +29,26 @@ using namespace std;
 class CLevelSelection
 {
 public:
-	bool SelectLevel(CStructLibrary::LevelLayout& outLevel);
+	bool SelectLevel(CStructLibrary::LevelLayout& a_outLevel);
 	CStructLibrary::LevelLayout InitializeFirstLevel();
 	CStructLibrary::LevelLayout InitializeSecondLevel();
 	CStructLibrary::LevelLayout InitializeThirdLevel();
 	CStructLibrary::LevelLayout InitializeFourthLevel();
 
 private:
+
+	/// <summary>
+	/// To catch the users input for the selection screen.
+	/// </summary>
 	char m_cSelectionInput = ' ';
+	/// <summary>
+	/// To check if the selection screen still needs to loop.
+	/// </summary>
 	bool m_bIsLooping = true;
 
+	/// <summary>
+	/// The text displays:
+	/// </summary>
 	const string M_S_SLCT_CMD = string("Select a Level");
 	const string M_S_FRST_CMD = string("1. Landing Site (easy)");
 	const string M_S_SCND_CMD = string("2. Hollow Fields (medium)");

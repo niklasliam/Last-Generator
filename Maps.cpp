@@ -268,7 +268,7 @@ void CMaps::DisplayLevel(const CStructLibrary::LevelLayout& level)
 	m_iPlayerX = m_iRoomX / 2;
 	m_iPlayerY = m_iRoomY / 2;
 
-	m_Room = std::vector<std::vector<char>>(m_iRoomY, std::vector<char>(m_iRoomX, M_C_EMPT_CMD));
+	m_cRoom = std::vector<std::vector<char>>(m_iRoomY, std::vector<char>(m_iRoomX, M_C_EMPT_CMD));
 
 	for (int y = 0; y < m_iRoomY; ++y) 
 	{
@@ -276,7 +276,7 @@ void CMaps::DisplayLevel(const CStructLibrary::LevelLayout& level)
 		{
 			if (y == 0 || y == m_iRoomY - 1 || x == 0 || x == m_iRoomX - 1) 
 			{
-				m_Room[y][x] = M_C_OWLL_CMD;
+				m_cRoom[y][x] = M_C_OWLL_CMD;
 			}
 		}
 	}
@@ -299,42 +299,42 @@ void CMaps::ComponentCreation(const CStructLibrary::LevelLayout& level)
 {
 	//Killer
 	for (auto& killer : level.m_killers)
-		m_Room[killer.m_iKillerPosY][killer.m_iKillerPosX] = M_C_KLLR_CMD;
+		m_cRoom[killer.m_iKillerPosY][killer.m_iKillerPosX] = M_C_KLLR_CMD;
 
 	//Generators
 	for (auto& gen : level.m_generators)
-		m_Room[gen.m_iGenPosY][gen.m_iGenPosX] = M_C_GNS_CMD;
+		m_cRoom[gen.m_iGenPosY][gen.m_iGenPosX] = M_C_GNS_CMD;
 
 	//Doors
 	for (auto& door : level.m_doors)
-		m_Room[door.m_iDoorPosY][door.m_iDoorPosX] = M_C_DRS_CMD;
+		m_cRoom[door.m_iDoorPosY][door.m_iDoorPosX] = M_C_DRS_CMD;
 
 	//Keypads
 	for (auto& key : level.m_keypads)
-		m_Room[key.m_iKeyPosY][key.m_iKeyPosX] = M_C_LVR_CMD;
+		m_cRoom[key.m_iKeyPosY][key.m_iKeyPosX] = M_C_LVR_CMD;
 
 	//Walls
 	for (auto& wall : level.m_walls)
-		m_Room[wall.m_iWallPosY][wall.m_iWallPosX] = M_C_VLTW_CMD;
+		m_cRoom[wall.m_iWallPosY][wall.m_iWallPosX] = M_C_VLTW_CMD;
 
 	//Pallets 
 	for (auto& pallet : level.m_pallets)
 	{
-		m_Room[pallet.m_iPalletPosUpY][pallet.m_iPalletPosUpX] = M_C_VLTW_CMD;
-		m_Room[pallet.m_iPalletPosMidY][pallet.m_iPalletPosMidX] = M_C_VLT_CMD;
-		m_Room[pallet.m_iPalletPosDownY][pallet.m_iPalletPosDownX] = M_C_VLTW_CMD;
+		m_cRoom[pallet.m_iPalletPosUpY][pallet.m_iPalletPosUpX] = M_C_VLTW_CMD;
+		m_cRoom[pallet.m_iPalletPosMidY][pallet.m_iPalletPosMidX] = M_C_VLT_CMD;
+		m_cRoom[pallet.m_iPalletPosDownY][pallet.m_iPalletPosDownX] = M_C_VLTW_CMD;
 	}
 
 	//Vaults 
 	for (auto& vault : level.m_vaults)
 	{
-		m_Room[vault.m_iVaultPosUpY][vault.m_iVaultPosUpX] = M_C_VLTW_CMD;
-		m_Room[vault.m_iVaultPosMidY][vault.m_iVaultPosMidX] = M_C_PLLT_CMD;
-		m_Room[vault.m_iVaultPosDownY][vault.m_iVaultPosDownX] = M_C_VLTW_CMD;
+		m_cRoom[vault.m_iVaultPosUpY][vault.m_iVaultPosUpX] = M_C_VLTW_CMD;
+		m_cRoom[vault.m_iVaultPosMidY][vault.m_iVaultPosMidX] = M_C_PLLT_CMD;
+		m_cRoom[vault.m_iVaultPosDownY][vault.m_iVaultPosDownX] = M_C_VLTW_CMD;
 	}
 
 	//Player
-	m_Room[m_iPlayerY][m_iPlayerX] = M_C_PLR_CMD;
+	m_cRoom[m_iPlayerY][m_iPlayerX] = M_C_PLR_CMD;
 }
 
 /// <summary>
@@ -347,7 +347,7 @@ void CMaps::Repaint(void)
 	{
 		for (int x = 0; x < m_iRoomX; ++x)
 		{
-			m_cTile = m_Room[y][x];
+			m_cTile = m_cRoom[y][x];
 			if (m_cTile == M_C_OWLL_CMD) std::cout << M_S_SOWLL_CMD;
 			else if (m_cTile == M_C_DRS_CMD) std::cout << M_S_SDRS_CMD;
 			else if (m_cTile == M_C_PLR_CMD) std::cout << M_S_SPLR_CMD;

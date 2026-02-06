@@ -1,3 +1,21 @@
+/*****************************************************************************
+* Project: ConsoleProjectCpp
+* File : StructLibrary.h
+* Date : 25.09.2025
+* Author : Niklas Mosbach
+*
+* This header provides the struct definitons for the game objects.
+*
+* These coded instructions, statements, and computer programs contain
+* proprietary information of the author and are protected by Federal
+* copyright law. They may not be disclosed to third parties or copied
+* or duplicated in any form, in whole or in part, without the prior
+* written consent of the author.
+*
+* History:
+* 25.09.2025 NM Created
+******************************************************************************/
+
 #ifndef STRUCTLIBRARY_H
 #define STRUCTLIBRARY_H
 
@@ -8,7 +26,10 @@
 class CStructLibrary
 {
 public:
-	//The Generators that need to be repaired
+
+	/// <summary>
+	/// The Generators that need to be repaired.
+	/// </summary>
 	struct Generator
 	{
 		int32_t m_iGenPosX = 0;
@@ -18,7 +39,9 @@ public:
 		bool m_bIsGenDone = false;
 	};
 
-	//The Doors the player can escape through
+	/// <summary>
+	/// The Doors the player can escape through.
+	/// </summary>
 	struct Door
 	{
 		int32_t m_iDoorPosX = 0;
@@ -26,7 +49,9 @@ public:
 		bool m_bIsOpen = false;
 	};
 
-	//Vaults that can be vaulted
+	/// <summary>
+	/// Vaults that can be vaulted.
+	/// </summary>
 	struct Vault
 	{
 		int32_t m_iVaultPosUpX = 0;
@@ -37,7 +62,9 @@ public:
 		int32_t m_iVaultPosDownY = 0;
 	};
 
-	//The pallets wich can be dropped and then transform into vaults
+	/// <summary>
+	/// The pallets wich can be dropped and then transform into vaults.
+	/// </summary>
 	struct Pallet
 	{
 		int32_t m_iPalletPosUpX = 0;
@@ -49,14 +76,18 @@ public:
 		bool m_bWasDrooped = false;
 	};
 
-	//The walls that act as obsticales
+	/// <summary>
+	/// The walls that act as obsticales.
+	/// </summary>
 	struct Wall
 	{
 		int32_t m_iWallPosX = 0;
 		int32_t m_iWallPosY = 0;
 	};
 
-	//The keypad the player needs to interact with to open the door
+	/// <summary>
+	/// The keypad the player needs to interact with to open the door.
+	/// </summary>
 	struct Keypad
 	{
 		int32_t m_iKeyPosX = 0;
@@ -67,7 +98,9 @@ public:
 		bool m_bIsKeyDone = false;
 	};
 
-	//The Killer that will hunt the player
+	/// <summary>
+	/// The Killer that will hunt the player.
+	/// </summary>
 	struct Killer
 	{
 		int32_t m_iKillerPosX = 0;
@@ -75,6 +108,9 @@ public:
 		char m_cLastTile = ' ';
 	};
 
+	/// <summary>
+	/// The layout "blueprint" for the levels.
+	/// </summary>
 	struct LevelLayout 
 	{
 		int32_t m_iHeight = 0;

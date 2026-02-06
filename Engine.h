@@ -1,4 +1,24 @@
-﻿#ifndef ENGINE_H
+﻿/*****************************************************************************
+* Project: ConsoleProjectCpp
+* File : Engine.h
+* Date : 18.09.2025 
+* Author : Niklas Mosbach
+*
+* This header is the main controller of the application. The program start,
+* main menu, input catching and the switch between all menu features is 
+* managed from here. The lifecycle is also contolled here.
+* 
+* These coded instructions, statements, and computer programs contain
+* proprietary information of the author and are protected by Federal
+* copyright law. They may not be disclosed to third parties or copied
+* or duplicated in any form, in whole or in part, without the prior
+* written consent of the author.
+*
+* History:
+* 18.09.2025 NM Created
+******************************************************************************/
+
+#ifndef ENGINE_H
 #define ENGINE_H
 
 #pragma once
@@ -19,10 +39,24 @@ public:
 	void Finalize(void);
 
 private:
+
+	/// <summary>
+	/// To ensure if the main loop is running.
+	/// </summary>
 	bool m_bIsRunning = false;
+
+	/// <summary>
+	/// The input to navigate the main menu.
+	/// </summary>
 	char m_cMenuInput = ' ';
+	/// <summary>
+	/// The input to navigate the instructions menu.
+	/// </summary>
 	char m_cInstInput = ' ';
 
+	/// <summary>
+	/// The text displays:
+	/// </summary>
 	const string M_S_START_CMD = string("1. Start Game");
 	const string M_S_INST_CMD = string("2. Game Instructions");
 	const string M_S_MAP_CMD = string("3. Map Overview");

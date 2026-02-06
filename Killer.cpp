@@ -7,16 +7,14 @@
 /// The BFS that will make the Killer know the fastest route to the player, by calculating the shortest path
 /// to the desired position. The BFS algorithm goes through every possible move step by step and then in the end,
 /// returns the most efficient one.
-/// I used this website https://www.geeksforgeeks.org/dsa/breadth-first-search-or-bfs-for-a-graph/ to understand the BFS
-/// and got additional help from Perplexity AI to help me with this part of the code.
 /// </summary>
-CKiller::Node CKiller::HuntPlayer(const std::vector<std::vector<char>>& m_cRoom,
-	int32_t m_iRoomX,
-	int32_t m_iRoomY,
-	int32_t m_iPlayerX,
-	int32_t m_iPlayerY,
-	const CStructLibrary& structs,
-	const CStructLibrary::Killer& killer)
+CKiller::Node CKiller::HuntPlayer(const std::vector<std::vector<char>>& a_cRoom,
+	int32_t a_iRoomX,
+	int32_t a_iRoomY,
+	int32_t a_iPlayerX,
+	int32_t a_iPlayerY,
+	const CStructLibrary& a_structs,
+	const CStructLibrary::Killer& a_killer)
 {
 	//The queue for the BFS, saves positions that need to be checked 
 	std::queue<Node> q;
@@ -24,9 +22,9 @@ CKiller::Node CKiller::HuntPlayer(const std::vector<std::vector<char>>& m_cRoom,
 	std::map<std::pair<int32_t, int32_t>, std::pair<int32_t, int32_t>> parent;
 
 	//The starting node, the current killer position
-	Node start = { killer.m_iKillerPosX, killer.m_iKillerPosY };
+	Node start = { a_killer.m_iKillerPosX, a_killer.m_iKillerPosY };
 	//The target node, the player that should be reached
-	Node target = { m_iPlayerX, m_iPlayerY };
+	Node target = { a_iPlayerX, a_iPlayerY };
 
 	//Start the BFS algorithm at the current killer position 
 	q.push(start);
@@ -66,10 +64,10 @@ CKiller::Node CKiller::HuntPlayer(const std::vector<std::vector<char>>& m_cRoom,
 			int32_t ny = current.y + dy[i];
 
 			//Check if neighbour is inside of valid room
-			if (nx >= 0 && nx < m_iRoomX && ny >= 0 && ny < m_iRoomY)
+			if (nx >= 0 && nx < a_iRoomX && ny >= 0 && ny < a_iRoomY)
 			{
 				//Symbol for neigbour spot
-				m_cTile = m_cRoom[ny][nx];
+				m_cTile = a_cRoom[ny][nx];
 				//Only enter valid spaces (empty, player, or palette)
 				if (m_cTile == M_C_EMPT_CMD || m_cTile == M_C_PLR_CMD || m_cTile == M_C_PLTT_CMD)
 				{

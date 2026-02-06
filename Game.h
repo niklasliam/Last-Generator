@@ -1,4 +1,25 @@
-﻿#ifndef GAME_H
+﻿/*****************************************************************************
+* Project: ConsoleProjectCpp
+* File : Game.h
+* Date : 18.09.2025
+* Author : Niklas Mosbach
+*
+* This header is responsible for the logic of the game. The creation of the
+* level, the display of the help, the player controller, interaction with
+* all ingame features and the killer AI are managed here.This also contains 
+* the game loop with it's winning/losing conditions.
+*
+* These coded instructions, statements, and computer programs contain
+* proprietary information of the author and are protected by Federal
+* copyright law. They may not be disclosed to third parties or copied
+* or duplicated in any form, in whole or in part, without the prior
+* written consent of the author.
+*
+* History:
+* 18.09.2025 NM Created
+******************************************************************************/
+
+#ifndef GAME_H
 #define GAME_H
 
 #pragma once
@@ -12,9 +33,9 @@ using namespace std;
 class CGame
 {
 public:
-	void InitializeRoom(const CStructLibrary::LevelLayout& level);
+	void InitializeRoom(const CStructLibrary::LevelLayout& a_level);
 	void GameLoop(void);
-	void CreateRoom(const CStructLibrary::LevelLayout& level);
+	void CreateRoom(const CStructLibrary::LevelLayout& a_level);
 	void DrawGame(void);
 	void GameDetails(void);
 	void PlayerInput(void);
@@ -24,23 +45,73 @@ public:
 	void GameOver(void);
 
 private:
+
+	/// <summary>
+	/// Width of the room.
+	/// </summary>
 	int32_t m_iRoomX = 0;
+	/// <summary>
+	/// Height of the room.
+	/// </summary>
 	int32_t m_iRoomY = 0;
+	/// <summary>
+	/// Current player x position.
+	/// </summary>
 	int32_t m_iPlayerX = 0;
+	/// <summary>
+	/// Current player y position.
+	/// </summary>
 	int32_t m_iPlayerY = 0;
 
+	/// <summary>
+	/// To control wether the main game loop is running.
+	/// </summary>
 	bool m_bIsLooping = false;
+	/// <summary>
+	/// To catch the input for after the end screen (win/lose).
+	/// </summary>
 	char m_cScreenInput = ' ';
+	/// <summary>
+	/// To catch the input for the player
+	/// </summary>
 	char m_cPlayerInput = ' ';
+	/// <summary>
+	/// To check if the player has allready moved and used his turn.
+	/// </summary>
 	bool m_bPlayerMoved = false;
+	/// <summary>
+	/// To check if the player is right next to a gen and can therefore interact.
+	/// </summary>
 	bool m_bIsNextToGen = false;
+	/// <summary>
+	/// To count the gens that have been done.
+	/// </summary>
 	int32_t m_iFinishedGens = 0;
+	/// <summary>
+	/// To check if the player should be able to use the keypads.
+	/// </summary>
 	bool m_bUnlockedKeypads = false;
+	/// <summary>
+	/// To check if the player is right next to a keypad and can therefore interact.
+	/// </summary>
 	bool m_bIsNextToPad = false;
+	/// <summary>
+	/// To check if the player is right next to a pallet and can therefore interact.
+	/// </summary>
 	bool m_bIsNextToPallet = false;
+	/// <summary>
+	/// To ensure that the killer can't accidentally kill the player after he allready left and won.
+	/// </summary>
 	bool m_bIsPlayerGone = false;
-	std::vector<std::vector<char>> m_Room;
 
+	/// <summary>
+	/// The game room with it's tiles.
+	/// </summary>
+	std::vector<std::vector<char>> m_cRoom;
+
+	/// <summary>
+	/// The struct library for all of the relevant game data.
+	/// </summary>
 	CStructLibrary m_structs;
 	std::vector<CStructLibrary::Generator> m_generators = {};
 	std::vector<CStructLibrary::Door> m_doors = {};
@@ -50,6 +121,9 @@ private:
 	std::vector<CStructLibrary::Keypad> m_keypads = {};
 	std::vector<CStructLibrary::Killer> m_killers = {};
 
+	/// <summary>
+	/// The game symbols:
+	/// </summary>
 	const char M_C_WLL_CMD = '#';
 	const char M_C_EMPT_CMD = ' ';
 	const char M_C_VLTW_CMD = 'H';
@@ -63,6 +137,10 @@ private:
 	const char M_C_GNSD_CMD = 'C';
 	const char M_C_LVRD_CMD = 'Q';
 	const char M_C_LNBR_CMD = '\n';
+
+	/// <summary>
+	/// The tip displays:
+	/// </summary>
 	const string M_S_PLR_CMD = string("Player: ");
 	const string M_S_VLTS_CMD = string("Vaults: ");
 	const string M_S_PLTT_CMD = string("Pallets: ");
@@ -75,6 +153,10 @@ private:
 	const string M_S_CLS_CMD = string("cls");
 	const string M_S_CLEAR_CMD = string("clear");
 	const string M_S_QUIT_CMD = string("Press 'q' to quit at any time.");
+
+	/// <summary>
+	/// The win/lose screen displays:
+	/// </summary>
 	const string M_S_WON_CMD = u8R"(:X$&$&&$$$&&$$$$&&$$$&&$$$&&$$$$&&$$$&&$$$&&$$$$&&$$$&&$$$&&$$$$&&$$$&&$$$&&$$$$&&$$$&&$$$&&$$$&&$$$$&&$&$$$:
 $&$$$$$&&$$$&&$$$$&&$$$&&$$$&&$$$$&&$$$&&$$$&&$&$X$$$XXX$$XXX$$$XX$$$$$&&$$$&&$$$$&&$$$&&$$$&&$$$&&$$$$$&$&$$
 $$&$&$$$$&$$$$&&$$$$&$$$$&$$$$&&$$$$&$$$$&$$$$$&...................$&$$$$&$$$$&&$$$$&$$$$&$$$$&$$$$&&$$&$$&$$
@@ -128,6 +210,9 @@ $&$$&$$&$$&$$&$$&$$&$$$&$$&$$&$$&&$$&$$&$$&$$$$&&$$&&$$&$$&$$$&$&$$$$&$$&$$&$$$$
 		⠀⠀⠀⠀⠀⠀⠀⠀⠀    ⠀⠀   ⠀⠀⠀⠀ ⢹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀               ⠀⠀                  ⠀⠀                
 		⠀⠀    ⠀⠀⠀⠀⠀            ⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣟⣭⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣄)";
 
+	/// <summary>
+	/// The repainted game symbols:
+	/// </summary>
 	const string M_S_SPLR_CMD = string("\033[33m" u8"⚉" "\033[0m");
 	const string M_S_SKLLR_CMD = string("\033[91m" u8"𔘐" "\033[0m");
 	const string M_S_SWLL_CMD = string("\033[90m" u8"▒" "\033[0m");
@@ -149,7 +234,9 @@ $&$$&$$&$$&$$&$$&$$&$$$&$$&$$&$$&&$$&$$&$$&$$$$&&$$&&$$&$$&$$$&$&$$$$&$$&$$&$$$$
 	const string M_S_SXGNSS_CMD = string("\033[91m" u8"𔔝  " "\033[0m");
 	const string M_S_SBCKSS_CMD = string("\033[92m" u8"𔔝 " "\033[0m");
 
-	//Enum for the controls of the player 
+	/// <summary>
+	/// Enum for the controls of the player.
+	/// </summary>
 	enum class E_GAME_COMMAND : char
 	{
 		GC_None = 0,
