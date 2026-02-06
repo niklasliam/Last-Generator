@@ -92,6 +92,7 @@ void CEngine::Run(void)
 #else
 		system(M_S_CLEAR_CMD);
 #endif
+		//Return when done
 		Initialize();
 		std::cout << std::endl;
 		std::cout << M_S_ERR_CMD << m_cMenuInput << M_S_NOCO_CMD << std::endl;
@@ -100,6 +101,10 @@ void CEngine::Run(void)
 	}
 }
 
+/// <summary>
+/// To start the game loop, by first initializing the option 
+/// to chose a map and after that initiating the desired map.
+/// </summary>
 void CEngine::StartGame(void)
 {
 #ifdef _WIN32
@@ -107,19 +112,23 @@ void CEngine::StartGame(void)
 #else
 	system(M_S_CLEAR_CMD);
 #endif
+
 	CLevelSelection* pLevelSelection = nullptr;
 	if (pLevelSelection == nullptr) pLevelSelection = new CLevelSelection();
 
 	CStructLibrary::LevelLayout level;
 	if (pLevelSelection != nullptr)
 	{
+		//Player choses map
 		if (pLevelSelection->SelectLevel(level))
 		{
 			CGame* pGame = nullptr;
 			if (pGame == nullptr) pGame = new CGame();
 			if (pGame != nullptr)
 			{
+				//The correct level will initialize
 				pGame->InitializeRoom(level);
+				//The game loop beginns
 				pGame->GameLoop();
 
 				delete pGame;
@@ -129,9 +138,13 @@ void CEngine::StartGame(void)
 			pLevelSelection = nullptr;
 		}
 	}
+	//Return when done
 	Initialize();
 }
 
+/// <summary>
+/// Displays all of the instructions on how the game works.
+/// </summary>
 void CEngine::DisplayInstructions(void)
 {
 #ifdef _WIN32
@@ -166,9 +179,14 @@ void CEngine::DisplayInstructions(void)
 	std::cout << M_S_PRSS_CMD;
 	std::cout << std::endl;
 	m_cInstInput = _getch();
+
+	//Return when done
 	Initialize();
 }
 
+/// <summary>
+/// Displays all maps of the game.
+/// </summary>
 void CEngine::DisplayMaps(void)
 {
 #ifdef _WIN32
@@ -185,10 +203,13 @@ void CEngine::DisplayMaps(void)
 		delete pMaps;
 		pMaps = nullptr;
 	}
-
+	//Return when done
 	Initialize();
 }
 
+/// <summary>
+/// Dispalys the credits.
+/// </summary>
 void CEngine::DisplayCredits(void)
 {
 #ifdef _WIN32
@@ -201,6 +222,8 @@ void CEngine::DisplayCredits(void)
 	std::cout << M_S_LART_CMD;
 	std::cout << M_S_PRSS_CMD;
 	m_cInstInput = _getch();
+
+	//Return when done
 	Initialize();
 }
 

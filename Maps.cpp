@@ -3,6 +3,10 @@
 #include <conio.h>
 #include "LevelSelection.h"
 
+/// <summary>
+/// Will print out the selecatble map 
+/// options for the player to chose from.
+/// </summary>
 void CMaps::DisplayMapSelection(void)
 {
 	std::cout << M_S_SLCT_CMD << std::endl;
@@ -22,6 +26,10 @@ void CMaps::DisplayMapSelection(void)
 	ChooseMap();
 }
 
+/// <summary>
+/// To catch the input for the 
+/// map the player choses to see. 
+/// </summary>
 void CMaps::ChooseMap(void)
 {
 	while (m_bIsLooping)
@@ -64,6 +72,10 @@ void CMaps::ChooseMap(void)
 	}
 }
 
+/// <summary>
+/// Creates and displays the first level
+/// for the player to observe.
+/// </summary>
 void CMaps::FirstMap(void)
 {
 #ifdef _WIN32
@@ -74,11 +86,13 @@ void CMaps::FirstMap(void)
 	m_iRoomX = 25;
 	m_iRoomY = 20;
 
+	//Take the data for the level from the LevelSelection class
 	CLevelSelection* pLevelSelection = nullptr;
 	if (pLevelSelection == nullptr) pLevelSelection = new CLevelSelection();
 
 	if (pLevelSelection != nullptr)
 	{
+		//To get the level data (layout, etc.)
 		CStructLibrary::LevelLayout level = pLevelSelection->InitializeFirstLevel();
 		DisplayLevel(level);
 
@@ -99,6 +113,10 @@ void CMaps::FirstMap(void)
 
 }
 
+/// <summary>
+/// Creates and displays the second level
+/// for the player to observe.
+/// </summary>
 void CMaps::SecondMap(void)
 {
 #ifdef _WIN32
@@ -134,6 +152,10 @@ void CMaps::SecondMap(void)
 	else m_bIsLooping = false;
 }
 
+/// <summary>
+/// Creates and displays the third level
+/// for the player to observe.
+/// </summary>
 void CMaps::ThirdMap(void)
 {
 #ifdef _WIN32
@@ -170,6 +192,10 @@ void CMaps::ThirdMap(void)
 
 }
 
+/// <summary>
+/// Creates and displays the fourth level
+/// for the player to observe.
+/// </summary>
 void CMaps::FourthMap(void)
 {
 #ifdef _WIN32
@@ -205,6 +231,10 @@ void CMaps::FourthMap(void)
 	else m_bIsLooping = false;
 }
 
+/// <summary>
+/// The default text that will be displayed,
+/// when the user enters invalid input.
+/// </summary>
 void CMaps::DisplayDefaultText(void)
 {
 #ifdef _WIN32
@@ -226,6 +256,10 @@ void CMaps::DisplayDefaultText(void)
 	std::cout << M_S_ERRR_CMD << m_cMapInput << M_S_NVLD_CMD << std::endl;
 }
 
+/// <summary>
+/// To display the level, by using the 
+/// Struct Library with it's level layout. 
+/// </summary>
 void CMaps::DisplayLevel(const CStructLibrary::LevelLayout& level)
 {
 	m_iRoomX = level.m_iWidth;
@@ -257,6 +291,10 @@ void CMaps::DisplayLevel(const CStructLibrary::LevelLayout& level)
 	std::cout << M_S_MNMN_CMD << std::endl;
 }
 
+/// <summary>
+/// To define each necessary component of the level,
+/// that needs to be displayed as well.
+/// </summary>
 void CMaps::ComponentCreation(const CStructLibrary::LevelLayout& level)
 {
 	//Killer
@@ -299,8 +337,10 @@ void CMaps::ComponentCreation(const CStructLibrary::LevelLayout& level)
 	m_Room[m_iPlayerY][m_iPlayerX] = M_C_PLR_CMD;
 }
 
-
-
+/// <summary>
+/// To give the normal looking letters
+/// their own game design repaint.
+/// </summary>
 void CMaps::Repaint(void)
 {
 	for (int y = 0; y < m_iRoomY; ++y)

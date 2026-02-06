@@ -58,6 +58,7 @@ void CGame::GameLoop(void)
 		//Game Details
 		GameDetails();
 
+		//The controls for the player
 		PlayerInput();
 				
 		//Create the killer logic that will hunt the player
@@ -65,8 +66,14 @@ void CGame::GameLoop(void)
 	}
 }
 
+/// <summary>
+/// Based on given level data, this will create the room,
+/// accordingd to the layout with it's components.
+/// </summary>
+/// <param name="level">All of the levels components including their position</param>
 void CGame::CreateRoom(const CStructLibrary::LevelLayout& level)
 {
+	//Define the room
 	for (int y = 0; y < m_iRoomY; ++y)
 	{
 		for (int x = 0; x < m_iRoomX; ++x)
@@ -131,6 +138,10 @@ void CGame::CreateRoom(const CStructLibrary::LevelLayout& level)
 	}
 }
 
+/// <summary>
+/// This is responsible for printing 
+/// the whole room, according to the data.
+/// </summary>
 void CGame::DrawGame(void)
 {
 	for (int y = 0; y < m_iRoomY; ++y)
@@ -139,7 +150,8 @@ void CGame::DrawGame(void)
 		{
 			//Player at position
 			if (x == m_iPlayerX && y == m_iPlayerY) std::cout << M_S_SPLR_CMD;
-			//The room itself
+
+			//The room and components itself
 			else
 			{
 				if (m_Room[y][x] == M_C_KLLR_CMD) std::cout << M_S_SKLLR_CMD;
@@ -162,6 +174,10 @@ void CGame::DrawGame(void)
 	}
 }
 
+/// <summary>
+/// These are the game details that are printed beneath 
+/// the actual game, to give the player a little help.
+/// </summary>
 void CGame::GameDetails(void)
 {
 	//First line
@@ -198,6 +214,10 @@ void CGame::GameDetails(void)
 	std::cout << M_S_QUIT_CMD;
 }
 
+/// <summary>
+/// The player input is defined here, every possible action 
+/// the player can take is defined by the follwoing switch case.
+/// </summary>
 void CGame::PlayerInput(void)
 {
 	//To catch the game input that the user enters
@@ -207,12 +227,16 @@ void CGame::PlayerInput(void)
 	{
 	case E_GAME_COMMAND::GC_Up:
 		m_bPlayerMoved = true;
+		//Default move up
 		if (m_Room[m_iPlayerY - 1][m_iPlayerX] == M_C_EMPT_CMD
 			|| m_Room[m_iPlayerY - 1][m_iPlayerX] == M_C_PLTT_CMD) m_iPlayerY--;
+		//When the player vaults up
 		else if (m_Room[m_iPlayerY - 1][m_iPlayerX] == M_C_VLT_CMD) m_iPlayerY -= 2;
+		//When the player enters the valid exit the game is won
 		else if (m_Room[m_iPlayerY - 1][m_iPlayerX] == M_C_DRSD_CMD)
 		{
 			m_bIsLooping = false;
+			//Killer needs to be informed that the player is not killable anymore
 			m_bIsPlayerGone = true;
 			GameWon();
 		}
@@ -261,6 +285,7 @@ void CGame::PlayerInput(void)
 		}
 		break;
 
+		//The player can quit the game and return to main menu at any time 
 	case E_GAME_COMMAND::GC_Quit:
 		m_bIsLooping = false;
 		m_bPlayerMoved = false;
@@ -271,18 +296,25 @@ void CGame::PlayerInput(void)
 		PlayerInteraction();
 		break;
 
+		//When the player enters an invalid input it doesnt count as a move
 	default:
 		m_bPlayerMoved = false;
 		break;
 	}
 }
 
+/// <summary>
+/// Every possible interaction the player can take is defined here, this part 
+/// of the switch case was sepereated and put into an own method, due to its length.
+/// </summary>
 void CGame::PlayerInteraction(void)
 {
 	m_bPlayerMoved = true;
+
 	//For the gens
 	for (auto& gen : m_generators)
 	{
+		//Is player next to a gen
 		m_bIsNextToGen =
 			(m_iPlayerX == gen.m_iGenPosX && m_iPlayerY == gen.m_iGenPosY - 1) ||
 			(m_iPlayerX == gen.m_iGenPosX && m_iPlayerY == gen.m_iGenPosY + 1) ||
@@ -314,6 +346,7 @@ void CGame::PlayerInteraction(void)
 	//For the keypads
 	for (auto& keypads : m_keypads)
 	{
+		//Is player next to a keypad
 		m_bIsNextToPad =
 			(m_iPlayerX == keypads.m_iKeyPosX && m_iPlayerY == keypads.m_iKeyPosY - 1) ||
 			(m_iPlayerX == keypads.m_iKeyPosX && m_iPlayerY == keypads.m_iKeyPosY + 1) ||
@@ -335,6 +368,7 @@ void CGame::PlayerInteraction(void)
 				int doorIndex = keypads.m_iKeyIndex;
 				if (doorIndex >= 0 && doorIndex < m_doors.size())
 				{
+					//Every door has its own keypad
 					CStructLibrary::Door& door = m_doors[doorIndex];
 					door.m_bIsOpen = true;
 
@@ -349,12 +383,14 @@ void CGame::PlayerInteraction(void)
 	//Define the pallets
 	for (auto& pallets : m_pallets)
 	{
+		//Is player next to a pallet
 		m_bIsNextToPallet =
 			(m_iPlayerX == pallets.m_iPalletPosMidX && m_iPlayerY == pallets.m_iPalletPosMidY - 1) ||
 			(m_iPlayerX == pallets.m_iPalletPosMidX && m_iPlayerY == pallets.m_iPalletPosMidY + 1) ||
 			(m_iPlayerX == pallets.m_iPalletPosMidX - 1 && m_iPlayerY == pallets.m_iPalletPosMidY) ||
 			(m_iPlayerX == pallets.m_iPalletPosMidX + 1 && m_iPlayerY == pallets.m_iPalletPosMidY);
 
+		//Pallets can only be dropped once
 		if (m_bIsNextToPallet && !pallets.m_bWasDrooped)
 		{
 			pallets.m_bWasDrooped = true;
@@ -363,6 +399,10 @@ void CGame::PlayerInteraction(void)
 	}
 }
 
+/// <summary>
+/// This will impliment the killer logic to make the killer
+/// always chose the closest step torwards the player.
+/// </summary>
 void CGame::InitiateKillerLogic(void)
 {
 	CKiller* pKiller = nullptr;
@@ -406,6 +446,7 @@ void CGame::InitiateKillerLogic(void)
 			}
 		}
 	}
+	//Gets deleted outside of loop
 	if (pKiller != nullptr)
 	{
 
@@ -414,6 +455,9 @@ void CGame::InitiateKillerLogic(void)
 	}
 }
 
+/// <summary>
+/// This will be displayed when the player beats the level.
+/// </summary>
 void CGame::GameWon(void)
 {
 #ifdef _WIN32
@@ -425,6 +469,9 @@ void CGame::GameWon(void)
 	m_cScreenInput = _getch();
 }
 
+/// <summary>
+/// This will be displayed when the player gets caught by the kiler.
+/// </summary>
 void CGame::GameOver(void)
 {
 #ifdef _WIN32

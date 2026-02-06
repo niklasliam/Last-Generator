@@ -14,6 +14,7 @@ bool CLevelSelection::SelectLevel(CStructLibrary::LevelLayout& level)
 	system(M_S_CLEAR_CMD);
 #endif
 
+	//Available Maps
 	std::cout << M_S_SLCT_CMD << std::endl;
 	std::cout << M_S_FRST_CMD << std::endl;
 	std::cout << M_S_SCND_CMD << std::endl;
@@ -60,7 +61,7 @@ bool CLevelSelection::SelectLevel(CStructLibrary::LevelLayout& level)
 #else
 			system(M_S_CLEAR_CMD);
 #endif
-
+			//Text will be displayed again, with fitting error message
 			std::cout << M_S_SLCT_CMD << std::endl;
 			std::cout << M_S_FRST_CMD << std::endl;
 			std::cout << M_S_SCND_CMD << std::endl;
