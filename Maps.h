@@ -140,6 +140,39 @@ private:
 		MC_FOURTH = '4',
 		MC_QUIT = 'q'
 	};
+
+	/// <summary>
+	/// For the value 0.
+	/// </summary>
+	const static int32_t M_I_VALUE_ZERO = 0;
+	/// <summary>
+	/// For the value 1.
+	/// </summary>
+	const static int32_t M_I_VALUE_ONE = 1;
+	/// <summary>
+	/// For the value 2.
+	/// </summary>
+	const static int32_t M_I_VALUE_TWO = 2;
+	/// <summary>
+	/// For the value 20.
+	/// </summary>
+	const static int32_t M_I_VALUE_TWENTY = 20;
+	/// <summary>
+	/// For the value 25.
+	/// </summary>
+	const static int32_t M_I_VALUE_TWENTYFIVE = 25;
+	/// <summary>
+	/// For the value 27.
+	/// </summary>
+	const static int32_t M_I_VALUE_TWENTYSEVEN = 27;
+	/// <summary>
+	/// For the value 40.
+	/// </summary>
+	const static int32_t M_I_VALUE_FOURTY = 40;
+	/// <summary>
+	/// For the value 45.
+	/// </summary>
+	const static int32_t M_I_VALUE_FOURTYFIVE = 45;
 };
 
 #endif // !MAPS_H

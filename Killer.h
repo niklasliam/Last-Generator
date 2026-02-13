@@ -60,6 +60,23 @@ private:
     /// To let the killer know what a not yet thrown pallet looks like.
     /// </summary>
     const char M_C_PLTT_CMD = 'T';
+
+    /// <summary>
+    /// For the value 0.
+    /// </summary>
+    const static int32_t M_I_VALUE_ZERO = 0;
+    /// <summary>
+    /// For the value 1.
+    /// </summary>
+    const static int32_t M_I_VALUE_ONE = 1;
+    /// <summary>
+    /// For the value -1.
+    /// </summary>
+    const static int32_t M_I_VALUE_NEGATIVE_ONE = -1;
+    /// <summary>
+    /// For the value 4.
+    /// </summary>
+    const static int32_t M_I_VALUE_FOUR = 4;
 };
 
 #endif // !KILLER_H

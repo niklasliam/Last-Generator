@@ -83,8 +83,8 @@ void CMaps::FirstMap(void)
 #else
 	system(M_S_CLEAR_CMD);
 #endif
-	m_iRoomX = 25;
-	m_iRoomY = 20;
+	m_iRoomX = M_I_VALUE_TWENTYFIVE;
+	m_iRoomY = M_I_VALUE_TWENTY;
 
 	//Take the data for the level from the LevelSelection class
 	CLevelSelection* pLevelSelection = nullptr;
@@ -124,8 +124,8 @@ void CMaps::SecondMap(void)
 #else
 	system(M_S_CLEAR_CMD);
 #endif
-	m_iRoomX = 40;
-	m_iRoomY = 20;
+	m_iRoomX = M_I_VALUE_FOURTY;
+	m_iRoomY = M_I_VALUE_TWENTY;
 
 	CLevelSelection* pLevelSelection = nullptr;
 	if (pLevelSelection == nullptr) pLevelSelection = new CLevelSelection();
@@ -164,8 +164,8 @@ void CMaps::ThirdMap(void)
 	system(M_S_CLEAR_CMD);
 #endif
 
-	m_iRoomX = 25;
-	m_iRoomY = 20;
+	m_iRoomX = M_I_VALUE_TWENTYFIVE;
+	m_iRoomY = M_I_VALUE_TWENTY;
 
 	CLevelSelection* pLevelSelection = nullptr;
 	if (pLevelSelection == nullptr) pLevelSelection = new CLevelSelection();
@@ -204,8 +204,8 @@ void CMaps::FourthMap(void)
 	system(M_S_CLEAR_CMD);
 #endif
 
-	m_iRoomX = 45;
-	m_iRoomY = 27;
+	m_iRoomX = M_I_VALUE_FOURTYFIVE;
+	m_iRoomY = M_I_VALUE_TWENTYSEVEN;
 
 	CLevelSelection* pLevelSelection = nullptr;
 	if (pLevelSelection == nullptr) pLevelSelection = new CLevelSelection();
@@ -260,21 +260,21 @@ void CMaps::DisplayDefaultText(void)
 /// To display the level, by using the 
 /// Struct Library with it's level layout. 
 /// </summary>
-void CMaps::DisplayLevel(const CStructLibrary::LevelLayout& level)
+void CMaps::DisplayLevel(const CStructLibrary::LevelLayout& a_level)
 {
-	m_iRoomX = level.m_iWidth;
-	m_iRoomY = level.m_iHeight;
+	m_iRoomX = a_level.m_iWidth;
+	m_iRoomY = a_level.m_iHeight;
 
-	m_iPlayerX = m_iRoomX / 2;
-	m_iPlayerY = m_iRoomY / 2;
+	m_iPlayerX = m_iRoomX / M_I_VALUE_TWO;
+	m_iPlayerY = m_iRoomY / M_I_VALUE_TWO;
 
 	m_cRoom = std::vector<std::vector<char>>(m_iRoomY, std::vector<char>(m_iRoomX, M_C_EMPT_CMD));
 
-	for (int y = 0; y < m_iRoomY; ++y) 
+	for (int y = M_I_VALUE_ZERO; y < m_iRoomY; ++y)
 	{
-		for (int x = 0; x < m_iRoomX; ++x) 
+		for (int x = M_I_VALUE_ZERO; x < m_iRoomX; ++x)
 		{
-			if (y == 0 || y == m_iRoomY - 1 || x == 0 || x == m_iRoomX - 1) 
+			if (y == M_I_VALUE_ZERO || y == m_iRoomY - M_I_VALUE_ONE || x == M_I_VALUE_ZERO || x == m_iRoomX - M_I_VALUE_ONE)
 			{
 				m_cRoom[y][x] = M_C_OWLL_CMD;
 			}
@@ -282,7 +282,7 @@ void CMaps::DisplayLevel(const CStructLibrary::LevelLayout& level)
 	}
 
 	//Fill in the specific components
-	ComponentCreation(level);
+	ComponentCreation(a_level);
 
 	//Repaint the tiles
 	Repaint();
@@ -295,30 +295,30 @@ void CMaps::DisplayLevel(const CStructLibrary::LevelLayout& level)
 /// To define each necessary component of the level,
 /// that needs to be displayed as well.
 /// </summary>
-void CMaps::ComponentCreation(const CStructLibrary::LevelLayout& level)
+void CMaps::ComponentCreation(const CStructLibrary::LevelLayout& a_level)
 {
 	//Killer
-	for (auto& killer : level.m_killers)
+	for (auto& killer : a_level.m_killers)
 		m_cRoom[killer.m_iKillerPosY][killer.m_iKillerPosX] = M_C_KLLR_CMD;
 
 	//Generators
-	for (auto& gen : level.m_generators)
+	for (auto& gen : a_level.m_generators)
 		m_cRoom[gen.m_iGenPosY][gen.m_iGenPosX] = M_C_GNS_CMD;
 
 	//Doors
-	for (auto& door : level.m_doors)
+	for (auto& door : a_level.m_doors)
 		m_cRoom[door.m_iDoorPosY][door.m_iDoorPosX] = M_C_DRS_CMD;
 
 	//Keypads
-	for (auto& key : level.m_keypads)
+	for (auto& key : a_level.m_keypads)
 		m_cRoom[key.m_iKeyPosY][key.m_iKeyPosX] = M_C_LVR_CMD;
 
 	//Walls
-	for (auto& wall : level.m_walls)
+	for (auto& wall : a_level.m_walls)
 		m_cRoom[wall.m_iWallPosY][wall.m_iWallPosX] = M_C_VLTW_CMD;
 
 	//Pallets 
-	for (auto& pallet : level.m_pallets)
+	for (auto& pallet : a_level.m_pallets)
 	{
 		m_cRoom[pallet.m_iPalletPosUpY][pallet.m_iPalletPosUpX] = M_C_VLTW_CMD;
 		m_cRoom[pallet.m_iPalletPosMidY][pallet.m_iPalletPosMidX] = M_C_VLT_CMD;
@@ -326,7 +326,7 @@ void CMaps::ComponentCreation(const CStructLibrary::LevelLayout& level)
 	}
 
 	//Vaults 
-	for (auto& vault : level.m_vaults)
+	for (auto& vault : a_level.m_vaults)
 	{
 		m_cRoom[vault.m_iVaultPosUpY][vault.m_iVaultPosUpX] = M_C_VLTW_CMD;
 		m_cRoom[vault.m_iVaultPosMidY][vault.m_iVaultPosMidX] = M_C_PLLT_CMD;
@@ -343,9 +343,9 @@ void CMaps::ComponentCreation(const CStructLibrary::LevelLayout& level)
 /// </summary>
 void CMaps::Repaint(void)
 {
-	for (int y = 0; y < m_iRoomY; ++y)
+	for (int y = M_I_VALUE_ZERO; y < m_iRoomY; ++y)
 	{
-		for (int x = 0; x < m_iRoomX; ++x)
+		for (int x = M_I_VALUE_ZERO; x < m_iRoomX; ++x)
 		{
 			m_cTile = m_cRoom[y][x];
 			if (m_cTile == M_C_OWLL_CMD) std::cout << M_S_SOWLL_CMD;

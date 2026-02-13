@@ -84,39 +84,42 @@ bool CLevelSelection::SelectLevel(CStructLibrary::LevelLayout& level)
 CStructLibrary::LevelLayout CLevelSelection::InitializeFirstLevel()
 {
 	CStructLibrary::LevelLayout level;
-	level.m_iWidth = 25;
-	level.m_iHeight = 20;
+	level.m_iWidth = M_I_VALUE_TWENTYFIVE;
+	level.m_iHeight = M_I_VALUE_TWENTY;
 
 	//Vaults
-	level.m_vaults.push_back({ 19, 11, 19, 12, 19, 13 });
-	level.m_walls.push_back({ 18, 11 });
-	level.m_walls.push_back({ 20, 13 });
+	level.m_vaults.push_back({ M_I_VALUE_NINETEEN, M_I_VALUE_ELEVEN, 
+	M_I_VALUE_NINETEEN, M_I_VALUE_TWELVE, M_I_VALUE_NINETEEN, M_I_VALUE_THIRTEEN });
+	level.m_walls.push_back({ M_I_VALUE_EIGHTTEEN, M_I_VALUE_ELEVEN });
+	level.m_walls.push_back({ M_I_VALUE_TWENTY, M_I_VALUE_THIRTEEN });
 
-	level.m_vaults.push_back({ 7, 16, 8, 16, 9, 16 });
-	level.m_walls.push_back({ 10, 16 });
+	level.m_vaults.push_back({ M_I_VALUE_SEVEN, M_I_VALUE_SIXTEEN, 
+	M_I_VALUE_EIGHT, M_I_VALUE_SIXTEEN, M_I_VALUE_NINE, M_I_VALUE_SIXTEEN });
+	level.m_walls.push_back({ M_I_VALUE_TEN, M_I_VALUE_SIXTEEN });
 
 
 	//Pallets
-	level.m_pallets.push_back({ 12, 3, 12, 4, 12, 5 });
-	level.m_walls.push_back({ 12, 2 });
-	level.m_walls.push_back({ 12, 1 });
+	level.m_pallets.push_back({ M_I_VALUE_TWELVE, M_I_VALUE_THREE, 
+	M_I_VALUE_TWELVE, M_I_VALUE_FOUR, M_I_VALUE_TWELVE, M_I_VALUE_FIVE });
+	level.m_walls.push_back({ M_I_VALUE_TWELVE, M_I_VALUE_TWO });
+	level.m_walls.push_back({ M_I_VALUE_TWELVE, M_I_VALUE_ONE });
 
 	//Generators
-	level.m_generators.push_back({ 17, 4 });
-	level.m_generators.push_back({ 4, 15 });
+	level.m_generators.push_back({ M_I_VALUE_SEVENTEEN, M_I_VALUE_FOUR });
+	level.m_generators.push_back({ M_I_VALUE_FOUR, M_I_VALUE_FIFTEEN });
 
 	//Doors
-	level.m_doors.push_back({ 24, 10 });
-	level.m_doors.push_back({ 12, 19 });
-	level.m_doors.push_back({ 0, 10 });
+	level.m_doors.push_back({ M_I_VALUE_TWENTYFOUR, M_I_VALUE_TEN });
+	level.m_doors.push_back({ M_I_VALUE_TWELVE, M_I_VALUE_NINETEEN });
+	level.m_doors.push_back({ M_I_VALUE_ZERO, M_I_VALUE_TEN });
 
 	//Keypads
-	level.m_keypads.push_back({ 23, 9, 0 });
-	level.m_keypads.push_back({ 13, 18, 1 });
-	level.m_keypads.push_back({ 1, 9, 2 });
+	level.m_keypads.push_back({ M_I_VALUE_TWENTYTHREE, M_I_VALUE_NINE, M_I_VALUE_ZERO });
+	level.m_keypads.push_back({ M_I_VALUE_THIRTEEN, M_I_VALUE_EIGHTTEEN, M_I_VALUE_ONE });
+	level.m_keypads.push_back({ M_I_VALUE_ONE, M_I_VALUE_NINE, M_I_VALUE_TWO });
 
 	//Killer
-	level.m_killers.push_back({ 2, 2 });
+	level.m_killers.push_back({ M_I_VALUE_TWO, M_I_VALUE_TWO });
 
 	return level;
 }
@@ -127,42 +130,46 @@ CStructLibrary::LevelLayout CLevelSelection::InitializeFirstLevel()
 CStructLibrary::LevelLayout CLevelSelection::InitializeSecondLevel()
 {
 	CStructLibrary::LevelLayout level;
-	level.m_iWidth = 40;
-	level.m_iHeight = 20;
+	level.m_iWidth = M_I_VALUE_FORTY;
+	level.m_iHeight = M_I_VALUE_TWENTY;
 
 	//Vaults
-	level.m_vaults.push_back({ 7, 12, 7, 13, 7, 14 });
+	level.m_vaults.push_back({ M_I_VALUE_SEVEN, M_I_VALUE_TWELVE,
+	M_I_VALUE_SEVEN, M_I_VALUE_THIRTEEN, M_I_VALUE_SEVEN, M_I_VALUE_FOURTEEN });
 
-	level.m_vaults.push_back({ 17, 3, 18, 3, 19, 3 });
-	level.m_walls.push_back({ 17, 2 });
-	level.m_walls.push_back({ 17, 1 });
+	level.m_vaults.push_back({ M_I_VALUE_SEVENTEEN, M_I_VALUE_THREE, 
+	M_I_VALUE_EIGHTTEEN, M_I_VALUE_THREE, M_I_VALUE_NINETEEN, M_I_VALUE_THREE });
+	level.m_walls.push_back({ M_I_VALUE_SEVENTEEN, M_I_VALUE_TWO });
+	level.m_walls.push_back({ M_I_VALUE_SEVENTEEN, M_I_VALUE_ONE });
 
 	//Pallets
-	level.m_pallets.push_back({ 23, 8, 23, 9, 23, 10 });
-	level.m_walls.push_back({ 22, 8 });
-	level.m_walls.push_back({ 24, 8 });
-	level.m_walls.push_back({ 22, 10 });
-	level.m_walls.push_back({ 24, 10 });
+	level.m_pallets.push_back({ M_I_VALUE_TWENTYTHREE, M_I_VALUE_EIGHT, 
+	M_I_VALUE_TWENTYTHREE, M_I_VALUE_NINE, M_I_VALUE_TWENTYTHREE, M_I_VALUE_TEN });
+	level.m_walls.push_back({ M_I_VALUE_TWENTYTWO, M_I_VALUE_EIGHT });
+	level.m_walls.push_back({ M_I_VALUE_TWENTYFOUR, M_I_VALUE_EIGHT });
+	level.m_walls.push_back({ M_I_VALUE_TWENTYTWO, M_I_VALUE_TEN });
+	level.m_walls.push_back({ M_I_VALUE_TWENTYFOUR, M_I_VALUE_TEN });
 
-	level.m_pallets.push_back({ 26, 15, 27, 15, 28, 15 });
-	level.m_walls.push_back({ 25, 15 });
-	level.m_walls.push_back({ 29, 15 });
+	level.m_pallets.push_back({ M_I_VALUE_TWENTYSIX, M_I_VALUE_FIFTEEN, 
+	M_I_VALUE_TWENTYSEVEN, M_I_VALUE_FIFTEEN, M_I_VALUE_TWENTYEIGHT, M_I_VALUE_FIFTEEN });
+	level.m_walls.push_back({ M_I_VALUE_TWENTYFIVE, M_I_VALUE_FIFTEEN });
+	level.m_walls.push_back({ M_I_VALUE_TWENTYNINE, M_I_VALUE_FIFTEEN });
 
 	//Generators
-	level.m_generators.push_back({ 32, 15 });
-	level.m_generators.push_back({ 7, 3 });
-	level.m_generators.push_back({ 27, 6 });
+	level.m_generators.push_back({ M_I_VALUE_THIRTYTWO, M_I_VALUE_FIFTEEN });
+	level.m_generators.push_back({ M_I_VALUE_SEVEN, M_I_VALUE_THREE });
+	level.m_generators.push_back({ M_I_VALUE_TWENTYSEVEN, M_I_VALUE_SIX });
 
 	//Doors
-	level.m_doors.push_back({ 39, 6 });
-	level.m_doors.push_back({ 0, 17 });
+	level.m_doors.push_back({ M_I_VALUE_THIRTYNINE, M_I_VALUE_SIX });
+	level.m_doors.push_back({ M_I_VALUE_ZERO, M_I_VALUE_SEVENTEEN });
 
 	//Keypads
-	level.m_keypads.push_back({ 38, 5, 0 });
-	level.m_keypads.push_back({ 1, 16, 1 });
+	level.m_keypads.push_back({ M_I_VALUE_THIRTYEIGHT, M_I_VALUE_FIVE, M_I_VALUE_ZERO });
+	level.m_keypads.push_back({ M_I_VALUE_ONE, M_I_VALUE_SIXTEEN, M_I_VALUE_ONE });
 
 	//Killer
-	level.m_killers.push_back({ 2, 2 });
+	level.m_killers.push_back({ M_I_VALUE_TWO, M_I_VALUE_TWO });
 
 	return level;
 }
@@ -173,31 +180,33 @@ CStructLibrary::LevelLayout CLevelSelection::InitializeSecondLevel()
 CStructLibrary::LevelLayout CLevelSelection::InitializeThirdLevel()
 {
 	CStructLibrary::LevelLayout level;
-	level.m_iWidth = 25;
-	level.m_iHeight = 20;
+	level.m_iWidth = M_I_VALUE_TWENTYFIVE;
+	level.m_iHeight = M_I_VALUE_TWENTY;
 
 	//Vaults
-	level.m_vaults.push_back({ 9, 16, 10, 16, 11, 16 });
+	level.m_vaults.push_back({ M_I_VALUE_NINE, M_I_VALUE_SIXTEEN,
+	M_I_VALUE_TEN, M_I_VALUE_SIXTEEN, M_I_VALUE_ELEVEN, M_I_VALUE_SIXTEEN });
 
 	//Pallets
-	level.m_pallets.push_back({ 11, 6, 11, 7, 11, 8 });
+	level.m_pallets.push_back({ M_I_VALUE_ELEVEN, M_I_VALUE_SIX, 
+	M_I_VALUE_ELEVEN, M_I_VALUE_SEVEN, M_I_VALUE_ELEVEN, M_I_VALUE_EIGHT });
 
 	//Generators
-	level.m_generators.push_back({ 3, 7 });
-	level.m_generators.push_back({ 11, 3 });
-	level.m_generators.push_back({ 17, 7 });
-	level.m_generators.push_back({ 16, 16 });
-	level.m_generators.push_back({ 10, 13 });
-	level.m_generators.push_back({ 4, 17 });
+	level.m_generators.push_back({ M_I_VALUE_THREE, M_I_VALUE_SEVEN });
+	level.m_generators.push_back({ M_I_VALUE_ELEVEN, M_I_VALUE_THREE });
+	level.m_generators.push_back({ M_I_VALUE_SEVENTEEN, M_I_VALUE_SEVEN });
+	level.m_generators.push_back({ M_I_VALUE_SIXTEEN, M_I_VALUE_SIXTEEN });
+	level.m_generators.push_back({ M_I_VALUE_TEN, M_I_VALUE_THIRTEEN });
+	level.m_generators.push_back({ M_I_VALUE_FOUR, M_I_VALUE_SEVENTEEN });
 
 	//Doors
-	level.m_doors.push_back({ 12, 19 });
+	level.m_doors.push_back({ M_I_VALUE_TWELVE, M_I_VALUE_NINETEEN });
 
 	//Keypads
-	level.m_keypads.push_back({ 13, 18, 0 });
+	level.m_keypads.push_back({ M_I_VALUE_THIRTEEN, M_I_VALUE_EIGHTTEEN, M_I_VALUE_ZERO });
 
 	//Killer
-	level.m_killers.push_back({ 2, 2 });
+	level.m_killers.push_back({ M_I_VALUE_TWO, M_I_VALUE_TWO });
 
 	return level;
 }
@@ -208,42 +217,46 @@ CStructLibrary::LevelLayout CLevelSelection::InitializeThirdLevel()
 CStructLibrary::LevelLayout CLevelSelection::InitializeFourthLevel()
 {
 	CStructLibrary::LevelLayout level;
-	level.m_iWidth = 45;
-	level.m_iHeight = 27;
+	level.m_iWidth = M_I_VALUE_FORTYFIVE;
+	level.m_iHeight = M_I_VALUE_TWENTYSEVEN;
 
 	//Vaults
-	level.m_vaults.push_back({ 3, 7, 3, 8, 3, 9 });
-	level.m_vaults.push_back({ 1, 9 , 2, 9, 36, 9 });
-	level.m_walls.push_back({ 3, 6 });
-	level.m_walls.push_back({ 3, 5 });
+	level.m_vaults.push_back({ M_I_VALUE_THREE, M_I_VALUE_SEVEN, M_I_VALUE_THREE, M_I_VALUE_EIGHT, M_I_VALUE_THREE, M_I_VALUE_NINE });
+	level.m_vaults.push_back({ M_I_VALUE_ONE, M_I_VALUE_NINE, M_I_VALUE_TWO, M_I_VALUE_NINE, M_I_VALUE_THIRTYSIX, M_I_VALUE_NINE });
+	level.m_walls.push_back({ M_I_VALUE_THREE, M_I_VALUE_SIX });
+	level.m_walls.push_back({ M_I_VALUE_THREE, M_I_VALUE_FIVE });
 
-	level.m_vaults.push_back({ 11, 23, 12, 23, 13, 23 });
-	level.m_vaults.push_back({ 13, 24, 13, 25, 34, 19 });
+	level.m_vaults.push_back({ M_I_VALUE_ELEVEN, M_I_VALUE_TWENTYTHREE, 
+	M_I_VALUE_TWELVE, M_I_VALUE_TWENTYTHREE, M_I_VALUE_THIRTEEN, M_I_VALUE_TWENTYTHREE });
+	level.m_vaults.push_back({ M_I_VALUE_THIRTEEN, M_I_VALUE_TWENTYFOUR, M_I_VALUE_THIRTEEN, 
+	M_I_VALUE_TWENTYFIVE, M_I_VALUE_THIRTYFOUR, M_I_VALUE_NINETEEN });
 
 	//Pallets
-	level.m_pallets.push_back({ 36, 10, 36, 11, 36, 12 });
-	level.m_walls.push_back({ 36, 13 });
+	level.m_pallets.push_back({ M_I_VALUE_THIRTYSIX, M_I_VALUE_TEN, M_I_VALUE_THIRTYSIX, 
+	M_I_VALUE_ELEVEN, M_I_VALUE_THIRTYSIX, M_I_VALUE_TWELVE });
+	level.m_walls.push_back({ M_I_VALUE_THIRTYSIX, M_I_VALUE_THIRTEEN });
 
-	level.m_pallets.push_back({ 31, 19, 32, 19, 33, 19 });
+	level.m_pallets.push_back({ M_I_VALUE_THIRTYONE, M_I_VALUE_NINETEEN, M_I_VALUE_THIRTYTWO, 
+	M_I_VALUE_NINETEEN, M_I_VALUE_THIRTYTHREE, M_I_VALUE_NINETEEN });
 
 	//Generators
-	level.m_generators.push_back({ 10, 5 });
-	level.m_generators.push_back({ 8, 23 });
-	level.m_generators.push_back({ 20, 10 });
-	level.m_generators.push_back({ 40, 7 });
-	level.m_generators.push_back({ 37, 20 });
+	level.m_generators.push_back({ M_I_VALUE_TEN, M_I_VALUE_FIVE });
+	level.m_generators.push_back({ M_I_VALUE_EIGHT, M_I_VALUE_TWENTYTHREE });
+	level.m_generators.push_back({ M_I_VALUE_TWENTY, M_I_VALUE_TEN });
+	level.m_generators.push_back({ M_I_VALUE_FORTY, M_I_VALUE_SEVEN });
+	level.m_generators.push_back({ M_I_VALUE_THIRTYSEVEN, M_I_VALUE_TWENTY });
 
 	//Doors
-	level.m_doors.push_back({ 25, 0 });
-	level.m_doors.push_back({ 20, 26 });
+	level.m_doors.push_back({ M_I_VALUE_TWENTYFIVE, M_I_VALUE_ZERO });
+	level.m_doors.push_back({ M_I_VALUE_TWENTY, M_I_VALUE_TWENTYSIX });
 
 	//Keypads
-	level.m_keypads.push_back({ 24, 1, 0 });
-	level.m_keypads.push_back({ 21, 25, 1 });
+	level.m_keypads.push_back({ M_I_VALUE_TWENTYFOUR, M_I_VALUE_ONE, M_I_VALUE_ZERO });
+	level.m_keypads.push_back({ M_I_VALUE_TWENTYONE, M_I_VALUE_TWENTYFIVE, M_I_VALUE_ONE });
 
 	//Killer
-	level.m_killers.push_back({ 2, 2 });
-	level.m_killers.push_back({ 42, 24 });
+	level.m_killers.push_back({ M_I_VALUE_TWO, M_I_VALUE_TWO });
+	level.m_killers.push_back({ M_I_VALUE_FORTYTWO, M_I_VALUE_TWENTYFOUR });
 
 	return level;
 }

@@ -248,6 +248,19 @@ $&$$&$$&$$&$$&$$&$$&$$$&$$&$$&$$&&$$&$$&$$&$$$$&&$$&&$$&$$&$$$&$&$$$$&$$&$$&$$$$
 		GC_Interact = ' ',
 		GC_Count
 	};
+
+	/// <summary>
+	/// For the value 0.
+	/// </summary>
+	const static int32_t M_I_VALUE_ZERO = 0;
+	/// <summary>
+	/// For the value 1.
+	/// </summary>
+	const static int32_t M_I_VALUE_ONE = 1;
+	/// <summary>
+	/// For the value 2.
+	/// </summary>
+	const static int32_t M_I_VALUE_TWO = 2;
 };
 
 #endif 

@@ -16,8 +16,8 @@ void CGame::InitializeRoom(const CStructLibrary::LevelLayout& a_level)
 	m_cRoom = std::vector<std::vector<char>>(m_iRoomY, std::vector<char>(m_iRoomX, M_C_EMPT_CMD));
 
 	//Player spawn always in middle
-	m_iPlayerX = m_iRoomX / 2;
-	m_iPlayerY = m_iRoomY / 2;
+	m_iPlayerX = m_iRoomX / M_I_VALUE_TWO;
+	m_iPlayerY = m_iRoomY / M_I_VALUE_TWO;
 
 
 	//Level components
@@ -74,11 +74,11 @@ void CGame::GameLoop(void)
 void CGame::CreateRoom(const CStructLibrary::LevelLayout& a_level)
 {
 	//Define the room
-	for (int y = 0; y < m_iRoomY; ++y)
+	for (int y = M_I_VALUE_ZERO; y < m_iRoomY; ++y)
 	{
-		for (int x = 0; x < m_iRoomX; ++x)
+		for (int x = M_I_VALUE_ZERO; x < m_iRoomX; ++x)
 		{
-			if (y == 0 || y == m_iRoomY - 1 || x == 0 || x == m_iRoomX - 1)
+			if (y == M_I_VALUE_ZERO || y == m_iRoomY - M_I_VALUE_ONE || x == M_I_VALUE_ZERO || x == m_iRoomX - M_I_VALUE_ONE)
 			{
 				m_cRoom[y][x] = M_C_WLL_CMD;
 			}
@@ -144,9 +144,9 @@ void CGame::CreateRoom(const CStructLibrary::LevelLayout& a_level)
 /// </summary>
 void CGame::DrawGame(void)
 {
-	for (int y = 0; y < m_iRoomY; ++y)
+	for (int y = M_I_VALUE_ZERO; y < m_iRoomY; ++y)
 	{
-		for (int x = 0; x < m_iRoomX; ++x)
+		for (int x = M_I_VALUE_ZERO; x < m_iRoomX; ++x)
 		{
 			//Player at position
 			if (x == m_iPlayerX && y == m_iPlayerY) std::cout << M_S_SPLR_CMD;
@@ -228,12 +228,12 @@ void CGame::PlayerInput(void)
 	case E_GAME_COMMAND::GC_Up:
 		m_bPlayerMoved = true;
 		//Default move up
-		if (m_cRoom[m_iPlayerY - 1][m_iPlayerX] == M_C_EMPT_CMD
-			|| m_cRoom[m_iPlayerY - 1][m_iPlayerX] == M_C_PLTT_CMD) m_iPlayerY--;
+		if (m_cRoom[m_iPlayerY - M_I_VALUE_ONE][m_iPlayerX] == M_C_EMPT_CMD
+			|| m_cRoom[m_iPlayerY - M_I_VALUE_ONE][m_iPlayerX] == M_C_PLTT_CMD) m_iPlayerY--;
 		//When the player vaults up
-		else if (m_cRoom[m_iPlayerY - 1][m_iPlayerX] == M_C_VLT_CMD) m_iPlayerY -= 2;
+		else if (m_cRoom[m_iPlayerY - M_I_VALUE_ONE][m_iPlayerX] == M_C_VLT_CMD) m_iPlayerY -= M_I_VALUE_TWO;
 		//When the player enters the valid exit the game is won
-		else if (m_cRoom[m_iPlayerY - 1][m_iPlayerX] == M_C_DRSD_CMD)
+		else if (m_cRoom[m_iPlayerY - M_I_VALUE_ONE][m_iPlayerX] == M_C_DRSD_CMD)
 		{
 			m_bIsLooping = false;
 			//Killer needs to be informed that the player is not killable anymore
@@ -244,11 +244,11 @@ void CGame::PlayerInput(void)
 
 	case E_GAME_COMMAND::GC_Down:
 		m_bPlayerMoved = true;
-		if (m_cRoom[m_iPlayerY + 1][m_iPlayerX] == M_C_EMPT_CMD
-			|| m_cRoom[m_iPlayerY + 1][m_iPlayerX] == M_C_PLTT_CMD) m_iPlayerY++;
-		else if (m_cRoom[m_iPlayerY + 1][m_iPlayerX] == M_C_VLT_CMD) m_iPlayerY += 2;
+		if (m_cRoom[m_iPlayerY + M_I_VALUE_ONE][m_iPlayerX] == M_C_EMPT_CMD
+			|| m_cRoom[m_iPlayerY + M_I_VALUE_ONE][m_iPlayerX] == M_C_PLTT_CMD) m_iPlayerY++;
+		else if (m_cRoom[m_iPlayerY + M_I_VALUE_ONE][m_iPlayerX] == M_C_VLT_CMD) m_iPlayerY += M_I_VALUE_TWO;
 		//To exit through the opened door
-		else if (m_cRoom[m_iPlayerY + 1][m_iPlayerX] == M_C_DRSD_CMD)
+		else if (m_cRoom[m_iPlayerY + M_I_VALUE_ONE][m_iPlayerX] == M_C_DRSD_CMD)
 		{
 			m_bIsLooping = false;
 			m_bIsPlayerGone = true;
@@ -258,11 +258,11 @@ void CGame::PlayerInput(void)
 
 	case E_GAME_COMMAND::GC_Left:
 		m_bPlayerMoved = true;
-		if (m_cRoom[m_iPlayerY][m_iPlayerX - 1] == M_C_EMPT_CMD
-			|| m_cRoom[m_iPlayerY][m_iPlayerX - 1] == M_C_PLTT_CMD) m_iPlayerX--;
+		if (m_cRoom[m_iPlayerY][m_iPlayerX - M_I_VALUE_ONE] == M_C_EMPT_CMD
+			|| m_cRoom[m_iPlayerY][m_iPlayerX - M_I_VALUE_ONE] == M_C_PLTT_CMD) m_iPlayerX--;
 		//To vault the obsticle
-		else if (m_cRoom[m_iPlayerY][m_iPlayerX - 1] == M_C_VLT_CMD) m_iPlayerX -= 2;
-		else if (m_cRoom[m_iPlayerY][m_iPlayerX - 1] == M_C_DRSD_CMD)
+		else if (m_cRoom[m_iPlayerY][m_iPlayerX - M_I_VALUE_ONE] == M_C_VLT_CMD) m_iPlayerX -= M_I_VALUE_TWO;
+		else if (m_cRoom[m_iPlayerY][m_iPlayerX - M_I_VALUE_ONE] == M_C_DRSD_CMD)
 		{
 			m_bIsLooping = false;
 			m_bIsPlayerGone = true;
@@ -272,12 +272,12 @@ void CGame::PlayerInput(void)
 
 	case E_GAME_COMMAND::GC_Right:
 		m_bPlayerMoved = true;
-		if (m_cRoom[m_iPlayerY][m_iPlayerX + 1] == M_C_EMPT_CMD
-			|| m_cRoom[m_iPlayerY][m_iPlayerX + 1] == M_C_PLTT_CMD) m_iPlayerX++;
+		if (m_cRoom[m_iPlayerY][m_iPlayerX + M_I_VALUE_ONE] == M_C_EMPT_CMD
+			|| m_cRoom[m_iPlayerY][m_iPlayerX + M_I_VALUE_ONE] == M_C_PLTT_CMD) m_iPlayerX++;
 		//To vault the obsticle
-		else if (m_cRoom[m_iPlayerY][m_iPlayerX + 1] == M_C_VLT_CMD) m_iPlayerX += 2;
+		else if (m_cRoom[m_iPlayerY][m_iPlayerX + M_I_VALUE_ONE] == M_C_VLT_CMD) m_iPlayerX += M_I_VALUE_TWO;
 		//To exit through the opened door
-		else if (m_cRoom[m_iPlayerY][m_iPlayerX + 1] == M_C_DRSD_CMD)
+		else if (m_cRoom[m_iPlayerY][m_iPlayerX + M_I_VALUE_ONE] == M_C_DRSD_CMD)
 		{
 			m_bIsLooping = false;
 			m_bIsPlayerGone = true;
@@ -316,10 +316,10 @@ void CGame::PlayerInteraction(void)
 	{
 		//Is player next to a gen
 		m_bIsNextToGen =
-			(m_iPlayerX == gen.m_iGenPosX && m_iPlayerY == gen.m_iGenPosY - 1) ||
-			(m_iPlayerX == gen.m_iGenPosX && m_iPlayerY == gen.m_iGenPosY + 1) ||
-			(m_iPlayerX == gen.m_iGenPosX - 1 && m_iPlayerY == gen.m_iGenPosY) ||
-			(m_iPlayerX == gen.m_iGenPosX + 1 && m_iPlayerY == gen.m_iGenPosY);
+			(m_iPlayerX == gen.m_iGenPosX && m_iPlayerY == gen.m_iGenPosY - M_I_VALUE_ONE) ||
+			(m_iPlayerX == gen.m_iGenPosX && m_iPlayerY == gen.m_iGenPosY + M_I_VALUE_ONE) ||
+			(m_iPlayerX == gen.m_iGenPosX - M_I_VALUE_ONE && m_iPlayerY == gen.m_iGenPosY) ||
+			(m_iPlayerX == gen.m_iGenPosX + M_I_VALUE_ONE && m_iPlayerY == gen.m_iGenPosY);
 
 		//Check if player is close and the gen needs to be done
 		if (m_bIsNextToGen && !gen.m_bIsGenDone)
@@ -348,10 +348,10 @@ void CGame::PlayerInteraction(void)
 	{
 		//Is player next to a keypad
 		m_bIsNextToPad =
-			(m_iPlayerX == keypads.m_iKeyPosX && m_iPlayerY == keypads.m_iKeyPosY - 1) ||
-			(m_iPlayerX == keypads.m_iKeyPosX && m_iPlayerY == keypads.m_iKeyPosY + 1) ||
-			(m_iPlayerX == keypads.m_iKeyPosX - 1 && m_iPlayerY == keypads.m_iKeyPosY) ||
-			(m_iPlayerX == keypads.m_iKeyPosX + 1 && m_iPlayerY == keypads.m_iKeyPosY);
+			(m_iPlayerX == keypads.m_iKeyPosX && m_iPlayerY == keypads.m_iKeyPosY - M_I_VALUE_ONE) ||
+			(m_iPlayerX == keypads.m_iKeyPosX && m_iPlayerY == keypads.m_iKeyPosY + M_I_VALUE_ONE) ||
+			(m_iPlayerX == keypads.m_iKeyPosX - M_I_VALUE_ONE && m_iPlayerY == keypads.m_iKeyPosY) ||
+			(m_iPlayerX == keypads.m_iKeyPosX + M_I_VALUE_ONE && m_iPlayerY == keypads.m_iKeyPosY);
 
 		//Check if player is close, the keypads are unlocked and need to be done
 		if (m_bIsNextToPad && m_bUnlockedKeypads && !keypads.m_bIsKeyDone)
@@ -366,7 +366,7 @@ void CGame::PlayerInteraction(void)
 
 				//Every keypad has their own door that will be powered
 				int doorIndex = keypads.m_iKeyIndex;
-				if (doorIndex >= 0 && doorIndex < m_doors.size())
+				if (doorIndex >= M_I_VALUE_ZERO && doorIndex < m_doors.size())
 				{
 					//Every door has its own keypad
 					CStructLibrary::Door& door = m_doors[doorIndex];
@@ -385,10 +385,10 @@ void CGame::PlayerInteraction(void)
 	{
 		//Is player next to a pallet
 		m_bIsNextToPallet =
-			(m_iPlayerX == pallets.m_iPalletPosMidX && m_iPlayerY == pallets.m_iPalletPosMidY - 1) ||
-			(m_iPlayerX == pallets.m_iPalletPosMidX && m_iPlayerY == pallets.m_iPalletPosMidY + 1) ||
-			(m_iPlayerX == pallets.m_iPalletPosMidX - 1 && m_iPlayerY == pallets.m_iPalletPosMidY) ||
-			(m_iPlayerX == pallets.m_iPalletPosMidX + 1 && m_iPlayerY == pallets.m_iPalletPosMidY);
+			(m_iPlayerX == pallets.m_iPalletPosMidX && m_iPlayerY == pallets.m_iPalletPosMidY - M_I_VALUE_ONE) ||
+			(m_iPlayerX == pallets.m_iPalletPosMidX && m_iPlayerY == pallets.m_iPalletPosMidY + M_I_VALUE_ONE) ||
+			(m_iPlayerX == pallets.m_iPalletPosMidX - M_I_VALUE_ONE && m_iPlayerY == pallets.m_iPalletPosMidY) ||
+			(m_iPlayerX == pallets.m_iPalletPosMidX + M_I_VALUE_ONE && m_iPlayerY == pallets.m_iPalletPosMidY);
 
 		//Pallets can only be dropped once
 		if (m_bIsNextToPallet && !pallets.m_bWasDrooped)

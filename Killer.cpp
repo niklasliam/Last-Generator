@@ -29,11 +29,11 @@ CKiller::Node CKiller::HuntPlayer(const std::vector<std::vector<char>>& a_cRoom,
 	//Start the BFS algorithm at the current killer position 
 	q.push(start);
 	//The parent node to register that it wont go further back
-	parent[{start.x, start.y}] = { -1, -1 };
+	parent[{start.x, start.y}] = { M_I_VALUE_NEGATIVE_ONE, M_I_VALUE_NEGATIVE_ONE };
 
 	//The moving directions
-	int32_t dx[4] = { 1, -1, 0, 0 };
-	int32_t dy[4] = { 0, 0, 1, -1 };
+	int32_t dx[M_I_VALUE_FOUR] = { M_I_VALUE_ONE, M_I_VALUE_NEGATIVE_ONE, M_I_VALUE_ZERO, M_I_VALUE_ZERO };
+	int32_t dy[M_I_VALUE_FOUR] = { M_I_VALUE_ZERO, M_I_VALUE_ZERO, M_I_VALUE_ONE, M_I_VALUE_NEGATIVE_ONE };
 
 	//As long as there are positions in queue
 	while (!q.empty())
@@ -58,13 +58,13 @@ CKiller::Node CKiller::HuntPlayer(const std::vector<std::vector<char>>& a_cRoom,
 		}
 
 		//Check all neighbours
-		for (int32_t i = 0; i < 4; i++)
+		for (int32_t i = M_I_VALUE_ZERO; i < M_I_VALUE_FOUR; i++)
 		{
 			int32_t nx = current.x + dx[i];
 			int32_t ny = current.y + dy[i];
 
 			//Check if neighbour is inside of valid room
-			if (nx >= 0 && nx < a_iRoomX && ny >= 0 && ny < a_iRoomY)
+			if (nx >= M_I_VALUE_ZERO && nx < a_iRoomX && ny >= M_I_VALUE_ZERO && ny < a_iRoomY)
 			{
 				//Symbol for neigbour spot
 				m_cTile = a_cRoom[ny][nx];
