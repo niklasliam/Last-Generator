@@ -39,6 +39,10 @@ From the [main menu](docs/media/menu.png), press **1** to start and choose a map
 
 **Tip** — Drop a pallet to create a vault. You can cross it, but the hunter has to find another route.
 
+### In-game instructions
+
+![Controls and map symbols for the player, hunter, generators, levers, exits, vaults and pallets](docs/media/instructions.png)
+
 ## How the pursuit works
 
 I used [breadth-first search](Killer.cpp) to find a shortest path across the grid. A queue holds the tiles to explore, and a record of previous positions lets the hunter trace a route back from the target. Because every step has the same cost, exploring neighboring tiles in order of distance works well for this game.
