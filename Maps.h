@@ -1,5 +1,5 @@
 ﻿/*****************************************************************************
-* Project: ConsoleProjectCpp
+* Project: Last-Generator
 * File : Maps.h
 * Date : 28.09.2025
 * Author : Niklas Mosbach
@@ -92,7 +92,7 @@ private:
 	const string M_S_FRST_CMD = string("1. Landing Site");
 	const string M_S_SCND_CMD = string("2. Hollow Fields");
 	const string M_S_THRD_CMD = string("3. Forgotten Path");
-	const string M_S_FRTH_CMD = string("4. The Labubu Burrow");
+	const string M_S_FRTH_CMD = string("4. The Burrow");
 	const string M_S_QUIT_CMD = string("Press 'q' to return to main menu");
 	const string M_S_ERRR_CMD = string("\nERROR: ");
 	const string M_S_NVLD_CMD = string(" is an invalid input!");

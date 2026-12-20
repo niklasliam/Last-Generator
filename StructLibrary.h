@@ -1,5 +1,5 @@
 /*****************************************************************************
-* Project: ConsoleProjectCpp
+* Project: Last Generator
 * File : StructLibrary.h
 * Date : 25.09.2025
 * Author : Niklas Mosbach

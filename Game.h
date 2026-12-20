@@ -1,5 +1,5 @@
 ﻿/*****************************************************************************
-* Project: ConsoleProjectCpp
+* Project: Last Generator
 * File : Game.h
 * Date : 18.09.2025
 * Author : Niklas Mosbach

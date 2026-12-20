@@ -1,5 +1,5 @@
 /*****************************************************************************
-* Project: ConsoleProjectCpp
+* Project: Last Generator
 * File : Killer.h
 * Date : 21.09.2025
 * Author : Niklas Mosbach
