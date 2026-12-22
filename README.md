@@ -2,7 +2,7 @@
 
 **My first C++ project · Solo development · Windows console**
 
-Repair every generator, pull the exit lever three times and escape before the hunter catches you. Every interaction costs a turn. A generator may be within reach, but taking the time to repair it can give the hunter a chance to close the gap.
+Repair every generator, pull the exit lever three times and escape before the hunter catches you. Every repair costs a turn, and the hunter moves while you work.
 
 <table>
 <tr>
@@ -15,7 +15,7 @@ Repair every generator, pull the exit lever three times and escape before the hu
 
 On [Landing Site](docs/media/landing-site.png), two broken generators sit in opposite corners. The yellow player can cross blue vaults. The red hunter has to go around.
 
-[Look at the last generator](docs/media/last-generator.png). The first generator has turned green, the player is one step from the second, and the hunter is closing in. Do you spend a turn repairing it or head for the vault below?
+[Look at the last generator](docs/media/last-generator.png). The first generator has turned green, the player is one step from the second, and the hunter is closing in. The vault below is the quickest way to buy another turn.
 
 [Watch the 22-second gameplay clip (MP4)](docs/media/chase.mp4?raw=true)
 
